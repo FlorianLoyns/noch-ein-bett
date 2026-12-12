@@ -561,19 +561,6 @@
       letter-spacing: -0.005em;
     }
     .option.is-empty .opt-main { font-size: 17px; color: var(--ink); }
-    .opt-empty-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--neon-lime);
-      color: var(--hard);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
     .mini-chips {
       display: flex;
       flex-wrap: wrap;
@@ -1119,6 +1106,115 @@
     .screen-footer a:active { opacity: 0.9; }
     #startScreen .screen-footer,
     #endScreen   .screen-footer { color: rgba(255,255,255,0.85); }
+
+    /* ===== Umbau 12/2026: neutrale leere Zimmer, Warum-Nachfrage, Befund, Übungsmodus ===== */
+    /* Leere Zimmer optisch gleich gewichtet wie belegte Betten – Farbe verrät keine Lösung */
+    .option.is-empty .opt-main { font-size: 16px; }
+    .mini-chips { max-height: 46px; }
+    .options.stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding: 0 4px 8px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mini {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--card); color: var(--ink);
+      border: 2.5px solid var(--hard); border-radius: 14px;
+      padding: 9px 12px; font-weight: 700; font-size: 13px; line-height: 1.3;
+      box-shadow: 3px 3px 0 var(--hard); flex-shrink: 0;
+    }
+    .mini .ck { font-size: 17px; font-weight: 900; flex-shrink: 0; }
+    .mini.ok .ck { color: #2d7a0a; }
+    .mini.bad { outline: 3px solid var(--neon-red); outline-offset: -1px; }
+    .mini.bad .ck { color: #b91c1c; }
+    .panel { background: var(--bg3); border-radius: 18px; padding: 14px; color: rgba(255,255,255,0.85); flex-shrink: 0; }
+    .panel h4 { margin: 0 0 2px; font-size: 17px; font-weight: 800; color: #fff; }
+    .panel h4.ok-h { color: var(--neon-lime); }
+    .panel p { margin: 0 0 4px; font-size: 13px; color: #cfc8e6; }
+    .ans {
+      display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px;
+      background: var(--card); color: var(--ink);
+      border: 2.5px solid var(--hard); border-radius: 14px;
+      padding: 9px 12px; margin-top: 8px;
+      font-family: inherit; font-weight: 650; font-size: 14px; line-height: 1.3; text-align: left;
+      cursor: pointer; box-shadow: 3px 3px 0 var(--hard); flex-shrink: 0;
+      animation: slide-up 0.25s ease-out backwards;
+      transition: transform 0.12s, box-shadow 0.12s, background 0.18s;
+    }
+    .options.stack > .ans { margin-top: 0; }
+    .ans .k {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px;
+      background: oklch(0.90 0.01 296); display: grid; place-items: center;
+      font-weight: 800; font-size: 12px;
+    }
+    .ans:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--hard); }
+    .ans.correct { background: var(--neon-lime); }
+    .ans.correct .k { background: var(--hard); color: var(--neon-lime); }
+    .ans.wrong { background: var(--neon-red); color: #fff; animation: shake 0.35s; }
+    .ans.wrong .k { background: var(--hard); color: #fff; }
+    .ans.disabled { pointer-events: none; }
+    .ans.disabled:not(.correct):not(.wrong) { opacity: 0.45; }
+    .why-bonus { display: flex; justify-content: space-between; margin-top: 10px; font-size: 12px; font-weight: 600; color: #a59fbc; }
+    .why-bonus b { color: var(--gold); }
+    .q-label { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #a59fbc; margin: 2px 2px 0; }
+    /* „Befund kommt nach" */
+    .patient-card.is-befund {
+      background: linear-gradient(135deg, oklch(0.30 0.12 25), oklch(0.22 0.08 330));
+      color: #f1dcea; cursor: default; transform: none;
+    }
+    .patient-card.is-befund::before, .patient-card.is-befund::after { display: none; }
+    .bf-kick { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #ffb4a8; }
+    .bf-title { margin: 4px 0; font-size: 19px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .bf-text { margin: 0; font-size: 13.5px; line-height: 1.45; color: #f1dcea; }
+    .bf-room { display: flex; gap: 8px; margin-top: 10px; }
+    .bf-bed { flex: 1; min-width: 0; background: rgba(255,255,255,0.09); border-radius: 12px; padding: 8px 10px; font-size: 12px; line-height: 1.35; font-weight: 600; }
+    .bf-bed b { display: block; font-size: 13px; color: #fff; }
+    .bf-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; color: #a59fbc; margin: 2px 2px 0; }
+    /* Übungsmodus ohne Uhr */
+    .learn-btn {
+      margin-top: 16px; background: transparent; color: #e9e6f2;
+      border: 1.5px solid rgba(255,255,255,0.28); border-radius: 14px;
+      padding: 12px 28px; min-height: 48px;
+      font-family: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer;
+    }
+    .learn-btn:active { transform: translate(1px, 1px); }
+    .learn-pill {
+      display: none; align-items: center; justify-content: center; gap: 8px;
+      height: 36px; border-radius: 12px; background: rgba(255,255,255,0.08);
+      font-weight: 700; font-size: 13px; color: #cfc8e6; white-space: nowrap; overflow: hidden;
+    }
+    .learn-end {
+      display: none; background: transparent; color: #cfc8e6;
+      border: 1.5px solid rgba(255,255,255,0.28); border-radius: 10px;
+      padding: 6px 10px; min-height: 36px;
+      font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    #quizScreen.learn .timer-wrap, #quizScreen.learn .streak-chip { display: none !important; }
+    #quizScreen.learn .learn-pill { display: flex; }
+    #quizScreen.learn .learn-end { display: inline-block; }
+    #quizScreen.learn .feedback { display: none; }
+    .fbx { background: var(--bg3); border-radius: 18px; padding: 14px; border: 1.5px solid oklch(0.62 0.22 25 / 0.5); flex-shrink: 0; }
+    .fbx.ok { border-color: oklch(0.88 0.23 128 / 0.5); }
+    .fbx h4 { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: #ffb4a8; }
+    .fbx.ok h4 { color: var(--neon-lime); }
+    .fbx p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; color: #e3ddf0; }
+    .fbx .src { font-size: 11.5px; color: #8f88a8; }
+    .next-btn {
+      flex-shrink: 0; min-height: 52px; border-radius: 14px;
+      background: var(--neon-lime); color: var(--hard);
+      border: 3px solid var(--hard); box-shadow: 4px 4px 0 var(--hard);
+      font-family: inherit; font-weight: 800; font-size: 16px; cursor: pointer; margin-top: 4px;
+    }
+    .next-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--hard); }
+    @media (prefers-reduced-motion: reduce) {
+      .option, .option.dir-l, .option.dir-r, .option.correct, .option.wrong, .option.cancelled,
+      .patient-card, .patient-card.golden, .ans, .ans.wrong, .feedback.ok, .feedback.bad, .feedback.alert,
+      .mode-chip, .streak-chip, .streak-chip.bump, .timer-wrap.bonus, #endScreen .score-box { animation: none !important; }
+      .patient-card, .option, .ans { transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1143,6 +1239,7 @@
   </div>
 
   <button class="start-btn" id="btnStart">Schicht starten →</button>
+  <button class="learn-btn" id="btnLearn">Üben ohne Uhr</button>
 
   <div class="screen-footer">
     <a href="https://florianloyns.com/Impressum/" target="_blank" rel="noopener noreferrer">Impressum</a>
@@ -1156,9 +1253,11 @@
       <div class="timer-bar-fill" id="timerBarFill"></div>
       <div class="timer-label" id="timerLabel"><span id="timerNum">20.0</span><span class="tl-unit">s</span></div>
     </div>
+    <div class="learn-pill" id="learnPill"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><rect x="0" y="0" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="6.5" y="0" width="3.5" height="12" rx="1" fill="currentColor"/></svg>Übungsmodus · keine Uhr</div>
     <span class="streak-chip" id="streakChip"><span class="sf-emoji">🔥</span><span class="sf-num">3</span></span>
+    <button class="learn-end" id="btnLearnEnd">Beenden</button>
     <div class="score-pod">
-      <div class="sp-label">Punkte</div>
+      <div class="sp-label" id="scoreLabel">Punkte</div>
       <div class="sp-val" id="scoreDisplay">0</div>
     </div>
   </div>
@@ -1271,380 +1370,901 @@ const snd = {
 };
 
 /* ============================================================
-   PATIENT POOL
+   SPIELLOGIK – Daten, Regeln, Rundengenerator (ohne DOM)
+   Alles zwischen ==SIM-BEGIN== und ==SIM-END== ist reine Logik und
+   wird für die Faustregel-Simulation (Node) unverändert extrahiert.
+   Fachgrundlage: Gegenlese-Bericht 12/2026 (KRINKO 2015, I care,
+   Thiemes Pflege, Pflege Heute, Pflege konkret). „Hausstandard“ =
+   Stationskonvention, nicht aus den Quellen belegt.
    ============================================================ */
-const PATIENTS = [
-  { kuerzel:"Frau Weber",    sex:"w", alter:76, diag:"Akute Gastroenteritis",         flags:["NORO-Verdacht"],              kind:"noro",    pg:3 },
-  { kuerzel:"Herr Müller",   sex:"m", alter:72, diag:"Post-Op Hemikolektomie",        flags:["MRSA-positiv","Kontakt-Iso"], kind:"mrsa",    pg:3 },
-  { kuerzel:"Frau Schmidt",  sex:"w", alter:68, diag:"Chemotherapie Tag 3",           flags:["Immunsupprimiert"],           kind:"immun",   pg:3 },
-  { kuerzel:"Herr Weber",    sex:"m", alter:84, diag:"Palliativ, Tumorprogress",      flags:["Sterbebegleitung"],           kind:"sterb",   pg:5 },
-  { kuerzel:"Frau Becker",   sex:"w", alter:91, diag:"Demenz, Weglauftendenz",        flags:["Unruhe","Demenz"],            kind:"unruhig", pg:4 },
-  { kuerzel:"Herr Bauer",    sex:"m", alter:69, diag:"Colitis-Exazerbation",          flags:["C. difficile","Kontakt-Iso"], kind:"cdiff",   pg:3 },
-  { kuerzel:"Frau Krüger",   sex:"w", alter:58, diag:"Influenza A",                   flags:["Tröpfchen-Iso"],              kind:"tropf",   pg:2 },
-  { kuerzel:"Herr Fischer",  sex:"m", alter:71, diag:"VRE-Besiedlung",                flags:["VRE","Kontakt-Iso"],          kind:"vre",     pg:2 },
-  { kuerzel:"Frau Hoffmann", sex:"w", alter:79, diag:"Hüft-TEP Tag 2",                flags:["Mobilisation"],               kind:"stabil",  pg:2 },
-  { kuerzel:"Herr Lange",    sex:"m", alter:55, diag:"Bauchschmerzen, Abklärung",     flags:["Aufnahme"],                   kind:"stabil",  pg:1 },
-  { kuerzel:"Frau Neumann",  sex:"w", alter:82, diag:"Pneumonie, respiratorisch",     flags:["Sauerstoff"],                 kind:"stabil",  pg:3 },
-  { kuerzel:"Herr Schulz",   sex:"m", alter:67, diag:"Z. n. Stammzelltransplantation",flags:["Aplasie","Immunsupprimiert"], kind:"immun",   pg:4 },
-  { kuerzel:"Frau Richter",  sex:"w", alter:78, diag:"Herzinsuffizienz NYHA III",     flags:["Kardial"],                    kind:"stabil",  pg:3 },
-  { kuerzel:"Herr Klein",    sex:"m", alter:88, diag:"End-stage COPD",                flags:["Sterbebegleitung"],           kind:"sterb",   pg:5 },
-  { kuerzel:"Frau Wolf",     sex:"w", alter:74, diag:"Wundrose Unterschenkel",        flags:["MRSA-positiv","Kontakt-Iso"], kind:"mrsa",    pg:3 },
-  { kuerzel:"Herr Braun",    sex:"m", alter:63, diag:"Reizdarm, wässrige Diarrhoe",   flags:["Noro-Verdacht"],              kind:"noro",    pg:2 },
-  { kuerzel:"Frau Jung",     sex:"w", alter:86, diag:"Alzheimer-Demenz",              flags:["Unruhe","Ruft laut"],         kind:"unruhig", pg:4 },
-  { kuerzel:"Herr Horn",     sex:"m", alter:70, diag:"RSV-Infektion",                 flags:["Tröpfchen-Iso"],              kind:"tropf",   pg:2 },
-  { kuerzel:"Frau Meyer",    sex:"w", alter:64, diag:"Leukämie, Aplasie",             flags:["Immunsupprimiert","Aplasie"], kind:"immun",   pg:4 },
-  { kuerzel:"Herr Vogel",    sex:"m", alter:74, diag:"Hypertonie-Entgleisung",        flags:["Kardial"],                    kind:"stabil",  pg:1 },
-  // Junge Patient:innen (psychosozial relevant)
-  { kuerzel:"Herr Yılmaz",   sex:"m", alter:22, diag:"Bauchtrauma nach Sportunfall",    flags:["post-OP Tag 2"],            kind:"jung",    pg:1 },
-  { kuerzel:"Frau Nguyen",   sex:"w", alter:19, diag:"Appendizitis post-OP",            flags:["Mobilisation"],             kind:"jung",    pg:1 },
-  { kuerzel:"Herr Rossi",    sex:"m", alter:28, diag:"Kreuzbandriss post-OP",           flags:["post-OP Tag 3"],            kind:"jung",    pg:1 },
-  // 3MRGN (Standardhygiene)
-  { kuerzel:"Herr Al-Hassan",sex:"m", alter:66, diag:"Wundinfekt mit 3MRGN-Nachweis",   flags:["3MRGN","Standardhygiene"],  kind:"mrgn3",   pg:2 },
-  { kuerzel:"Frau Ivanova",  sex:"w", alter:68, diag:"Harnwegsinfekt · 3MRGN",          flags:["3MRGN"],                    kind:"mrgn3",   pg:2 },
-  // 4MRGN (strenge Kontakt-Iso)
-  { kuerzel:"Herr Kowalski", sex:"m", alter:71, diag:"Pneumonie mit 4MRGN",             flags:["4MRGN","Strenge Iso"],      kind:"mrgn4",   pg:3 },
-  { kuerzel:"Frau Öztürk",   sex:"w", alter:74, diag:"4MRGN-Besiedlung (Wunde)",        flags:["4MRGN","Strenge Iso"],      kind:"mrgn4",   pg:3 },
-  { kuerzel:"Frau Popović",  sex:"w", alter:83, diag:"Dekubitus III° · 4MRGN",          flags:["4MRGN","Strenge Iso"],      kind:"mrgn4",   pg:4 },
-  // Diverse zusätzliche Fälle
-  { kuerzel:"Frau Chen",     sex:"w", alter:45, diag:"Akute Cholezystitis",             flags:["Aufnahme"],                 kind:"stabil",  pg:1 },
-  { kuerzel:"Herr Diallo",   sex:"m", alter:55, diag:"Diabetes-Entgleisung",            flags:["Stoffwechsel"],             kind:"stabil",  pg:2 },
-  { kuerzel:"Frau Mensah",   sex:"w", alter:77, diag:"Hüft-TEP geplant",                flags:["Prä-OP"],                   kind:"stabil",  pg:2 },
-  { kuerzel:"Herr Kim",      sex:"m", alter:61, diag:"Obere GI-Blutung",                flags:["Kreislauf"],                kind:"stabil",  pg:2 },
-  { kuerzel:"Herr Tran",     sex:"m", alter:66, diag:"Akute Pankreatitis",              flags:["Schmerz","Aufnahme"],       kind:"stabil",  pg:3 },
-  // Weitere Fälle — bewusst gemischt: 3MRGN/4MRGN NICHT nur bei ausländisch klingenden
-  // Namen, "gewöhnliche" Infektionen (MRSA/C.diff/Tröpfchen) auch bei anderen Herkünften.
-  { kuerzel:"Frau Zimmermann",sex:"w", alter:73, diag:"Postoperativer Wundinfekt · 3MRGN", flags:["3MRGN"],                     kind:"mrgn3",   pg:2 },
-  { kuerzel:"Herr Baumann",  sex:"m", alter:68, diag:"Pneumonie mit 4MRGN-Nachweis",       flags:["4MRGN","Strenge Iso"],       kind:"mrgn4",   pg:3 },
-  { kuerzel:"Frau Petrova",  sex:"w", alter:65, diag:"Wundinfekt, MRSA-positiv",           flags:["MRSA-positiv","Kontakt-Iso"],kind:"mrsa",    pg:3 },
-  { kuerzel:"Herr Osei",     sex:"m", alter:58, diag:"Postantibiotische Diarrhoe",         flags:["C. difficile","Kontakt-Iso"],kind:"cdiff",   pg:3 },
-  { kuerzel:"Frau Lindqvist",sex:"w", alter:84, diag:"End-stage Ovarialkarzinom",          flags:["Sterbebegleitung"],          kind:"sterb",   pg:5 },
-  { kuerzel:"Herr Costa",    sex:"m", alter:25, diag:"Polytrauma nach Motorradunfall",     flags:["post-OP Tag 2"],             kind:"jung",    pg:1 },
-  { kuerzel:"Frau Haddad",   sex:"w", alter:52, diag:"Gallenkolik, konservativ",           flags:["Aufnahme"],                  kind:"stabil",  pg:1 },
-  { kuerzel:"Herr Andersson",sex:"m", alter:70, diag:"Influenza B",                        flags:["Tröpfchen-Iso"],             kind:"tropf",   pg:2 },
-  // Aerogene Isolation — braucht Einzelzimmer MIT SCHLEUSE, nicht nur Einzelzimmer
-  { kuerzel:"Herr Sokolov",     sex:"m", alter:54, diag:"Offene Lungentuberkulose",     flags:["Tuberkulose (offen)"], kind:"aerogen", pg:3 },
-  { kuerzel:"Frau Papadopoulos",sex:"w", alter:29, diag:"Masern, Erwachsenenfall",      flags:["Masern"],              kind:"aerogen", pg:2 },
-  { kuerzel:"Herr Nazari",      sex:"m", alter:34, diag:"Windpocken, immunkompetent",   flags:["Windpocken"],          kind:"aerogen", pg:1 },
-  // Telemetrie — braucht Monitor-Bett, kein normales Zimmer
-  { kuerzel:"Frau Lefebvre",    sex:"w", alter:69, diag:"Z. n. Myokardinfarkt",         flags:["Telemetrie erforderlich"], kind:"telemetrie", pg:2 },
-  { kuerzel:"Herr Karimi",      sex:"m", alter:61, diag:"Neu aufgetretenes Vorhofflimmern", flags:["Telemetrie erforderlich"], kind:"telemetrie", pg:2 },
-];
-
-/* ============================================================
-   ROOMMATE POOL
-   ============================================================ */
-// Station-Board Darstellung: Name + Alter/Sex + Diagnose + Iso-Status + PG
-// chips: [{ t: text, c: class }] — c in "" | "warn" | "alert" | "dark" | "ok" | "pg"
-function sxA(sex, age) { return `${age} J`; }
-
-const ROOMMATES = {
-  empty_einzel: { empty:true, roomType:"Einzelzimmer",
-    chips:[{t:"Einzel",c:"ok"},{t:"frei",c:"ok"}] },
-  empty_doppel: { empty:true, roomType:"Doppelzimmer",
-    chips:[{t:"Doppel",c:"neutral"},{t:"2. Bett frei",c:"ok"}] },
-
-  rm_mrsa_m: { name:"Herr Klein", age:74, sex:"m", kind:"mrsa", pg:3,
-    line:"Herr Klein",
-    chips:[{t:sxA("m",74)},{t:"Z. n. Wundinfekt"},{t:"MRSA",c:"warn"},{t:"Kontakt-Iso",c:"warn"},{t:"PG 3",c:"pg"}] },
-  rm_mrsa_w: { name:"Frau Wolf", age:74, sex:"w", kind:"mrsa", pg:3,
-    line:"Frau Wolf",
-    chips:[{t:sxA("w",74)},{t:"Wundrose"},{t:"MRSA",c:"warn"},{t:"Kontakt-Iso",c:"warn"},{t:"PG 3",c:"pg"}] },
-  rm_noro_w: { name:"Frau Jung", age:86, sex:"w", kind:"noro", pg:4,
-    line:"Frau Jung",
-    chips:[{t:sxA("w",86)},{t:"Gastroenteritis"},{t:"Norovirus",c:"warn"},{t:"Kontakt-Iso",c:"warn"},{t:"PG 4",c:"pg"}] },
-  rm_noro_m: { name:"Herr Braun", age:63, sex:"m", kind:"noro", pg:2,
-    line:"Herr Braun",
-    chips:[{t:sxA("m",63)},{t:"Diarrhoe"},{t:"Norovirus",c:"warn"},{t:"Kontakt-Iso",c:"warn"},{t:"PG 2",c:"pg"}] },
-  rm_cdiff_m: { name:"Herr Braun", age:69, sex:"m", kind:"cdiff", pg:3,
-    line:"Herr Braun",
-    chips:[{t:sxA("m",69)},{t:"Colitis"},{t:"C. difficile",c:"warn"},{t:"Kontakt-Iso",c:"warn"},{t:"PG 3",c:"pg"}] },
-  rm_stable_m: { name:"Herr Vogel", age:74, sex:"m", kind:"stabil", pg:1,
-    line:"Herr Vogel",
-    chips:[{t:sxA("m",74)},{t:"Hypertonie, post-Stent"},{t:"PG 1",c:"pg"}] },
-  rm_stable_w: { name:"Frau Keller", age:71, sex:"w", kind:"stabil", pg:2,
-    line:"Frau Keller",
-    chips:[{t:sxA("w",71)},{t:"Hüft-TEP Tag 4"},{t:"PG 2",c:"pg"}] },
-  rm_stable_m2: { name:"Herr Roth", age:68, sex:"m", kind:"stabil", pg:1,
-    line:"Herr Roth",
-    chips:[{t:sxA("m",68)},{t:"Divertikulitis"},{t:"PG 1",c:"pg"}] },
-  rm_stable_w2: { name:"Frau Lehmann", age:73, sex:"w", kind:"stabil", pg:2,
-    line:"Frau Lehmann",
-    chips:[{t:sxA("w",73)},{t:"Herzinsuff. NYHA II"},{t:"PG 2",c:"pg"}] },
-  rm_immun_w: { name:"Frau Meyer", age:64, sex:"w", kind:"immun", pg:4,
-    line:"Frau Meyer",
-    chips:[{t:sxA("w",64)},{t:"Chemo Tag 8"},{t:"Aplasie",c:"alert"},{t:"immunsupprim.",c:"alert"},{t:"PG 4",c:"pg"}] },
-  rm_immun_m: { name:"Herr Wagner", age:67, sex:"m", kind:"immun", pg:4,
-    line:"Herr Wagner",
-    chips:[{t:sxA("m",67)},{t:"AML, Induktion"},{t:"Aplasie",c:"alert"},{t:"immunsupprim.",c:"alert"},{t:"PG 4",c:"pg"}] },
-  rm_sterb_m: { name:"Herr Roth", age:88, sex:"m", kind:"sterb", pg:5,
-    line:"Herr Roth",
-    chips:[{t:sxA("m",88)},{t:"CA, Palliativ"},{t:"Sterbebegleitung",c:"dark"},{t:"PG 5",c:"pg"}] },
-  rm_sterb_w: { name:"Frau Lehmann", age:84, sex:"w", kind:"sterb", pg:5,
-    line:"Frau Lehmann",
-    chips:[{t:sxA("w",84)},{t:"End-stage Herzinsuff."},{t:"Sterbebegleitung",c:"dark"},{t:"PG 5",c:"pg"}] },
-  rm_unruhig_m: { name:"Herr Otto", age:89, sex:"m", kind:"unruhig", pg:4,
-    line:"Herr Otto",
-    chips:[{t:sxA("m",89)},{t:"Alzheimer"},{t:"Weglauftendenz",c:"alert"},{t:"ruft laut",c:"alert"},{t:"PG 4",c:"pg"}] },
-  rm_unruhig_w: { name:"Frau Engel", age:87, sex:"w", kind:"unruhig", pg:4,
-    line:"Frau Engel",
-    chips:[{t:sxA("w",87)},{t:"Demenz"},{t:"nächtl. Unruhe",c:"alert"},{t:"PG 4",c:"pg"}] },
-  rm_tropf_m: { name:"Herr Horn", age:70, sex:"m", kind:"tropf", pg:2,
-    line:"Herr Horn",
-    chips:[{t:sxA("m",70)},{t:"RSV",c:"warn"},{t:"Tröpfchen-Iso",c:"warn"},{t:"PG 2",c:"pg"}] },
-  rm_tropf_w: { name:"Frau Ott", age:68, sex:"w", kind:"tropf", pg:2,
-    line:"Frau Ott",
-    chips:[{t:sxA("w",68)},{t:"Influenza A",c:"warn"},{t:"Tröpfchen-Iso",c:"warn"},{t:"PG 2",c:"pg"}] },
-  // Junge Mitbewohner:innen
-  rm_young_m: { name:"Herr Demir", age:23, sex:"m", kind:"jung", pg:1,
-    line:"Herr Demir",
-    chips:[{t:sxA("m",23)},{t:"Knieband-OP"},{t:"PG 1",c:"pg"}] },
-  rm_young_w: { name:"Frau Park", age:26, sex:"w", kind:"jung", pg:1,
-    line:"Frau Park",
-    chips:[{t:sxA("w",26)},{t:"Appendizitis Tag 3"},{t:"PG 1",c:"pg"}] },
-  // 3MRGN (Standardhygiene)
-  rm_mrgn3_m: { name:"Herr Al-Rahman", age:69, sex:"m", kind:"mrgn3", pg:2,
-    line:"Herr Al-Rahman",
-    chips:[{t:sxA("m",69)},{t:"Wundinfekt"},{t:"3MRGN",c:"alert"},{t:"PG 2",c:"pg"}] },
-  rm_mrgn3_w: { name:"Frau Sánchez", age:72, sex:"w", kind:"mrgn3", pg:2,
-    line:"Frau Sánchez",
-    chips:[{t:sxA("w",72)},{t:"HWI"},{t:"3MRGN",c:"alert"},{t:"PG 2",c:"pg"}] },
-  // 4MRGN (strenge Iso)
-  rm_mrgn4_m: { name:"Herr Johansson", age:71, sex:"m", kind:"mrgn4", pg:3,
-    line:"Herr Johansson",
-    chips:[{t:sxA("m",71)},{t:"Pneumonie"},{t:"4MRGN",c:"warn"},{t:"Strenge Iso",c:"warn"},{t:"PG 3",c:"pg"}] },
-  rm_mrgn4_w: { name:"Frau Jansen", age:75, sex:"w", kind:"mrgn4", pg:3,
-    line:"Frau Jansen",
-    chips:[{t:sxA("w",75)},{t:"4MRGN-Besiedlung"},{t:"4MRGN",c:"warn"},{t:"Strenge Iso",c:"warn"},{t:"PG 3",c:"pg"}] },
-  // Sonderzimmer (kein Mitbewohner, aber eigene Zimmer-Ausstattung)
-  empty_einzel_schleuse: { empty:true, roomType:"Einzelzimmer mit Schleuse",
-    chips:[{t:"Schleuse",c:"ok"},{t:"Unterdruck",c:"ok"}] },
-  empty_monitor: { empty:true, roomType:"Zimmer mit Monitor-Bett",
-    chips:[{t:"Monitor",c:"ok"},{t:"frei",c:"ok"}] },
-};
-
-/* ============================================================
-   RULE CHECKER
-   ============================================================ */
-function checkPair(patient, option) {
-  const problems = [];
-  const rm = option.roommate;
-  if (!rm) return problems;
-
-  if (patient.kind === "mrsa" && rm.kind !== "mrsa")
-    problems.push("MRSA braucht Einzel- oder MRSA-Kohortenzimmer.");
-  if (patient.kind === "cdiff")
-    problems.push("C. difficile muss ins Einzelzimmer mit eigener Toilette.");
-  if (patient.kind === "noro" && rm.kind !== "noro")
-    problems.push("Noro braucht Einzel- oder Noro-Kohorte.");
-  if (patient.kind === "vre" && rm.kind !== "vre")
-    problems.push("VRE-Besiedlung – Kontaktisolation, nicht mit Nicht-VRE.");
-  if (patient.kind === "tropf" && rm.kind !== "tropf")
-    problems.push("Tröpfcheninfektion – Einzelzimmer oder Kohorte.");
-  if (patient.kind === "aerogen")
-    problems.push("Aerogene Übertragung (Tuberkulose/Masern/Windpocken) – zwingend Einzelzimmer MIT Schleuse, kein Doppelzimmer.");
-  if (patient.kind === "telemetrie")
-    problems.push("Telemetrie-Pflicht – braucht ein Zimmer mit Monitor-Bett, kein normales Doppelzimmer.");
-
-  // 4MRGN: wie MRSA, strenge Kontakt-Iso
-  if (patient.kind === "mrgn4" && rm.kind !== "mrgn4")
-    problems.push("4MRGN braucht Einzelzimmer oder 4MRGN-Kohorte (strenge Kontakt-Iso).");
-  // 3MRGN/4MRGN-Kreuzkombination vermeiden (Selektionsdruck)
-  if (patient.kind === "mrgn3" && rm.kind === "mrgn4")
-    problems.push("3MRGN nicht mit 4MRGN — Kreuzübertragungsrisiko.");
-  if (patient.kind === "mrgn4" && rm.kind === "mrgn3")
-    problems.push("4MRGN darf nicht mit 3MRGN zusammen — Selektionsdruck.");
-  // 3MRGN + Immunsupprimiert: Risiko
-  if (patient.kind === "mrgn3" && rm.kind === "immun")
-    problems.push("3MRGN nicht zu Immunsupprimierten — Infektionsrisiko trotz Standardhygiene.");
-  if (patient.kind === "immun" && rm.kind === "mrgn3")
-    problems.push("Immunsupprimierter nicht zu 3MRGN — Schutzbedürfnis.");
-
-  const infectKinds = ["mrsa","cdiff","noro","vre","tropf","mrgn4","aerogen"];
-  if (patient.kind === "immun" && infectKinds.includes(rm.kind))
-    problems.push("Immunsupprimierter darf nicht neben Infektiösen – lebensgefährlich.");
-  if (infectKinds.includes(patient.kind) && rm.kind === "immun")
-    problems.push("Immunsupprimierter Nachbar – Infektion darf nicht dorthin.");
-
-  if (patient.kind === "sterb" && rm.kind === "unruhig")
-    problems.push("Sterbebegleitung neben unruhigem Patienten ist nicht zumutbar.");
-  if (patient.kind === "unruhig" && rm.kind === "sterb")
-    problems.push("Unruhiger Patient darf Sterbebegleitung nicht stören.");
-  if (patient.kind === "sterb")
-    problems.push("Sterbebegleitung gehört nach Möglichkeit ins Einzelzimmer.");
-
-  // Psychosozialer Altersgap: junger Mensch (<30) neben palliativ/demenz
-  if (patient.alter < 30 && (rm.kind === "sterb" || rm.kind === "unruhig")) {
-    problems.push("Psychosozial unzumutbar: junge:r Patient:in neben " + (rm.kind === "sterb" ? "Sterbebegleitung" : "Demenz/Unruhe") + ".");
-  }
-  if ((patient.kind === "sterb" || patient.kind === "unruhig") && rm.age && rm.age < 30) {
-    problems.push("Psychosozial unpassend: " + (patient.kind === "sterb" ? "Sterbebegleitung" : "Demenz/Unruhe") + " neben jungem Mitbewohner.");
-  }
-  // Sehr großer Altersabstand bei sonst vergleichbarer Lage (>55 Jahre Differenz)
-  if (rm.age && Math.abs(patient.alter - rm.age) >= 55 && !problems.length) {
-    problems.push("Großer Altersunterschied von " + Math.abs(patient.alter - rm.age) + " Jahren — soziale Situation bedenken.");
-  }
-
-  if (rm.sex && patient.sex !== rm.sex)
-    problems.push("Gemischtgeschlechtliche Belegung im Doppelzimmer.");
-
-  if (patient.pg >= 4 && rm.pg >= 4)
-    problems.push(`PG ${patient.pg} + PG ${rm.pg} zusammen überlastet die Pflege – besser mit mobilerem Mitpatient (PG 1–2) kombinieren.`);
-
-  return problems;
+/* ==SIM-BEGIN== */
+const rInt = n => Math.floor(Math.random() * n);
+const rPick = a => a[rInt(a.length)];
+function rShuffle(a) {
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--) { const j = rInt(i + 1); const t = b[i]; b[i] = b[j]; b[j] = t; }
+  return b;
+}
+function rWeighted(items, w) {
+  let sum = 0;
+  const ws = items.map(x => { const v = w(x); sum += v; return v; });
+  let r = Math.random() * sum;
+  for (let i = 0; i < items.length; i++) { r -= ws[i]; if (r < 0) return items[i]; }
+  return items[items.length - 1];
 }
 
-/* ============================================================
-   QUESTION GENERATOR
-   ============================================================ */
-let roomCounter = 100;
-function nextRoom() { roomCounter++; return `Zi ${roomCounter}`; }
+/* ---------- Namen: pro Runde eindeutig, Namensgleichheit als eigene Regel ---------- */
+const SURNAMES = [
+  "Müller","Schmidt","Weber","Fischer","Becker","Klein","Braun","Vogel","Horn","Wagner",
+  "Hoffmann","Keller","Meyer","Otto","Roth","Lange","Lehmann","Wolf","Krüger","Neumann",
+  "Richter","Schulz","Bauer","Jung","Winkler","Koch","Schuster","Eckert","Baier","Scholz",
+  "Yılmaz","Öztürk","Demir","Koç","Aydın","Kaya","Erdoğan","Çelik",
+  "Kowalski","Nowak","Wójcik","Lewandowski","Jankowski",
+  "Al-Hassan","Al-Rahman","Haddad","Karimi","El-Sayed","Nazari","Haidari",
+  "Ivanova","Petrov","Popović","Marković","Sokolov","Volkov",
+  "Nguyen","Tran","Le","Pham","Park","Kim","Chen","Lee","Tanaka","Wong",
+  "Rossi","Ferrari","Ricci","Romano","Bianchi","Esposito",
+  "Okonkwo","Mensah","Diallo","Osei","Nkrumah",
+  "Fernández","Sánchez","García","Pérez","Oliveira","Silva","Santos",
+  "Johansson","Jansen","Papadopoulos","Dubois","Lefebvre"
+];
+const SURNAMES_EXTRA = [
+  "Hahn","Vogt","Jäger","Kuhn","Busch","Winter","Krämer","Seidel","Fuchs","Lorenz","Hartmann",
+  "Graf","Pohl","Kraus","Sommer","Lindner","Schäfer","Brandt","Albrecht","Petersen","Franke",
+  "Horvath","Wendt","Okafor","Engelhardt","Arnold","Ott","Lang","Kaiser","Berger","Frank",
+  "Haas","Simon","Ludwig","Böhm","Wolter","Peters","Möbius","Sauer","Ziegler","Friedrich"
+];
+const NAME_POOL = Array.from(new Set(SURNAMES.concat(SURNAMES_EXTRA)));
 
-function makeOption(label, roommateKey) {
-  const meta = ROOMMATES[roommateKey];
-  if (meta.empty) {
-    return {
-      label: label,
-      roomType: meta.roomType,
-      empty: true,
-      roommate: null,
-      chips: meta.chips,
-      _correct: false
-    };
+// Vereinfachte Lautform: Meyer/Maier/Meier, Schmidt/Schmitt, Müller/Mueller … werden gleich
+function normName(s) {
+  let t = String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/ı/g, "i").replace(/ß/g, "s").replace(/[^a-z]/g, "");
+  t = t.replace(/ph/g, "f").replace(/ck/g, "k").replace(/dt/g, "t").replace(/th/g, "t").replace(/tz/g, "z");
+  t = t.replace(/ae|oe|ue/g, m => m[0]);
+  t = t.replace(/[ae][iy]/g, "ei").replace(/y/g, "i");
+  t = t.replace(/(.)\1+/g, "$1");
+  return t;
+}
+function editDistMax1(a, b) {
+  if (a === b) return true;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  let i = 0, j = 0, diff = 0;
+  while (i < la && j < lb) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++diff > 1) return false;
+    if (la > lb) i++; else if (lb > la) j++; else { i++; j++; }
   }
+  return diff + (la - i) + (lb - j) <= 1;
+}
+function similarName(a, b) {
+  const x = normName(a), y = normName(b);
+  if (x === y) return true;
+  return Math.min(x.length, y.length) >= 4 && editDistMax1(x, y);
+}
+function surnameOf(full) { return String(full).replace(/^(Herr|Frau)\s+/, ""); }
+function pickSurname(used) {
+  for (let i = 0; i < 300; i++) {
+    const s = rPick(NAME_POOL);
+    if (!used.some(u => similarName(u, s))) { used.push(s); return s; }
+  }
+  const s = "Neu" + used.length; used.push(s); return s;
+}
+// Beinahe-Treffer „Namensgleichheit“: gleicher oder ähnlich klingender Nachname
+const NAME_VARIANTS = {
+  Meyer:["Maier","Meier","Mayer"], Schmidt:["Schmitt","Schmid"], Müller:["Möller","Mueller"],
+  Hoffmann:["Hofmann"], Wagner:["Wegner"], Fischer:["Fischler"], Weber:["Wever"], Lange:["Lang"],
+  Klein:["Kleine"], Krüger:["Kröger"], Neumann:["Naumann"], Schulz:["Schulze","Schultz"],
+  Bauer:["Baur"], Richter:["Richters"], Wolf:["Wolff"], Braun:["Brauns"], Vogel:["Vogl"],
+  Hartmann:["Hartman"], Lorenz:["Lorentz"], Kraus:["Krause"], Seidel:["Seidl"], Petersen:["Peterson"]
+};
+function clashSurname(s, others) {
+  const v = (NAME_VARIANTS[s] || []).filter(x => !(others || []).some(u => similarName(u, x)));
+  return v.length && Math.random() < 0.6 ? rPick(v) : s;
+}
+
+/* ---------- Aufnahmen (Fallvorlagen) ---------- */
+// kind = Fallart; erreger = nachgewiesener (oder bei verdacht:true vermuteter) Erreger;
+// op = frische OP-Wunde (dann kein 3MRGN-Mitpatient)
+const PATIENTS = [
+  // Normalstation, keine Isolation
+  { kuerzel:"Frau Hoffmann",  sex:"w", alter:79, diag:"Hüft-TEP Tag 2",                         flags:["Mobilisation"],       kind:"stabil", op:true },
+  { kuerzel:"Herr Lange",     sex:"m", alter:55, diag:"Bauchschmerzen, Abklärung",              flags:["Aufnahme"],           kind:"stabil" },
+  { kuerzel:"Frau Neumann",   sex:"w", alter:82, diag:"Pneumonie, Pneumokokken nachgewiesen",   flags:["Antibiose"],          kind:"stabil" },
+  { kuerzel:"Frau Richter",   sex:"w", alter:78, diag:"Herzinsuffizienz NYHA III",              flags:["Kardial"],            kind:"stabil" },
+  { kuerzel:"Herr Vogel",     sex:"m", alter:74, diag:"Hypertensive Entgleisung",               flags:["Kardial"],            kind:"stabil" },
+  { kuerzel:"Frau Chen",      sex:"w", alter:45, diag:"Akute Cholezystitis",                    flags:["Aufnahme"],           kind:"stabil" },
+  { kuerzel:"Herr Diallo",    sex:"m", alter:55, diag:"Diabetes-Entgleisung",                   flags:["Stoffwechsel"],       kind:"stabil" },
+  { kuerzel:"Frau Mensah",    sex:"w", alter:77, diag:"Hüft-TEP geplant",                       flags:["Prä-OP"],             kind:"stabil" },
+  { kuerzel:"Herr Kim",       sex:"m", alter:61, diag:"Z. n. oberer GI-Blutung, Tag 3, stabil", flags:["Kreislauf stabil"],   kind:"stabil" },
+  { kuerzel:"Herr Tran",      sex:"m", alter:66, diag:"Akute Pankreatitis",                     flags:["Schmerz"],            kind:"stabil" },
+  { kuerzel:"Frau Haddad",    sex:"w", alter:52, diag:"Gallenkolik, konservativ",               flags:["Aufnahme"],           kind:"stabil" },
+  { kuerzel:"Herr Petersen",  sex:"m", alter:69, diag:"Pyelonephritis, E. coli sensibel",       flags:["Antibiose"],          kind:"stabil" },
+  { kuerzel:"Frau Albrecht",  sex:"w", alter:71, diag:"COPD-Exazerbation, Virus-PCR negativ",   flags:["Sauerstoff"],         kind:"stabil" },
+  // Junge Patient:innen (psychosozial)
+  { kuerzel:"Herr Yılmaz",    sex:"m", alter:22, diag:"Bauchtrauma nach Sportunfall",           flags:["post-OP Tag 2"],      kind:"jung", op:true },
+  { kuerzel:"Frau Nguyen",    sex:"w", alter:19, diag:"Appendizitis post-OP",                   flags:["Mobilisation"],       kind:"jung", op:true },
+  { kuerzel:"Herr Rossi",     sex:"m", alter:28, diag:"Kreuzbandriss post-OP",                  flags:["post-OP Tag 3"],      kind:"jung", op:true },
+  { kuerzel:"Herr Costa",     sex:"m", alter:25, diag:"Unterschenkelfraktur, post-OP Tag 2",    flags:["Motorradunfall"],     kind:"jung", op:true },
+  { kuerzel:"Frau Brandt",    sex:"w", alter:24, diag:"Sprunggelenkfraktur post-OP",            flags:["Mobilisation"],       kind:"jung", op:true },
+  // MRSA
+  { kuerzel:"Herr Müller",    sex:"m", alter:72, diag:"Post-OP Hemikolektomie",                 flags:["MRSA"], kind:"mrsa", erreger:"mrsa" },
+  { kuerzel:"Frau Wolf",      sex:"w", alter:74, diag:"Erysipel; MRSA im Nasenabstrich",        flags:["MRSA"], kind:"mrsa", erreger:"mrsa" },
+  { kuerzel:"Frau Petrova",   sex:"w", alter:65, diag:"Wundinfekt, MRSA-positiv",               flags:["MRSA"], kind:"mrsa", erreger:"mrsa" },
+  // Isolationspflichtig + Basishygiene nicht möglich (KRINKO 2.9)
+  { kuerzel:"Frau Engelhardt",sex:"w", alter:88, diag:"Harnwegsinfekt; MRSA in der Wunde",      flags:["MRSA","Demenz","inkontinent"],  kind:"mrsa_dem", erreger:"mrsa" },
+  { kuerzel:"Herr Hartmann",  sex:"m", alter:84, diag:"Dekubitus; MRSA nachgewiesen",           flags:["MRSA","Demenz","inkontinent"],  kind:"mrsa_dem", erreger:"mrsa" },
+  { kuerzel:"Herr Lorenz",    sex:"m", alter:86, diag:"Harnwegsinfekt, 3MRGN E. coli",          flags:["3MRGN","Demenz","inkontinent"], kind:"mrgn3_dem", erreger:"ecoli-3mrgn" },
+  // Norovirus nachgewiesen / Verdacht
+  { kuerzel:"Frau Weber",     sex:"w", alter:76, diag:"Gastroenteritis, Norovirus-PCR positiv", flags:["Norovirus"],     kind:"noro", erreger:"noro" },
+  { kuerzel:"Herr Fuchs",     sex:"m", alter:63, diag:"Erbrechen, Durchfall – Noro nachgewiesen", flags:["Norovirus"],   kind:"noro", erreger:"noro" },
+  { kuerzel:"Herr Braun",     sex:"m", alter:63, diag:"Akute Gastroenteritis seit heute Nacht", flags:["Noro-Verdacht"], kind:"noro_v" },
+  { kuerzel:"Frau Seidel",    sex:"w", alter:81, diag:"Schwallartiges Erbrechen, Durchfall",    flags:["Noro-Verdacht"], kind:"noro_v" },
+  // C. difficile, VRE
+  { kuerzel:"Herr Bauer",     sex:"m", alter:69, diag:"C.-difficile-Diarrhö nach Antibiose",    flags:["C. difficile"], kind:"cdiff" },
+  { kuerzel:"Herr Osei",      sex:"m", alter:58, diag:"Postantibiotische Diarrhö",              flags:["C. difficile"], kind:"cdiff" },
+  { kuerzel:"Frau Horn",      sex:"w", alter:73, diag:"Wässrige Durchfälle, C. difficile positiv", flags:["C. difficile"], kind:"cdiff" },
+  { kuerzel:"Herr Fischer",   sex:"m", alter:71, diag:"VRE-Besiedlung, Wundkontrolle",          flags:["VRE"], kind:"vre", erreger:"vre" },
+  { kuerzel:"Frau Kaya",      sex:"w", alter:67, diag:"Harnwegsinfekt, VRE nachgewiesen",       flags:["VRE"], kind:"vre", erreger:"vre" },
+  // Tröpfcheninfektion nachgewiesen / Verdacht
+  { kuerzel:"Frau Krüger",    sex:"w", alter:58, diag:"Fieber, Husten – PCR positiv",           flags:["Influenza A"], kind:"tropf", erreger:"influenza-a" },
+  { kuerzel:"Herr Andersson", sex:"m", alter:70, diag:"Fieber, Gliederschmerzen – PCR positiv", flags:["Influenza B"], kind:"tropf", erreger:"influenza-b" },
+  { kuerzel:"Herr Sommer",    sex:"m", alter:78, diag:"Bronchitis, Erreger nachgewiesen",       flags:["RSV"],         kind:"tropf", erreger:"rsv" },
+  { kuerzel:"Frau Lindner",   sex:"w", alter:81, diag:"Bronchitis, Erreger nachgewiesen",       flags:["RSV"],         kind:"tropf", erreger:"rsv" },
+  { kuerzel:"Herr Schäfer",   sex:"m", alter:68, diag:"Fieber, Husten – PCR läuft",             flags:["Influenza-Verdacht"], kind:"verdacht", erreger:"influenza-a", verdacht:true },
+  { kuerzel:"Frau Graf",      sex:"w", alter:77, diag:"Atemnot, Husten – Abstrich läuft",       flags:["RSV-Verdacht"],       kind:"verdacht", erreger:"rsv", verdacht:true },
+  // Aerogen: Masern, Windpocken, MDR-Tbc (Vorraum bevorzugt) – offene sensible Tbc (Einzelzimmer)
+  { kuerzel:"Frau Papadopoulos", sex:"w", alter:34, diag:"Masern, ungeimpft",                   flags:["Masern"],     kind:"aerogen" },
+  { kuerzel:"Herr Becker",    sex:"m", alter:31, diag:"Windpocken, immunkompetent",             flags:["Windpocken"], kind:"aerogen" },
+  { kuerzel:"Herr Sokolov",   sex:"m", alter:54, diag:"Offene Lungen-Tbc, multiresistent",      flags:["MDR-Tbc"],    kind:"aerogen" },
+  { kuerzel:"Frau Kaiser",    sex:"w", alter:46, diag:"Masern mit Fieber und Ausschlag",        flags:["Masern"],     kind:"aerogen" },
+  { kuerzel:"Herr Nazari",    sex:"m", alter:47, diag:"Offene Lungen-Tbc, sensibel",            flags:["Tbc offen"],  kind:"tbc" },
+  { kuerzel:"Frau Schuster",  sex:"w", alter:63, diag:"Offene Lungen-Tbc, keine Resistenz",     flags:["Tbc offen"],  kind:"tbc" },
+  // Monitoring angeordnet
+  { kuerzel:"Frau Lefebvre",  sex:"w", alter:69, diag:"Akuter NSTEMI, Tag 1 nach Koronarintervention", flags:["Monitoring angeordnet"], kind:"monitor" },
+  { kuerzel:"Herr Karimi",    sex:"m", alter:61, diag:"Neu aufgetretenes Vorhofflimmern",       flags:["Monitoring angeordnet"], kind:"monitor" },
+  { kuerzel:"Herr Ludwig",    sex:"m", alter:74, diag:"Synkope, Rhythmusabklärung",             flags:["Monitoring angeordnet"], kind:"monitor" },
+  // Abwehrgeschwächt (keine Aplasie) / Aplasie, Neutropenie (Schutzisolation)
+  { kuerzel:"Frau Schmidt",   sex:"w", alter:68, diag:"Chemotherapie Tag 3, keine Aplasie",     flags:["Immunsupprimiert"], kind:"immun" },
+  { kuerzel:"Herr Kraus",     sex:"m", alter:59, diag:"Nierentransplantiert, Kontrolle",        flags:["Immunsupprimiert"], kind:"immun" },
+  { kuerzel:"Herr Schulz",    sex:"m", alter:67, diag:"Z. n. Stammzelltransplantation",         flags:["Aplasie"],     kind:"aplasie" },
+  { kuerzel:"Frau Meyer",     sex:"w", alter:64, diag:"Akute Leukämie nach Chemo",              flags:["Aplasie"],     kind:"aplasie" },
+  { kuerzel:"Herr Pohl",      sex:"m", alter:52, diag:"Lymphom, nach Chemotherapie",            flags:["Neutropenie"], kind:"aplasie" },
+  // Sterbebegleitung, Demenz/Unruhe
+  { kuerzel:"Herr Weiß",      sex:"m", alter:84, diag:"Palliativ, Tumorprogress",               flags:["Sterbebegleitung"], kind:"sterb" },
+  { kuerzel:"Herr Klein",     sex:"m", alter:88, diag:"End-stage COPD",                         flags:["Sterbebegleitung"], kind:"sterb" },
+  { kuerzel:"Frau Lindqvist", sex:"w", alter:84, diag:"End-stage Ovarialkarzinom",              flags:["Sterbebegleitung"], kind:"sterb" },
+  { kuerzel:"Frau Arnold",    sex:"w", alter:91, diag:"Demenz, Weglauftendenz",                 flags:["Demenz","Unruhe"],   kind:"unruhig" },
+  { kuerzel:"Frau Jung",      sex:"w", alter:86, diag:"Alzheimer-Demenz",                       flags:["Demenz","ruft laut"],kind:"unruhig" },
+  { kuerzel:"Herr Otto",      sex:"m", alter:87, diag:"Demenz, Exsikkose",                      flags:["Demenz","nachts unruhig"], kind:"unruhig" },
+  // 3MRGN (Normalstation: Basishygiene) / 4MRGN (Isolation)
+  { kuerzel:"Herr Al-Hassan", sex:"m", alter:66, diag:"Wundinfekt",                             flags:["3MRGN E. coli"],         kind:"mrgn3", erreger:"ecoli-3mrgn" },
+  { kuerzel:"Frau Ivanova",   sex:"w", alter:68, diag:"Harnwegsinfekt",                         flags:["3MRGN E. coli"],         kind:"mrgn3", erreger:"ecoli-3mrgn" },
+  { kuerzel:"Frau Zimmermann",sex:"w", alter:73, diag:"Pyelonephritis",                         flags:["3MRGN K. pneumoniae"],   kind:"mrgn3", erreger:"kpn-3mrgn" },
+  { kuerzel:"Herr Kowalski",  sex:"m", alter:71, diag:"Pneumonie",                              flags:["4MRGN K. pneumoniae"],   kind:"mrgn4", erreger:"kpn-4mrgn" },
+  { kuerzel:"Frau Öztürk",    sex:"w", alter:74, diag:"Wundinfekt",                             flags:["4MRGN A. baumannii"],    kind:"mrgn4", erreger:"aba-4mrgn" },
+  { kuerzel:"Frau Popović",   sex:"w", alter:83, diag:"Dekubitus III°",                         flags:["4MRGN K. pneumoniae"],   kind:"mrgn4", erreger:"kpn-4mrgn" },
+  { kuerzel:"Herr Baumann",   sex:"m", alter:68, diag:"Pneumonie",                              flags:["4MRGN P. aeruginosa"],   kind:"mrgn4", erreger:"pae-4mrgn" },
+  // Meningokokken: Isolation bis 24 h nach Beginn wirksamer Antibiose
+  { kuerzel:"Frau Hahn",      sex:"w", alter:23, diag:"Meningokokken-Meningitis, Antibiose seit 3 h", flags:["Meningokokken"], kind:"meningo" },
+  { kuerzel:"Herr Vogt",      sex:"m", alter:45, diag:"Meningokokken-Meningitis, Antibiose seit 6 h", flags:["Meningokokken"], kind:"meningo" },
+  { kuerzel:"Herr Jäger",     sex:"m", alter:38, diag:"Meningokokken-Meningitis, Antibiose seit 30 h", flags:["Meningokokken"], kind:"meningo24" },
+  { kuerzel:"Frau Kuhn",      sex:"w", alter:52, diag:"Meningokokken-Meningitis, Antibiose seit 2 Tagen", flags:["Meningokokken"], kind:"meningo24" },
+  // Herpes zoster, lokalisiert, immunkompetent
+  { kuerzel:"Frau Busch",     sex:"w", alter:72, diag:"Gürtelrose am Rumpf, Bläschen abgedeckt", flags:["Zoster lokalisiert"], kind:"zoster" },
+  { kuerzel:"Herr Winter",    sex:"m", alter:66, diag:"Gürtelrose, ein Segment, abgedeckt",     flags:["Zoster lokalisiert"], kind:"zoster" },
+  // Skabies
+  { kuerzel:"Herr Krämer",    sex:"m", alter:79, diag:"Starker Juckreiz, Krätzmilben gesichert", flags:["Skabies"], kind:"skabies" },
+  { kuerzel:"Frau Berger",    sex:"w", alter:74, diag:"Juckende Papeln, Skabies gesichert",     flags:["Skabies"], kind:"skabies" },
+  // Hepatitis B/C, HIV: keine Isolation
+  { kuerzel:"Herr Silva",     sex:"m", alter:48, diag:"Leberbiopsie geplant",                   flags:["Hepatitis C"], kind:"blut" },
+  { kuerzel:"Frau Okafor",    sex:"w", alter:39, diag:"Leistenhernie, Aufnahme zur OP",         flags:["HIV, stabil unter Therapie"], kind:"blut" },
+  { kuerzel:"Herr Wendt",     sex:"m", alter:57, diag:"Leberzirrhose, Abklärung",               flags:["Hepatitis B"], kind:"blut" },
+  // Aufnahmescreening ausstehend bei MRSA-Risiko
+  { kuerzel:"Frau Horvath",   sex:"w", alter:83, diag:"Aus dem Pflegeheim: Dauerkatheter, Dekubitus II°", flags:["MRSA-Screening läuft"], kind:"screening" },
+  { kuerzel:"Herr Franke",    sex:"m", alter:77, diag:"Verlegt aus anderer Klinik, chronische Wunde",     flags:["MRSA-Screening läuft"], kind:"screening" },
+];
+
+/* ---------- Mitpatient:innen: pro Runde neu gewürfelt ---------- */
+const ERREGER_LABEL = {
+  "influenza-a":"Influenza A", "influenza-b":"Influenza B", "rsv":"RSV", "mrsa":"MRSA", "vre":"VRE",
+  "noro":"Norovirus", "kpn-4mrgn":"4MRGN K. pneumoniae", "aba-4mrgn":"4MRGN A. baumannii",
+  "pae-4mrgn":"4MRGN P. aeruginosa", "ecoli-3mrgn":"3MRGN E. coli", "kpn-3mrgn":"3MRGN K. pneumoniae",
+};
+const ERREGER_FAMILY = {
+  tropf: ["influenza-a","influenza-b","rsv"],
+  mrgn4: ["kpn-4mrgn","aba-4mrgn","pae-4mrgn"],
+  mrgn3: ["ecoli-3mrgn","kpn-3mrgn"],
+};
+// v: [Diagnose, frische OP-Wunde?, Status-Chips]
+const RM_TYPES = {
+  stabil:     { kind:"stabil",  age:[52,84], v:[["Hypertonie, Stent"],["Divertikulitis"],["Herzinsuff. NYHA II"],["Diabetes-Einstellung"],["Pneumonie, Pneumokokken"],["Hüft-TEP Tag 4",1],["Knie-TEP Tag 5",1],["Cholezystektomie Tag 2",1]] },
+  stabil_mid: { kind:"stabil",  age:[31,49], v:[["Leistenhernie post-OP",1],["Gallenkolik"],["Nierenkolik"],["Bandscheibe, konservativ"]] },
+  jung:       { kind:"jung",    age:[19,28], v:[["Knieband-OP",1],["Appendizitis Tag 3",1],["Schlüsselbeinfraktur",1]] },
+  unruhig:    { kind:"unruhig", age:[79,92], v:[["Z. n. Sturz",0,[["Demenz","alert"]]],["Alzheimer",0,[["Demenz","alert"],["nachts unruhig","alert"]]],["Exsikkose",0,[["Demenz","alert"],["Weglauftendenz","alert"]]]] },
+  sterb:      { kind:"sterb",   age:[74,93], v:[["CA, palliativ",0,[["Sterbebegleitung","dark"]]],["End-stage Herzinsuff.",0,[["Sterbebegleitung","dark"]]]] },
+  blut:       { kind:"blut",    age:[34,66], v:[["Leistenhernie",0,[["Hepatitis C","alert"]]],["Nierenkolik",0,[["HIV","alert"]]],["Gallenkolik",0,[["Hepatitis B","alert"]]]] },
+  immun:      { kind:"immun",   age:[48,78], v:[["Chemo Tag 5",0,[["abwehrgeschwächt","alert"]]],["Nierentransplantiert",0,[["Immunsuppression","alert"]]]] },
+  mrsa:       { kind:"mrsa", erreger:"mrsa", age:[55,86], v:[["Wundinfekt",0,[["MRSA","warn"]]],["Ulcus cruris",0,[["MRSA","warn"]]]] },
+  mrsa_san:   { kind:"mrsa", erreger:"mrsa", sanierung:true, age:[55,86], v:[["Wundinfekt",0,[["MRSA · Sanierung Tag 2","warn"]]],["Ulcus cruris",0,[["MRSA · in Sanierung","warn"]]]] },
+  noro:       { kind:"noro", erreger:"noro", age:[55,88], v:[["Gastroenteritis",0,[["Norovirus nachgewiesen","warn"]]]] },
+  vre:        { kind:"vre",  erreger:"vre",  age:[55,86], v:[["Harnwegsinfekt",0,[["VRE","warn"]]],["Wundinfekt",0,[["VRE","warn"]]]] },
+  tropf:      { kind:"tropf", family:"tropf", cls:"warn",  age:[55,88], v:[["Bronchitis"],["Pneumonie"],["Fieber, Husten"]] },
+  mrgn4:      { kind:"mrgn4", family:"mrgn4", cls:"warn",  age:[55,86], v:[["Pneumonie"],["Wundinfekt"]] },
+  mrgn3:      { kind:"mrgn3", family:"mrgn3", cls:"alert", age:[55,86], v:[["Harnwegsinfekt"],["Pyelonephritis"]] },
+  monitor:    { kind:"stabil", monitor:true, age:[50,84], v:[["Vorhofflimmern"],["NSTEMI Tag 2"],["Synkope, Abklärung"]] },
+};
+const EMPTY_ROOMS = {
+  einzel:  { title:"Einzelzimmer",              chips:[{ t:"frei" }, { t:"eigenes Bad" }] },
+  vorraum: { title:"Isolierzimmer mit Vorraum", chips:[{ t:"frei" }, { t:"Vorraum" }, { t:"eigenes Bad" }] },
+  flur:    { title:"Einzelzimmer",              chips:[{ t:"frei" }, { t:"Bad auf dem Flur" }] },
+  desinf:  { title:"Einzelzimmer",              chips:[{ t:"eigenes Bad" }, { t:"Schlussdesinfektion läuft" }] },
+};
+
+function makeRoommate(spec, p, used) {
+  const T = RM_TYPES[spec.rm];
+  const sex = spec.sex === "opp" ? (p.sex === "m" ? "w" : "m") : p.sex;
+  let sn;
+  if (spec.clash) { sn = clashSurname(surnameOf(p.kuerzel), used.slice(1)); used.push(sn); }
+  else sn = pickSurname(used);
+  const variants = spec.noOp ? T.v.filter(x => !x[1]) : T.v;
+  const v = rPick(variants);
+  const age = T.age[0] + rInt(T.age[1] - T.age[0] + 1);
+  let erreger = T.erreger || null;
+  if (T.family) {
+    const fam = ERREGER_FAMILY[T.family];
+    if (spec.erreger === "same" && fam.includes(p.erreger)) erreger = p.erreger;
+    else if (spec.erreger === "other" && fam.includes(p.erreger)) erreger = rPick(fam.filter(e => e !== p.erreger));
+    else erreger = rPick(fam);
+  }
+  const chips = [{ t: `${age} J` }];
+  (v[2] || []).forEach(c => chips.push({ t: c[0], c: c[1] }));
+  if (T.family) chips.push({ t: ERREGER_LABEL[erreger], c: T.cls });
+  if (T.monitor) chips.push({ t: "Monitorplatz" });
+  chips.push({ t: v[0] });
+  const prefix = sex === "m" ? "Herr" : "Frau";
   return {
-    label: label + " · Bett 2",
-    roomType: "Doppelzimmer",
-    empty: false,
-    roommate: meta,
-    chips: meta.chips,
-    _correct: false
+    name: `${prefix} ${sn}`, line: `${prefix} ${sn}`, surname: sn, age, sex,
+    kind: T.kind, erreger, nachgewiesen: true, sanierung: !!T.sanierung,
+    diag: v[0], monitor: !!T.monitor, chips,
   };
 }
 
-function generateQuestion(patient) {
-  roomCounter = 100 + Math.floor(Math.random() * 40); // randomize starting room
-  const k = patient.kind;
-  const sx = patient.sex;
-
-  let correctOption;
-  if (k === "mrsa") {
-    correctOption = makeOption(nextRoom(), sx === "m" ? "rm_mrsa_m" : "rm_mrsa_w");
-  } else if (k === "mrgn4") {
-    // Wie MRSA — Einzel oder 4MRGN-Kohorte
-    if (Math.random() < 0.5) {
-      correctOption = makeOption(nextRoom(), sx === "m" ? "rm_mrgn4_m" : "rm_mrgn4_w");
-    } else {
-      correctOption = makeOption(nextRoom(), "empty_einzel");
-    }
-  } else if (k === "mrgn3") {
-    // 3MRGN: Standardhygiene, normales Doppel mit stable ist ok
-    const r = Math.random();
-    if (r < 0.4) {
-      correctOption = makeOption(nextRoom(), sx === "m" ? "rm_stable_m" : "rm_stable_w");
-    } else if (r < 0.7) {
-      correctOption = makeOption(nextRoom(), sx === "m" ? "rm_mrgn3_m" : "rm_mrgn3_w");
-    } else {
-      correctOption = makeOption(nextRoom(), "empty_einzel");
-    }
-  } else if (k === "jung") {
-    // Jung: anderer Junge oder stable Mittel-alter, gleiches Geschlecht
-    if (Math.random() < 0.5) {
-      correctOption = makeOption(nextRoom(), sx === "m" ? "rm_young_m" : "rm_young_w");
-    } else {
-      const poolKeys = sx === "m" ? ["rm_stable_m", "rm_stable_m2"] : ["rm_stable_w", "rm_stable_w2"];
-      correctOption = makeOption(nextRoom(), poolKeys[Math.floor(Math.random() * poolKeys.length)]);
-    }
-  } else if (k === "noro") {
-    if (Math.random() < 0.5) {
-      correctOption = makeOption(nextRoom(), sx === "w" ? "rm_noro_w" : "rm_noro_m");
-    } else {
-      correctOption = makeOption(nextRoom(), "empty_einzel");
-    }
-  } else if (k === "cdiff" || k === "vre" || k === "tropf" || k === "sterb") {
-    correctOption = makeOption(nextRoom(), "empty_einzel");
-  } else if (k === "aerogen") {
-    correctOption = makeOption(nextRoom(), "empty_einzel_schleuse");
-  } else if (k === "telemetrie") {
-    correctOption = makeOption(nextRoom(), "empty_monitor");
-  } else if (k === "immun") {
-    if (Math.random() < 0.5) {
-      correctOption = makeOption(nextRoom(), sx === "m" ? "rm_stable_m" : "rm_stable_w");
-    } else {
-      correctOption = makeOption(nextRoom(), "empty_einzel");
-    }
-  } else if (k === "unruhig") {
-    correctOption = makeOption(nextRoom(), sx === "m" ? "rm_stable_m" : "rm_stable_w");
-  } else {
-    const poolKeys = sx === "m" ? ["rm_stable_m", "rm_stable_m2"] : ["rm_stable_w", "rm_stable_w2"];
-    correctOption = makeOption(nextRoom(), poolKeys[Math.floor(Math.random() * poolKeys.length)]);
+let roomCounter = 100;
+function nextRoom() { roomCounter++; return `Zi ${roomCounter}`; }
+function buildOption(spec, p, used) {
+  if (spec.room) {
+    const R = EMPTY_ROOMS[spec.room];
+    return { label: nextRoom(), roomType: spec.room, title: R.title, empty: true, roommate: null, chips: R.chips, _correct: false };
   }
-  correctOption._correct = true;
-
-  // Four wrong options per kind
-  const sameStableKey  = sx === "m" ? "rm_stable_m"  : "rm_stable_w";
-  const sameStableKey2 = sx === "m" ? "rm_stable_m2" : "rm_stable_w2";
-  const oppSexKey      = sx === "m" ? "rm_stable_w"  : "rm_stable_m";
-  const sameImmunKey   = sx === "m" ? "rm_immun_m"   : "rm_immun_w";
-  const sameTropfKey   = sx === "m" ? "rm_tropf_m"   : "rm_tropf_w";
-  const sameNoroKey    = sx === "w" ? "rm_noro_w"    : "rm_noro_m";
-  const sameUnruhigKey = sx === "m" ? "rm_unruhig_m" : "rm_unruhig_w";
-  const sameSterbKey   = sx === "m" ? "rm_sterb_m"   : "rm_sterb_w";
-  const sameMrsaKey    = sx === "m" ? "rm_mrsa_m"    : "rm_mrsa_w";
-  const sameMrgn3Key   = sx === "m" ? "rm_mrgn3_m"   : "rm_mrgn3_w";
-  const sameMrgn4Key   = sx === "m" ? "rm_mrgn4_m"   : "rm_mrgn4_w";
-  const sameYoungKey   = sx === "m" ? "rm_young_m"   : "rm_young_w";
-  const wrongKeys = [];
-
-  if (k === "mrsa") {
-    wrongKeys.push(sameNoroKey, sameStableKey, sameImmunKey, sameMrgn4Key);
-  } else if (k === "mrgn4") {
-    // Wie MRSA — falsch: stable, immun, mrgn3 (Kreuzkombi), mrsa (andere Organismen)
-    wrongKeys.push(sameStableKey, sameImmunKey, sameMrgn3Key, sameMrsaKey);
-  } else if (k === "mrgn3") {
-    // 3MRGN: Standardhygiene reicht, aber NICHT zu Immun, 4MRGN, anderen Infekten
-    wrongKeys.push(sameImmunKey, sameMrgn4Key, sameMrsaKey, sameSterbKey);
-  } else if (k === "jung") {
-    // Jung: falsch bei Sterbebegleitung/Demenz (psychosozial), gegenteiligem Sex, altem Immun
-    wrongKeys.push(sameSterbKey, sameUnruhigKey, oppSexKey, sameImmunKey);
-  } else if (k === "noro") {
-    wrongKeys.push(sameImmunKey, sameStableKey, sameMrsaKey, sameSterbKey);
-  } else if (k === "cdiff") {
-    wrongKeys.push(sameStableKey, sameImmunKey, sameMrsaKey, sameSterbKey);
-  } else if (k === "vre") {
-    wrongKeys.push(sameStableKey, sameImmunKey, sameMrsaKey, sameUnruhigKey);
-  } else if (k === "tropf") {
-    wrongKeys.push(sameImmunKey, sameStableKey, sameMrsaKey, sameSterbKey);
-  } else if (k === "immun") {
-    wrongKeys.push(sameMrsaKey, sameNoroKey, sameMrgn4Key, sameMrgn3Key);
-  } else if (k === "sterb") {
-    wrongKeys.push(sameUnruhigKey, sameStableKey, sameMrsaKey, sameYoungKey);
-  } else if (k === "unruhig") {
-    wrongKeys.push(sameSterbKey, oppSexKey, sameImmunKey, sameYoungKey);
-  } else if (k === "aerogen") {
-    // Klassische Falle: normales Einzelzimmer OHNE Schleuse wirkt richtig, ist es aber nicht
-    wrongKeys.push("empty_einzel", sameStableKey, sameImmunKey, sameMrsaKey);
-  } else if (k === "telemetrie") {
-    wrongKeys.push("empty_einzel", sameStableKey, sameImmunKey, sameSterbKey);
-  } else {
-    // stabil
-    wrongKeys.push(oppSexKey, sameMrsaKey, sameSterbKey, sameMrgn4Key);
-  }
-
-  const wrongOptions = wrongKeys.slice(0, 2).map(key => {
-    const opt = makeOption(nextRoom(), key);
-    opt._correct = false;
-    return opt;
-  });
-
-  const options = [correctOption, ...wrongOptions];
-  options.sort(() => Math.random() - 0.5);
-  return options;
+  const rm = makeRoommate(spec, p, used);
+  return {
+    label: nextRoom() + (rm.monitor ? " · Überwachung" : "") + " · Bett 2",
+    roomType: rm.monitor ? "monitor" : "doppel", title: rm.line,
+    empty: false, roommate: rm, chips: rm.chips, _correct: false,
+  };
 }
+
+/* ---------- Regeln: Fehlertexte (kurz = Schicht, lang + Quelle = Übungsmodus) ---------- */
+const SRC_HAUS = "Hausstandard";
+const RULES = {
+  monitor:          { t:"Monitoring angeordnet – das Bett braucht einen Monitorplatz im Überwachungsbereich.", long:"Ist Monitoring angeordnet, braucht das Bett einen Monitoranschluss im Überwachungsbereich. Im normalen Zimmer ist das nicht möglich.", src:"Hausstandard (allgemeines Fachwissen)" },
+  monitor_einzel:   { t:"Kein Monitoranschluss – angeordnetes Monitoring ist hier nicht möglich.", long:"Ist Monitoring angeordnet, braucht das Bett einen Monitoranschluss im Überwachungsbereich. Ein Einzelzimmer ohne Monitor hilft hier nicht.", src:"Hausstandard (allgemeines Fachwissen)" },
+  desinf:           { t:"Schlussdesinfektion läuft noch – das Zimmer ist noch nicht belegbar.", long:"Nach Entlassung oder Aufhebung einer Isolation wird das Zimmer schlussdesinfiziert. Erst danach darf es neu belegt werden.", src:"KRINKO 2015, Kap. 3.8; I care Pflege 2025, S. 335; Pflege konkret Innere, S. 596" },
+  iso_bad:          { t:"Isolation braucht ein Einzelzimmer mit eigenem Bad und eigener Toilette.", long:"Ein Isolierzimmer ist ein Einzelzimmer mit eigenem Bad und eigener Toilette. Bei Durchfallerregern wie Noro oder C. difficile und bei Menschen, die Hygieneregeln nicht einhalten können, ist das besonders wichtig.", src:"KRINKO 2015, Kap. 2.9 und 3.3.2; Thiemes Pflege 2021, S. 1197 f." },
+  aerogen_doppel:   { t:"Aerogen übertragbar: kein Doppelzimmer – Einzelzimmer, bevorzugt mit Vorraum.", long:"Masern, Windpocken und MDR-Tbc werden über die Luft übertragen. Einzelunterbringung ist erforderlich, bevorzugt in einem Isolierzimmer mit Vorraum.", src:"KRINKO 2015, Kap. 3.3.2 und 3.3.3" },
+  aerogen_vorraum:  { t:"Isolierzimmer mit Vorraum ist frei – bei Masern, Windpocken, MDR-Tbc bevorzugt.", long:"Ein Einzelzimmer wäre möglich. KRINKO empfiehlt bei Masern, Windpocken und multiresistenter Tbc aber bevorzugt ein Isolierzimmer mit Vorraum – ist eins frei, nimm es. Unterdruck ist in der Regel nicht nötig.", src:"KRINKO 2015, Kap. 3.3.3" },
+  tbc_doppel:       { t:"Offene Tbc: aerogen übertragbar – Einzelzimmer, kein Doppelzimmer.", long:"Offene Lungentuberkulose wird über die Luft übertragen: Einzelzimmer, Tür geschlossen, häufig lüften. Bei sensibler Tbc reicht das normale Einzelzimmer.", src:"KRINKO 2015, Kap. 3.3.2; Thiemes Pflege 2021, S. 1186" },
+  cdiff:            { t:"C. difficile: Einzelzimmer mit eigener Toilette – Sporen über Stuhl, Hände, Flächen.", long:"C. difficile bildet Sporen, die Händedesinfektion nur unzureichend abtötet und die lange auf Flächen überleben. Deshalb Einzelzimmer mit eigener Toilette, solange der Durchfall besteht.", src:"Thiemes Pflege 2021, S. 1197; KRINKO 2015, Kap. 3.3.2" },
+  noro_v:           { t:"Noro-Verdacht: Einzelzimmer mit eigener Toilette – Kohorte erst nach Nachweis.", long:"Schutzmaßnahmen beginnen schon beim begründeten Verdacht. In eine Noro-Kohorte darf nur, bei wem das Norovirus nachgewiesen ist – sonst steckt sich womöglich jemand an, der etwas anderes hat.", src:"KRINKO 2015, Kap. 3.3.2 und 4; Thiemes Pflege 2021, S. 1198" },
+  noro:             { t:"Norovirus: Einzelzimmer mit eigener Toilette oder Kohorte mit nachgewiesenem Noro.", long:"Noroviren sind hoch ansteckend. Einzelzimmer mit eigener Toilette oder Kohorte mit anderen nachgewiesenen Noro-Fällen.", src:"Thiemes Pflege 2021, S. 1198; I care Krankheitslehre 2025, S. 143" },
+  verdacht:         { t:"Verdacht reicht: Einzelzimmer bis zum Befund – keine Kohorte mit bestätigten Fällen.", long:"Isoliert wird schon bei begründetem Verdacht. Mit bestätigten Fällen darf ein Verdachtsfall nicht zusammen: Er könnte einen anderen Erreger haben.", src:"KRINKO 2015, Kap. 3 und 4; I care Pflege 2025, S. 337" },
+  skabies:          { t:"Skabies: Einzelzimmer – Krätzmilben gehen über engen Hautkontakt über.", long:"Krätzmilben werden über direkten Haut-zu-Haut-Kontakt übertragen. Bei schwer kontrollierbarem Übertragungsweg wie Ektoparasiten ist ein Einzelzimmer nötig.", src:"KRINKO 2015, Kap. 3.1.1 und 3.3.2" },
+  meningo:          { t:"Meningokokken: Einzelzimmer bis 24 h nach Beginn wirksamer Antibiose.", long:"Meningokokken werden per Tröpfchen übertragen. Bis 24 Stunden nach Beginn einer wirksamen Antibiose Einzelzimmer, danach wird die Isolation aufgehoben.", src:"I care Pflege 2025, S. 337; Pflege konkret Innere, S. 657" },
+  screening:        { t:"MRSA-Risiko, Screening läuft: Einzelzimmer bis zum Befund.", long:"Risikopatient:innen (z. B. aus dem Pflegeheim, mit Katheter oder chronischer Wunde) werden bei Aufnahme gescreent. Bis zum Befund: Einzelzimmer bzw. Kontaktisolierung.", src:"I care Pflege 2025, S. 340; I care PflegeExamen 2023, S. 115" },
+  screening_kohorte:{ t:"Screening läuft, MRSA nicht nachgewiesen – keine MRSA-Kohorte, sondern Einzelzimmer.", long:"In eine MRSA-Kohorte darf nur, bei wem MRSA nachgewiesen ist. Bis zum Screening-Befund: Einzelzimmer.", src:"KRINKO 2015, Kap. 3.3.2; I care Pflege 2025, S. 340" },
+  aplasie_doppel:   { t:"Aplasie: Schutzisolation im Einzelzimmer – auch stabile Mitpatient:innen bringen Erreger mit.", long:"In der Aplasie (z. B. nach Stammzelltransplantation oder Chemo) fehlt die Abwehr fast ganz. Deshalb Schutzisolation im Einzelzimmer, möglichst mit Vorraum.", src:"Pflege konkret Innere, S. 452–454; I care Pflege 2025, S. 335; KRINKO 2015, Kap. 3.3.2" },
+  aplasie_vorraum:  { t:"Zimmer mit Vorraum ist frei – bei Schutzisolation in der Aplasie vorzuziehen.", long:"Schutzisolation gelingt am besten im Einzelzimmer mit Vorraum. Ist eins frei, ist es die bessere Wahl als das normale Einzelzimmer.", src:"Pflege Heute 2019, S. 1246 f.; Pflege konkret Innere, S. 452–454" },
+  hygienefaehig:    { t:"Kann Basishygiene nicht einhalten (Demenz, Inkontinenz) – Einzelzimmer mit eigenem Bad.", long:"Wer sich nicht hygienisch verhalten kann, gehört ins Einzelzimmer mit eigenem Bad – auch wenn sonst eine Kohorte oder ein Doppelzimmer möglich wäre.", src:"KRINKO 2015, Kap. 2.9 und 3.3.2" },
+  mrsa:             { t:"MRSA: Einzelzimmer oder Kohorte nur mit MRSA bei gleichem Sanierungsstand.", long:"MRSA wird über Kontakt übertragen, vor allem über die Hände. Einzelzimmer oder Kohorte mit anderen MRSA-Patient:innen gleichen Sanierungsstands.", src:"I care Pflege 2025, S. 340 f.; Pflege Heute 2019, S. 825" },
+  mrsa_sanierung:   { t:"Mitpatient:in ist in der MRSA-Sanierung – dann Einzelzimmer, keine Kohorte.", long:"Während einer MRSA-Sanierung gehört man ins Einzelzimmer. Eine Kohorte geht nur bei gleichem Sanierungsstand.", src:"I care Pflege 2025, S. 341; Pflege Heute 2019, S. 825" },
+  vre:              { t:"VRE: Kontaktisolierung – Einzelzimmer oder Kohorte nur mit anderen VRE-Patient:innen.", long:"VRE wird wie MRSA über Kontakt übertragen. Einzelzimmer oder Kohorte mit anderen VRE-Patient:innen.", src:"I care Pflege 2025, S. 341; Pflege Heute 2019, S. 825" },
+  tropf:            { t:"Tröpfcheninfektion: Einzelzimmer. Kohorte nur bei nachgewiesen gleichem Erreger.", long:"Bei Tröpfcheninfektion ist Einzelunterbringung nötig. Eine Kohorte geht nur, wenn bei beiden derselbe Erreger nachgewiesen ist.", src:"KRINKO 2015, Kap. 3.3.2; Thiemes Pflege 2021, S. 1186" },
+  tropf_anderer:    { dyn:true, t:"Verschiedene Erreger – Tröpfchen-Kohorte nur bei gleichem Erreger.", long:"Kohortieren darf man nur, wenn bei beiden derselbe Erreger nachgewiesen ist – sonst droht eine zusätzliche Infektion. RSV und Influenza oder Influenza A und B gehören nie zusammen.", src:"KRINKO 2015, Kap. 3.3.2 (S. 1159)" },
+  mrgn4:            { t:"4MRGN: Einzelzimmer. Kohorte nur bei gleicher Erregerart mit gleichem Resistenzmuster.", long:"4MRGN ist eine Resistenzkategorie, kein Erreger. Isolation im Einzelzimmer; eine Kohorte nur bei gleicher Erregerart mit gleichem Resistenzmuster.", src:"KRINKO 2015, Kap. 3.3.2; I care PflegeExamen 2023, S. 114" },
+  mrgn4_anderer:    { dyn:true, t:"4MRGN, aber andere Erregerart – keine Kohorte.", long:"4MRGN ist eine Resistenzkategorie, kein Erreger. Kohorte nur bei gleicher Erregerart mit gleichem Resistenzmuster – sonst kann ein zweiter Erreger übertragen werden.", src:"KRINKO 2015, Kap. 3.3.2 (S. 1159)" },
+  mrgn4_mrgn3:      { t:"4MRGN nicht zu 3MRGN – der 4MRGN-Erreger könnte auf den Mitpatienten übergehen.", long:"Ein Isolat mit anderen Resistenzeigenschaften spricht gegen die gemeinsame Unterbringung: Der 3MRGN-Patient könnte zusätzlich den resistenteren 4MRGN-Erreger erwerben.", src:"KRINKO 2015, Kap. 3.3.2" },
+  mrgn3_mrgn4:      { t:"3MRGN nicht zu 4MRGN – der Patient könnte den resistenteren Erreger erwerben.", long:"Ein Isolat mit anderen Resistenzeigenschaften spricht gegen die gemeinsame Unterbringung: Der 3MRGN-Patient könnte zusätzlich den resistenteren 4MRGN-Erreger erwerben.", src:"KRINKO 2015, Kap. 3.3.2" },
+  mrgn3_immun:      { t:"3MRGN nicht neben Abwehrgeschwächte – für sie reicht Basishygiene nicht aus.", long:"Auf Normalstation reicht bei 3MRGN die Basishygiene – aber nicht als Schutz für abwehrgeschwächte Mitpatient:innen.", src:"KRINKO 2015, Kap. 3.2.2; Pflege Heute 2019, S. 825" },
+  immun_mrgn3:      { t:"Abwehrgeschwächt: nicht neben 3MRGN – Basishygiene schützt hier nicht genug.", long:"Auf Normalstation reicht bei 3MRGN die Basishygiene – aber nicht als Schutz für abwehrgeschwächte Mitpatient:innen.", src:"KRINKO 2015, Kap. 3.2.2; Pflege Heute 2019, S. 825" },
+  immun_infekt:     { t:"Abwehrgeschwächt: nicht neben infektiöse Patient:innen – hohes Infektionsrisiko.", long:"Abwehrgeschwächte sind besonders anfällig. Neben infektiösen Mitpatient:innen drohen schwere Infektionen.", src:"KRINKO 2015, Kap. 3.2.2 und 3.3.2; I care Pflege 2025, S. 335" },
+  rm_immun:         { t:"Mitpatient:in ist abwehrgeschwächt – keine infektiösen Patient:innen dazulegen.", long:"Abwehrgeschwächte sind besonders anfällig. Infektiöse Patient:innen gehören nicht in ihr Zimmer.", src:"KRINKO 2015, Kap. 3.2.2 und 3.3.2" },
+  zoster_immun:     { t:"Zoster nicht neben Abwehrgeschwächte – der Bläscheninhalt ist ansteckend.", long:"Der Bläscheninhalt kann bei Nicht-Immunen Windpocken auslösen; Immunsupprimierte sind besonders gefährdet. Bläschen abdecken und nicht neben Abwehrgeschwächte oder Schwangere legen.", src:"Pflege konkret Innere, S. 630; Thiemes Pflege 2021, Kap. 41.3" },
+  rm_infekt:        { dyn:true, t:"Mitpatient:in ist isolationspflichtig – Nicht-Betroffene gehören nicht dazu.", long:"Isolationsregeln gelten in beide Richtungen: Eine Kohorte ist nur für Patient:innen mit nachgewiesen gleichem Erreger. Alle anderen schützt man, indem man sie nicht dazulegt.", src:"KRINKO 2015, Kap. 3.3.2; I care Pflege 2025, S. 340" },
+  sterb_doppel:     { t:"Sterbebegleitung möglichst im Einzelzimmer – für Privatsphäre und Angehörige.", long:"Sterbende brauchen Ruhe, Privatsphäre und Platz für Angehörige, die auch übernachten können. Deshalb nach Möglichkeit Einzelzimmer.", src:SRC_HAUS },
+  sterb_unruhig:    { t:"Sterbende brauchen Ruhe – nicht neben unruhige Mitpatient:innen.", long:"Sterbende brauchen Ruhe und Raum für Angehörige. Neben unruhigen Mitpatient:innen ist das nicht möglich.", src:SRC_HAUS },
+  unruhig_sterb:    { t:"Demenz/Unruhe nicht neben Sterbebegleitung – Sterbende brauchen Ruhe.", long:"Sterbende brauchen Ruhe und Raum für Angehörige. Unruhige Mitpatient:innen stören das.", src:SRC_HAUS },
+  rm_sterb:         { t:"Im Zimmer läuft Sterbebegleitung – dort kein zweites Bett belegen.", long:"Wo jemand im Sterben liegt, braucht es Ruhe und Platz für Angehörige. Ein zweites Bett dort zu belegen, belastet alle.", src:SRC_HAUS },
+  jung_sterb:       { t:"Ungünstig: Junge Patient:innen neben Sterbebegleitung sind stark belastet.", long:"Junge Patient:innen neben Sterbenden oder Menschen mit Demenz sind psychisch stark belastet – wenn möglich vermeiden.", src:SRC_HAUS },
+  jung_unruhig:     { t:"Ungünstig: Junge Patient:innen neben Demenz/Unruhe sind stark belastet.", long:"Junge Patient:innen neben Sterbenden oder Menschen mit Demenz sind psychisch stark belastet – wenn möglich vermeiden.", src:SRC_HAUS },
+  unruhig_jung:     { t:"Demenz/Unruhe nicht neben junge Patient:innen – für sie sehr belastend.", long:"Junge Patient:innen neben Menschen mit Demenz oder Unruhe sind psychisch stark belastet – wenn möglich vermeiden.", src:SRC_HAUS },
+  nachtruhe:        { t:"Nächtliche Unruhe stört die Nachtruhe – Einzelzimmer oder Mitpatient:in mit ähnlichem Bedarf.", long:"Nächtliche Unruhe stört die Nachtruhe orientierter Mitpatient:innen. Besser ein Einzelzimmer oder eine Mitpatient:in mit ähnlichem Bedarf – nicht neben Sterbende oder junge Patient:innen.", src:SRC_HAUS },
+  geschlecht:       { t:"Gemischtgeschlechtlich im Doppelzimmer – auf Normalstation nur auf Wunsch (z. B. Ehepaar).", long:"Mehrbettzimmer werden nach Geschlecht getrennt belegt. Ausnahmen nur auf ausdrücklichen Wunsch, z. B. bei Ehepaaren.", src:SRC_HAUS },
+  name:             { t:"Ähnlicher Nachname im selben Zimmer – Verwechslungsgefahr.", long:"Gleiche oder ähnlich klingende Namen im selben Zimmer führen leicht zu Verwechslungen bei Medikamenten, Proben oder Eingriffen. Deshalb verteilen und „Namensgleichheit“ in der Kurve vermerken.", src:"Hausstandard (Patientensicherheit)" },
+  freihalten:       { t:"Einzelzimmer wird für Isolation und Sterbebegleitung gebraucht – hier passt ein Doppelbett.", long:"Einzelzimmer sind knapp und werden für Isolation und Sterbebegleitung gebraucht. Wer keine Isolation braucht, bekommt ein passendes Doppelzimmerbett.", src:SRC_HAUS },
+  freihalten_blut:  { t:"Hepatitis B/C, HIV: keine Isolation nötig – Einzelzimmer freihalten.", long:"Hepatitis B/C und HIV werden über Blut übertragen, nicht im normalen Kontakt. Bei nicht blutenden Patient:innen ist keine Isolation nötig – ein Einzelzimmer wäre Überisolation.", src:"I care Pflege 2025, S. 337; Thiemes Pflege 2021, S. 1186" },
+  freihalten_meningo:{ t:"Antibiose wirkt seit über 24 h – Isolation aufgehoben, Einzelzimmer freihalten.", long:"Nach 24 Stunden wirksamer Antibiose wird die Meningokokken-Isolation aufgehoben. Weiter im Einzelzimmer festzuhalten wäre Überisolation.", src:"I care Pflege 2025, S. 337; Pflege konkret Innere, S. 657" },
+  freihalten_zoster:{ t:"Lokalisierter Zoster: abdecken reicht – Einzelzimmer freihalten.", long:"Ansteckend ist nur der Bläscheninhalt. Bläschen abdecken und nicht neben Abwehrgeschwächte legen; eine Isolierung ist sonst nicht nötig.", src:"Pflege konkret Innere, S. 630; Thiemes Pflege 2021, Kap. 41.3" },
+  freihalten_mrgn3: { t:"Normalstation: Bei 3MRGN reicht Basishygiene – Einzelzimmer freihalten.", long:"Auf Normalstation (kein Risikobereich) reicht bei 3MRGN die Basishygiene, wenn die Mitpatient:in keine Wunde und keine Abwehrschwäche hat. Das Einzelzimmer wird für Isolationspflichtige gebraucht.", src:"Allgemeines Fachwissen (KRINKO-MRGN-Empfehlung 2012); Hausstandard" },
+};
+
+/* ---------- Begründungen der richtigen Wahl ---------- */
+const REASONS = {
+  stabil_doppel:   { cat:"keine_iso", t:"Passt: keine Isolation, gleiches Geschlecht, keine Konflikte im Zimmer.", long:"Keine Isolation nötig, gleiches Geschlecht, kein Namenskonflikt und keine belastende Situation im Zimmer. Das Einzelzimmer bleibt frei für Isolation und Sterbebegleitung.", src:SRC_HAUS },
+  rm_blut:         { cat:"keine_iso", t:o => `Passt: ${rmStatus(o) || "Hepatitis/HIV"} der Mitpatient:in braucht keine Isolation.`, long:"Hepatitis B/C und HIV werden über Blut übertragen, nicht im normalen Kontakt. Bei nicht blutenden Patient:innen ist keine Isolation nötig.", src:"I care Pflege 2025, S. 337; Thiemes Pflege 2021, S. 1186" },
+  rm_mrgn3:        { cat:"basishygiene", t:"Normalstation: Bei 3MRGN reicht Basishygiene – Doppelzimmer passt.", long:"Auf Normalstation (kein Risikobereich) reicht bei 3MRGN die Basishygiene, wenn die Mitpatient:in keine frische Wunde und keine Abwehrschwäche hat. In Risikobereichen wie der Hämatologie wird isoliert.", src:"Allgemeines Fachwissen (KRINKO-MRGN-Empfehlung 2012); KRINKO 2015, Kap. 3.2.2" },
+  mrgn3_doppel:    { cat:"basishygiene", t:"Normalstation: Bei 3MRGN reicht Basishygiene – Mitpatient:in ohne Wunde und Abwehrschwäche.", long:"Auf Normalstation (kein Risikobereich) reicht bei 3MRGN die Basishygiene, wenn die Mitpatient:in keine Wunde und keine Abwehrschwäche hat. Das Einzelzimmer bleibt frei.", src:"Allgemeines Fachwissen (KRINKO-MRGN-Empfehlung 2012); Hausstandard" },
+  mrgn3_mrgn3:     { cat:"basishygiene", t:"Normalstation: Bei 3MRGN reicht Basishygiene – das Doppelzimmer ist in Ordnung.", long:"Auf Normalstation (kein Risikobereich) reicht bei 3MRGN die Basishygiene. Das Einzelzimmer bleibt frei für Isolationspflichtige.", src:"Allgemeines Fachwissen (KRINKO-MRGN-Empfehlung 2012); Hausstandard" },
+  einzel_mangels:  { cat:"mangels", t:"Kein passendes Doppelzimmerbett frei – dann ist das Einzelzimmer richtig.", long:"Einzelzimmer werden für Isolation und Sterbebegleitung freigehalten. Passt aber kein Doppelzimmerbett (Geschlecht, Name, Mitpatient:in), ist das Einzelzimmer die richtige Wahl.", src:SRC_HAUS },
+  jung_jung:       { cat:"psycho", t:"Gleichaltrige zusammen – psychosozial günstig.", long:"Junge Patient:innen liegen gut mit Gleichaltrigen. Neben Sterbenden oder Menschen mit Demenz wären sie stark belastet.", src:SRC_HAUS },
+  jung_stabil:     { cat:"psycho", t:"Neben ruhiger, stabiler Mitpatient:in – keine Belastung durch Sterben oder Demenz.", long:"Junge Patient:innen neben Sterbenden oder Menschen mit Demenz sind psychisch stark belastet. Eine ruhige, stabile Mitpatient:in passt.", src:SRC_HAUS },
+  mrsa_einzel:     { cat:"einzel_iso", t:"MRSA: Einzelzimmer mit Kontaktisolierung – richtig.", long:"MRSA wird über Kontakt übertragen, vor allem über die Hände. Einzelzimmer oder Kohorte mit MRSA-Patient:innen gleichen Sanierungsstands.", src:"I care Pflege 2025, S. 340 f.; Pflege konkret Innere, S. 596" },
+  mrsa_kohorte:    { cat:"kohorte", t:"MRSA-Kohorte zulässig: beide MRSA, keine:r in der Sanierung.", long:"Mehrere MRSA-Patient:innen dürfen zusammen, wenn bei allen MRSA nachgewiesen ist und der Sanierungsstand gleich ist. Während einer Sanierung: Einzelzimmer.", src:"Pflege Heute 2019, S. 825; KRINKO 2015, Kap. 3.3.2" },
+  mrsa_dem_einzel: { cat:"hygienefaehig", t:"Kann Basishygiene nicht einhalten – Einzelzimmer statt Kohorte.", long:"Wer sich wegen Demenz oder Inkontinenz nicht hygienisch verhalten kann, gehört ins Einzelzimmer mit eigenem Bad – auch wenn eine Kohorte sonst möglich wäre.", src:"KRINKO 2015, Kap. 2.9 und 3.3.2" },
+  mrgn3_dem_einzel:{ cat:"hygienefaehig", t:"3MRGN, aber Basishygiene nicht möglich – Einzelzimmer mit eigenem Bad.", long:"Bei 3MRGN reicht auf Normalstation sonst die Basishygiene. Wer sie wegen Demenz oder Inkontinenz nicht einhalten kann, gehört ins Einzelzimmer mit eigenem Bad.", src:"KRINKO 2015, Kap. 2.9 und 3.3.2" },
+  noro_einzel:     { cat:"einzel_iso", t:"Norovirus: Einzelzimmer mit eigener Toilette – richtig.", long:"Noroviren sind hoch ansteckend (Stuhl, Erbrochenes, Flächen). Einzelzimmer mit eigener Toilette; Kohorte nur mit anderen nachgewiesenen Noro-Fällen.", src:"Thiemes Pflege 2021, S. 1198; KRINKO 2015, Kap. 3.3.2" },
+  noro_kohorte:    { cat:"kohorte", t:"Beide mit nachgewiesenem Norovirus – Kohorte zulässig.", long:"Ist das Norovirus bei beiden nachgewiesen, ist eine Kohorte möglich. Mit einem bloßen Verdachtsfall dagegen nicht.", src:"Thiemes Pflege 2021, S. 1198; KRINKO 2015, Kap. 3.3.2" },
+  noro_v_einzel:   { cat:"verdacht", t:"Noro-Verdacht: Einzelzimmer mit eigener Toilette – richtig.", long:"Schutzmaßnahmen beginnen schon beim begründeten Verdacht. Eine Kohorte gibt es erst, wenn das Norovirus nachgewiesen ist.", src:"KRINKO 2015, Kap. 3 und 4; Thiemes Pflege 2021, S. 1198" },
+  cdiff_einzel:    { cat:"einzel_iso", t:"C. difficile: Einzelzimmer mit eigener Toilette – Sporen bleiben lange infektiös.", long:"C. difficile bildet Sporen, die Händedesinfektion nur unzureichend abtötet und die lange auf Flächen überleben. Deshalb Einzelzimmer mit eigener Toilette.", src:"Thiemes Pflege 2021, S. 1197; KRINKO 2015, Kap. 3.3.2" },
+  vre_einzel:      { cat:"einzel_iso", t:"VRE: Kontaktisolierung im Einzelzimmer – richtig.", long:"VRE wird wie MRSA über Kontakt übertragen. Einzelzimmer oder Kohorte mit anderen VRE-Patient:innen.", src:"I care Pflege 2025, S. 341; Pflege Heute 2019, S. 825" },
+  vre_kohorte:     { cat:"kohorte", t:"Beide mit VRE – Kohorte zulässig.", long:"VRE wird über Kontakt übertragen. Patient:innen mit nachgewiesenem VRE dürfen als Kohorte zusammenliegen.", src:"I care Pflege 2025, S. 341; Pflege Heute 2019, S. 825" },
+  tropf_einzel:    { cat:"einzel_iso", t:"Tröpfcheninfektion: Einzelzimmer – andere Patient:innen geschützt.", long:"Bei Tröpfcheninfektion ist Einzelunterbringung nötig. Eine Kohorte geht nur mit nachgewiesen gleichem Erreger.", src:"KRINKO 2015, Kap. 3.3.2; Thiemes Pflege 2021, S. 1186" },
+  tropf_kohorte:   { cat:"kohorte", t:"Gleicher Erreger nachgewiesen – Tröpfchen-Kohorte ist erlaubt.", long:"Eine Kohorte ist zulässig, wenn bei beiden derselbe Erreger nachgewiesen ist, z. B. zweimal Influenza A. RSV und Influenza gehören nie zusammen.", src:"KRINKO 2015, Kap. 3.3.2; I care Krankheitslehre 2025, S. 143" },
+  verdacht_einzel: { cat:"verdacht", t:"Verdacht reicht: Einzelzimmer bis zum Befund.", long:"Isoliert wird schon bei begründetem Verdacht. Bis zum Befund keine Kohorte mit bestätigten Fällen – es könnte ein anderer Erreger sein.", src:"KRINKO 2015, Kap. 3 und 4; I care Pflege 2025, S. 337" },
+  aerogen_vorraum: { cat:"vorraum", t:"Isolierzimmer mit Vorraum – die beste Wahl bei aerogener Übertragung.", long:"Masern, Windpocken und MDR-Tbc werden über die Luft übertragen. Sie gehören ins Einzelzimmer, bevorzugt in ein Isolierzimmer mit Vorraum. Unterdruck ist in der Regel nicht nötig.", src:"KRINKO 2015, Kap. 3.3.3" },
+  aerogen_einzel:  { cat:"einzel_iso", t:"Kein Vorraum-Zimmer frei: Einzelzimmer, Tür zu – kein Doppelzimmer.", long:"Aerogen übertragbare Erkrankungen brauchen immer ein Einzelzimmer. Ist kein Isolierzimmer mit Vorraum frei, ist das Einzelzimmer mit geschlossener Tür richtig.", src:"KRINKO 2015, Kap. 3.3.2 und 3.3.3" },
+  tbc_einzel:      { cat:"einzel_iso", t:"Offene, sensible Tbc: Einzelzimmer reicht – kein Doppelzimmer.", long:"Offene Lungen-Tbc wird über die Luft übertragen: Einzelzimmer, Tür geschlossen, häufig lüften. Ein Vorraum wird nur bei Masern, Windpocken und MDR-Tbc bevorzugt.", src:"KRINKO 2015, Kap. 3.3.2; Thiemes Pflege 2021, S. 1186" },
+  monitor_ok:      { cat:"monitor", t:"Überwachungsplatz mit Monitor – das angeordnete Monitoring ist möglich.", long:"Angeordnetes Monitoring braucht einen Überwachungsplatz mit Monitor. Im normalen Zimmer fehlt der Anschluss.", src:"Hausstandard (allgemeines Fachwissen)" },
+  immun_doppel:    { cat:"schutz_nachbar", t:"Abwehrgeschwächt, aber keine Aplasie: Doppelzimmer mit nicht-infektiöser Person vertretbar.", long:"Ohne Aplasie ist ein Doppelzimmer mit einer nicht-infektiösen Mitpatient:in vertretbar. Infektiöse und 3MRGN-Patient:innen gehören nicht dazu.", src:"KRINKO 2015, Kap. 3.2.2; allgemeines Fachwissen" },
+  immun_einzel:    { cat:"schutz_nachbar", t:"Kein passendes Doppelzimmer frei – Einzelzimmer schützt Abwehrgeschwächte.", long:"Abwehrgeschwächte dürfen nicht neben infektiöse oder 3MRGN-Patient:innen. Ist kein passendes Doppelzimmerbett frei, ist das Einzelzimmer die sichere Wahl.", src:"KRINKO 2015, Kap. 3.2.2; I care Pflege 2025, S. 335" },
+  aplasie_einzel:  { cat:"schutz", t:"Aplasie: Schutzisolation im Einzelzimmer – richtig.", long:"In der Aplasie fehlt die Abwehr fast ganz. Schutzisolation im Einzelzimmer, möglichst mit Vorraum – auch ein stabiler Mitpatient bringt Erreger mit.", src:"Pflege konkret Innere, S. 452–454; I care Pflege 2025, S. 335; KRINKO 2015, Kap. 3.3.2" },
+  aplasie_vorraum: { cat:"schutz", t:"Aplasie: Schutzisolation im Zimmer mit Vorraum – die beste Wahl.", long:"In der Aplasie fehlt die Abwehr fast ganz. Schutzisolation gelingt am besten im Einzelzimmer mit Vorraum.", src:"Pflege Heute 2019, S. 1246 f.; Pflege konkret Innere, S. 452–454" },
+  sterb_einzel:    { cat:"sterb", t:"Einzelzimmer: Ruhe, Privatsphäre und Platz für Angehörige.", long:"Sterbende brauchen Ruhe, Privatsphäre und Platz für Angehörige, die auch übernachten können. Deshalb nach Möglichkeit Einzelzimmer.", src:SRC_HAUS },
+  unruhig_unruhig: { cat:"psycho", t:"Ähnlicher Bedarf: beide mit Demenz/Unruhe – keine fremde Nachtruhe gestört.", long:"Nächtliche Unruhe stört die Nachtruhe orientierter Mitpatient:innen. Eine Mitpatient:in mit ähnlichem Bedarf passt – nicht neben Sterbende oder junge Patient:innen, möglichst stützpunktnah.", src:SRC_HAUS },
+  unruhig_einzel:  { cat:"mangels", t:"Kein Bett mit ähnlichem Bedarf frei – Einzelzimmer, möglichst stützpunktnah.", long:"Nächtliche Unruhe stört die Nachtruhe orientierter Mitpatient:innen. Ist kein Bett bei einer Mitpatient:in mit ähnlichem Bedarf frei, ist ein Einzelzimmer in Stützpunktnähe richtig.", src:SRC_HAUS },
+  mrgn4_einzel:    { cat:"einzel_iso", t:"4MRGN: Einzelzimmer mit Kontaktisolierung – richtig.", long:"4MRGN wird in allen Bereichen isoliert. Einzelzimmer; Kohorte nur bei gleicher Erregerart mit gleichem Resistenzmuster.", src:"I care PflegeExamen 2023, S. 114; KRINKO 2015, Kap. 3.3.2" },
+  mrgn4_kohorte:   { cat:"kohorte", t:"Kohorte zulässig: beide haben denselben 4MRGN-Erreger.", long:"4MRGN ist eine Resistenzkategorie. Kohorte nur, wenn beide dieselbe Erregerart mit gleichem Resistenzmuster haben – wie hier.", src:"KRINKO 2015, Kap. 3.3.2" },
+  meningo_einzel:  { cat:"einzel_iso", t:"Meningokokken: Einzelzimmer bis 24 h nach Beginn wirksamer Antibiose.", long:"Meningokokken werden per Tröpfchen übertragen. Isolation bis 24 Stunden nach Beginn einer wirksamen Antibiose; enge Kontaktpersonen erhalten eine Chemoprophylaxe.", src:"I care Pflege 2025, S. 337; I care Krankheitslehre 2025, S. 807; Pflege konkret Innere, S. 657" },
+  meningo24_doppel:{ cat:"keine_iso", t:"Antibiose wirkt seit über 24 h – Isolation aufgehoben, Doppelzimmer passt.", long:"Nach 24 Stunden wirksamer Antibiose sind Meningokokken-Patient:innen nicht mehr ansteckend. Die Isolation wird aufgehoben, das Einzelzimmer bleibt frei.", src:"I care Pflege 2025, S. 337; Pflege konkret Innere, S. 657" },
+  zoster_doppel:   { cat:"keine_iso", t:"Lokalisierter Zoster, abgedeckt: Doppelzimmer mit immunkompetenter Person reicht.", long:"Ansteckend ist nur der Bläscheninhalt. Bläschen abdecken und nicht neben Abwehrgeschwächte, Nicht-Immune oder Schwangere legen; eine Isolierung ist sonst nicht nötig.", src:"Pflege konkret Innere, S. 630; Thiemes Pflege 2021, Kap. 41.3" },
+  skabies_einzel:  { cat:"einzel_iso", t:"Skabies: Einzelzimmer – Übertragung über engen Hautkontakt.", long:"Krätzmilben werden über direkten Haut-zu-Haut-Kontakt übertragen. Bei schwer kontrollierbarem Übertragungsweg wie Ektoparasiten: Einzelunterbringung.", src:"KRINKO 2015, Kap. 3.1.1 und 3.3.2" },
+  blut_doppel:     { cat:"keine_iso", t:"Hepatitis B/C, HIV: keine Isolation nötig – Doppelzimmer ist richtig.", long:"Hepatitis B/C und HIV werden über Blut übertragen, nicht im normalen Kontakt. Bei nicht blutenden Patient:innen ist keine Isolation nötig; ein Einzelzimmer wäre Überisolation.", src:"I care Pflege 2025, S. 337; Thiemes Pflege 2021, S. 1186" },
+  screening_einzel:{ cat:"verdacht", t:"MRSA-Risiko, Screening läuft: Einzelzimmer bis zum Befund.", long:"Risikopatient:innen (z. B. aus dem Pflegeheim, mit Katheter oder chronischer Wunde) werden bei Aufnahme gescreent und bis zum Befund isoliert.", src:"I care Pflege 2025, S. 340; I care PflegeExamen 2023, S. 115" },
+  // „Befund kommt nach“
+  befund_mrsa:     { t:"MRSA-Befund: Indexpatient:in ins Einzelzimmer, Mitpatient:in als Kontaktperson screenen.", long:"Die Indexpatientin kommt sofort ins Einzelzimmer (oder in eine bestehende MRSA-Kohorte). Die Mitpatientin ist Kontaktperson und wird gescreent; bis zum Befund kein neuer Patient in ihr Zimmer, danach Schlussdesinfektion.", src:"KRINKO 2015, Kap. 3.3.2; Pflege konkret Innere, S. 596; Pflege Heute 2019, S. 824" },
+  befund_noro_pos: { t:"Noro jetzt nachgewiesen – Kohorte mit nachgewiesenem Noro möglich, Einzelzimmer wird frei.", long:"Ist das Norovirus nachgewiesen, ist eine Kohorte mit anderen nachgewiesenen Noro-Fällen möglich. So wird das Einzelzimmer für den nächsten Verdachtsfall frei.", src:"KRINKO 2015, Kap. 3.3.2; Thiemes Pflege 2021, S. 1198" },
+  befund_noro_48:  { t:"48 h symptomfrei: Isolation aufheben, Schlussdesinfektion.", long:"Die Noro-Isolation endet frühestens 48 Stunden nach Ende von Erbrechen und Durchfall. Danach Schlussdesinfektion; die Händehygiene bleibt noch etwa zwei Wochen besonders wichtig.", src:"Thiemes Pflege 2021, S. 1198; KRINKO 2015, Kap. 3.8" },
+  befund_noro_24:  { t:"Noch keine 48 h symptomfrei – Isolation beibehalten.", long:"Die Noro-Isolation endet frühestens 48 Stunden nach Ende von Erbrechen und Durchfall. Vorher bleibt die Isolation bestehen.", src:"Thiemes Pflege 2021, S. 1198; KRINKO 2015, Kap. 3.8" },
+  befund_meningo_ok:{ t:"24 h wirksame Antibiose: Isolation aufheben.", long:"Meningokokken sind bis 24 Stunden nach Beginn einer wirksamen Antibiose ansteckend. Danach wird die Isolation aufgehoben. Enge Kontaktpersonen erhalten eine Chemoprophylaxe.", src:"I care Pflege 2025, S. 337; I care Krankheitslehre 2025, S. 807; Pflege konkret Innere, S. 657" },
+  befund_meningo_nein:{ t:"Noch keine 24 h Antibiose – Isolation beibehalten.", long:"Meningokokken sind bis 24 Stunden nach Beginn einer wirksamen Antibiose ansteckend. Bis dahin bleibt die Isolation bestehen.", src:"I care Pflege 2025, S. 337; Pflege konkret Innere, S. 657" },
+  befund_verdacht: { t:"Verdacht ausgeräumt: Isolation aufheben, Schlussdesinfektion – Einzelzimmer wird frei.", long:"Wird der Verdacht ausgeräumt, wird die Isolation aufgehoben und das Zimmer schlussdesinfiziert. So wird das Einzelzimmer frei für den nächsten Isolationsfall.", src:"KRINKO 2015, Kap. 3.8; I care Pflege 2025, S. 340" },
+};
+function rmStatus(o) {
+  if (!o || !o.roommate) return "";
+  const c = o.roommate.chips.find(x => x.c);
+  return c ? c.t : "";
+}
+function reasonText(o) {
+  const R = o && REASONS[o._reason];
+  if (!R) return "Gute Wahl – keine Regel verletzt.";
+  return typeof R.t === "function" ? R.t(o) : R.t;
+}
+
+/* ---------- Regelprüfung (beide Richtungen + Rundenkontext) ---------- */
+const FREIHALTEN_KINDS = ["stabil","jung","mrgn3","blut","zoster","meningo24"];
+const FREIHALTEN_ID = { blut:"freihalten_blut", meningo24:"freihalten_meningo", zoster:"freihalten_zoster", mrgn3:"freihalten_mrgn3" };
+const VORRAUM_KINDS = ["aerogen","aplasie"];
+const COHORT_KINDS = ["mrsa","noro","vre","tropf","mrgn4"];
+const INFEKT_KINDS = ["mrsa","mrsa_dem","noro","noro_v","cdiff","vre","tropf","verdacht","aerogen","tbc","mrgn4","meningo","skabies","screening","zoster"];
+const ISO_PATIENT_KINDS = ["mrsa","mrsa_dem","mrgn3_dem","noro","noro_v","cdiff","vre","tropf","verdacht","aerogen","tbc","mrgn4","meningo","skabies","screening","aplasie"];
+
+function cohortOk(p, rm) {
+  if (!COHORT_KINDS.includes(rm.kind) || p.kind !== rm.kind) return false;
+  return !!p.erreger && p.erreger === rm.erreger && !p.verdacht && rm.nachgewiesen && !p.sanierung && !rm.sanierung;
+}
+function prob(id, t) { return { id, t: t || RULES[id].t }; }
+
+function checkPairBase(p, o) {
+  const out = [];
+  const add = (id, t) => out.push(prob(id, t));
+  const k = p.kind, rm = o.roommate;
+  if (k === "monitor" && o.roomType !== "monitor") add(o.empty ? "monitor_einzel" : "monitor");
+  if (o.roomType === "desinf") add("desinf");
+  if (o.roomType === "flur" && ISO_PATIENT_KINDS.includes(k)) add("iso_bad");
+  if (!rm) return out;
+
+  // Patient-Seite: Isolation
+  switch (k) {
+    case "aerogen":   add("aerogen_doppel"); break;
+    case "tbc":       add("tbc_doppel"); break;
+    case "cdiff":     add("cdiff"); break;
+    case "noro_v":    add("noro_v"); break;
+    case "verdacht":  add("verdacht"); break;
+    case "skabies":   add("skabies"); break;
+    case "meningo":   add("meningo"); break;
+    case "aplasie":   add("aplasie_doppel"); break;
+    case "screening": add(rm.kind === "mrsa" ? "screening_kohorte" : "screening"); break;
+    case "mrsa_dem": case "mrgn3_dem": add("hygienefaehig"); break;
+    case "mrsa":  if (!cohortOk(p, rm)) add(rm.kind === "mrsa" && rm.sanierung ? "mrsa_sanierung" : "mrsa"); break;
+    case "noro":  if (!cohortOk(p, rm)) add("noro"); break;
+    case "vre":   if (!cohortOk(p, rm)) add("vre"); break;
+    case "tropf":
+      if (!cohortOk(p, rm)) {
+        if (rm.kind === "tropf") add("tropf_anderer", `${ERREGER_LABEL[p.erreger]} und ${ERREGER_LABEL[rm.erreger]} sind verschiedene Erreger – keine Kohorte.`);
+        else add("tropf");
+      }
+      break;
+    case "mrgn4":
+      if (!cohortOk(p, rm)) {
+        if (rm.kind === "mrgn3") add("mrgn4_mrgn3");
+        else if (rm.kind === "mrgn4") add("mrgn4_anderer", `4MRGN, aber andere Erregerart (${ERREGER_LABEL[p.erreger].slice(6)} / ${ERREGER_LABEL[rm.erreger].slice(6)}) – keine Kohorte.`);
+        else add("mrgn4");
+      }
+      break;
+    case "mrgn3": if (rm.kind === "mrgn4") add("mrgn3_mrgn4"); break;
+  }
+  const patientIso = out.length > 0;
+  if (k === "sterb") add(rm.kind === "unruhig" ? "sterb_unruhig" : "sterb_doppel");  // Hausstandard, zuerst nennen
+
+  // Schutz Abwehrgeschwächter (beide Richtungen)
+  if (k === "immun" && INFEKT_KINDS.includes(rm.kind)) add("immun_infekt");
+  if (k === "immun" && rm.kind === "mrgn3") add("immun_mrgn3");
+  if (k === "mrgn3" && rm.kind === "immun") add("mrgn3_immun");
+  if (k === "zoster" && rm.kind === "immun") add("zoster_immun");
+  else if (INFEKT_KINDS.includes(k) && rm.kind === "immun") add("rm_immun");
+
+  // Gegenrichtung: isolationspflichtige Mitpatient:in
+  if (!patientIso && COHORT_KINDS.includes(rm.kind) && !cohortOk(p, rm))
+    add("rm_infekt", `Mitpatient:in hat ${ERREGER_LABEL[rm.erreger]} – Nicht-Betroffene gehören nicht in dieses Zimmer.`);
+
+  // Hausstandard: Sterbebegleitung, Demenz/Unruhe, junge Patient:innen
+  if (rm.kind === "sterb") add(k === "unruhig" ? "unruhig_sterb" : (p.alter < 30 ? "jung_sterb" : "rm_sterb"));
+  if (k === "unruhig" && rm.age < 30) add("unruhig_jung");
+  if (p.alter < 30 && rm.kind === "unruhig") add("jung_unruhig");
+  if ((k === "unruhig") !== (rm.kind === "unruhig") && p.alter >= 30 && rm.age >= 30 && k !== "sterb" && rm.kind !== "sterb")
+    add("nachtruhe");
+
+  // Hausstandard: Geschlecht, Namensgleichheit (Patientensicherheit)
+  if (rm.sex !== p.sex) add("geschlecht");
+  if (similarName(surnameOf(p.kuerzel), rm.surname)) add("name");
+  return out;
+}
+
+// ctx = alle Optionen der Runde (für „Einzelzimmer freihalten“ und „Vorraum bevorzugt“)
+function checkPair(p, o, ctx) {
+  const out = checkPairBase(p, o);
+  if (o.empty && ctx) {
+    if (VORRAUM_KINDS.includes(p.kind) && o.roomType === "einzel" && ctx.some(x => x.roomType === "vorraum"))
+      out.push(prob(p.kind === "aplasie" ? "aplasie_vorraum" : "aerogen_vorraum"));
+    if (FREIHALTEN_KINDS.includes(p.kind) && ctx.some(x => x !== o && !x.empty && x.roomType === "doppel" && checkPairBase(p, x).length === 0))
+      out.push(prob(FREIHALTEN_ID[p.kind] || "freihalten"));
+  }
+  return out;
+}
+
+/* ---------- Rundengenerator: genau eine gültige Option, mind. ein Beinahe-Treffer ---------- */
+const S = (rm, x) => Object.assign({ rm, sex: "same" }, x || {});
+const O = (rm, x) => Object.assign({ rm, sex: "opp" }, x || {});
+const C = spec => Object.assign({}, spec, { clash: true });
+const E = { room: "einzel" }, V = { room: "vorraum" }, F = { room: "flur" }, D = { room: "desinf" };
+const W = (spec, w) => Object.assign({}, spec, { w });   // Gewicht für die Auswahl als Beinahe-Treffer
+// c = richtige Option, r = Begründung, near = Beinahe-Treffer, wrong = weitere Falschoptionen
+const SCEN = {
+  stabil: [
+    { w: 4,   c: S("stabil"),  r: "stabil_doppel", near: [W(C(S("stabil")), 3.5), E, F, D, W(V, 0.7), W(S("unruhig"), 0.5)], wrong: [O("stabil"), S("sterb"), S("mrsa"), S("tropf"), S("vre"), S("noro")] },
+    { w: 3,   c: S("blut"), r: "rm_blut", near: [W(C(S("stabil")), 2), E, F, D, W(S("unruhig"), 0.5)], wrong: [S("sterb"), O("blut"), S("mrsa"), S("vre")] },
+    { w: 1.5, minL: 4, noOpPatient: true, c: S("mrgn3"), r: "rm_mrgn3", near: [W(C(S("stabil")), 2), E, D, S("mrgn4")], wrong: [S("sterb"), O("mrgn3"), S("mrsa")] },
+    { w: 2,   c: E, r: "einzel_mangels", near: [W(C(S("stabil")), 2), W(O("stabil"), 0.5), S("sterb"), D, S("unruhig")], wrong: [S("mrsa"), S("tropf"), S("noro"), S("vre")] },
+  ],
+  jung: [
+    { w: 3,   c: S("jung"),       r: "jung_jung",   near: [W(C(S("jung")), 2.5), E, F, D, W(S("unruhig"), 0.6)], wrong: [O("jung"), S("sterb"), S("mrsa"), S("tropf")] },
+    { w: 3,   c: S("stabil_mid"), r: "jung_stabil", near: [W(C(S("stabil_mid")), 2.5), E, F, D, W(S("unruhig"), 0.6)], wrong: [O("stabil_mid"), S("sterb"), S("mrsa"), S("noro")] },
+    { w: 1.5, c: S("stabil"),     r: "jung_stabil", near: [W(C(S("stabil")), 2), E, F, D, S("unruhig")], wrong: [O("jung"), S("sterb"), S("vre")] },
+    { w: 1.5, c: E, r: "einzel_mangels", near: [W(C(S("jung")), 2), D, S("unruhig"), S("sterb")], wrong: [O("jung"), S("mrsa"), O("stabil_mid")] },
+  ],
+  mrsa: [
+    { w: 1,   c: E,         r: "mrsa_einzel",  near: [F, D, S("stabil"), C(S("mrsa")), S("mrsa_san")], wrong: [S("vre"), S("immun"), S("noro"), O("mrsa"), S("mrgn4")] },
+    { w: 1.5, c: S("mrsa"), r: "mrsa_kohorte", near: [S("stabil"), S("mrsa_san"), S("vre"), D], wrong: [O("mrsa"), S("immun"), S("mrgn4"), S("tropf")] },
+  ],
+  mrsa_dem:  [ { w: 1, c: E, r: "mrsa_dem_einzel",  near: [W(S("mrsa"), 1.5), F, D, S("stabil")], wrong: [S("unruhig"), S("vre"), S("mrsa_san")] } ],
+  mrgn3_dem: [ { w: 1, c: E, r: "mrgn3_dem_einzel", near: [W(S("mrgn3", { erreger: "same" }), 1.5), F, D, S("stabil", { noOp: true })], wrong: [S("unruhig"), S("blut")] } ],
+  noro: [
+    { w: 1,   c: E,         r: "noro_einzel",  near: [F, D, S("stabil"), C(S("noro"))], wrong: [S("mrsa"), S("tropf"), O("noro"), S("immun")] },
+    { w: 1.5, c: S("noro"), r: "noro_kohorte", near: [S("stabil"), S("mrsa"), D], wrong: [O("noro"), S("immun"), S("vre")] },
+  ],
+  noro_v: [ { w: 1, c: E, r: "noro_v_einzel", near: [W(S("noro"), 1.5), F, D, S("stabil")], wrong: [S("immun"), S("mrsa"), S("tropf")] } ],
+  cdiff:  [ { w: 1, c: E, r: "cdiff_einzel",  near: [F, D, S("stabil"), S("noro")], wrong: [S("immun"), S("mrsa"), S("vre")] } ],
+  vre: [
+    { w: 1,   c: E,        r: "vre_einzel",  near: [F, D, S("stabil"), S("mrsa"), C(S("vre"))], wrong: [S("immun"), O("vre"), S("noro")] },
+    { w: 1.5, c: S("vre"), r: "vre_kohorte", near: [S("stabil"), S("mrsa"), D], wrong: [O("vre"), S("immun"), S("mrgn4")] },
+  ],
+  tropf: [
+    { w: 1,   c: E, r: "tropf_einzel", near: [W(S("tropf", { erreger: "other" }), 1.5), F, D, S("stabil")], wrong: [S("immun"), O("tropf", { erreger: "same" }), S("mrsa")] },
+    { w: 1.5, c: S("tropf", { erreger: "same" }), r: "tropf_kohorte", near: [W(S("tropf", { erreger: "other" }), 2), S("stabil"), D], wrong: [O("tropf", { erreger: "same" }), S("immun"), S("noro")] },
+  ],
+  verdacht: [ { w: 1, c: E, r: "verdacht_einzel", near: [W(S("tropf", { erreger: "same" }), 1.5), F, D, S("stabil")], wrong: [S("immun"), S("tropf", { erreger: "other" })] } ],
+  aerogen: [
+    { w: 3, c: V, r: "aerogen_vorraum", near: [W(E, 2), F, D, S("stabil")], wrong: [S("tropf"), S("immun"), S("jung")] },
+    { w: 2, c: E, r: "aerogen_einzel",  near: [F, D, S("stabil"), S("tropf")], wrong: [S("immun"), S("mrsa"), O("stabil")] },
+  ],
+  tbc:     [ { w: 1, c: E, r: "tbc_einzel", near: [F, D, S("stabil"), S("tropf")], wrong: [S("immun"), S("mrsa"), S("jung")] } ],
+  monitor: [ { w: 1, c: S("monitor"), r: "monitor_ok", near: [W(S("stabil"), 1.5), E, D, W(C(S("monitor")), 1.5)], wrong: [O("stabil"), S("unruhig"), S("blut")] } ],
+  immun: [
+    { w: 3, c: S("stabil"), r: "immun_doppel", near: [S("mrgn3"), W(C(S("stabil")), 1.5), D], wrong: [S("mrsa"), S("tropf"), S("noro"), S("vre")] },
+    { w: 2, c: E,           r: "immun_einzel", near: [S("mrgn3"), C(S("stabil")), W(O("stabil"), 0.5), D], wrong: [S("mrsa"), S("tropf"), S("noro")] },
+  ],
+  aplasie: [
+    { w: 1, c: V, r: "aplasie_vorraum", near: [W(E, 2), F, D, S("stabil")], wrong: [S("immun"), S("mrgn3")] },
+    { w: 1, c: E, r: "aplasie_einzel",  near: [F, D, S("stabil"), S("immun")], wrong: [S("mrgn3"), S("blut")] },
+  ],
+  sterb: [ { w: 1, c: E, r: "sterb_einzel", near: [W(D, 1.5), S("stabil")], wrong: [S("unruhig"), S("jung"), S("mrsa")] } ],
+  unruhig: [
+    { w: 2, c: S("unruhig"), r: "unruhig_unruhig", near: [W(S("stabil"), 2), W(C(S("unruhig")), 1.5), S("sterb"), S("jung"), D], wrong: [O("unruhig"), S("mrsa"), S("tropf")] },
+    { w: 2, c: E,            r: "unruhig_einzel",  near: [W(S("stabil"), 2), S("sterb"), S("jung"), D, C(S("unruhig"))], wrong: [O("unruhig"), S("mrsa")] },
+  ],
+  mrgn3: [
+    { w: 2,   c: S("stabil", { noOp: true }),     r: "mrgn3_doppel", near: [E, F, D, S("immun"), S("mrgn4")], wrong: [S("sterb"), S("mrsa"), O("stabil")] },
+    { w: 1.5, c: S("mrgn3", { erreger: "same" }), r: "mrgn3_mrgn3",  near: [E, F, D, S("immun"), S("mrgn4")], wrong: [S("sterb"), S("vre"), O("mrgn3", { erreger: "same" })] },
+    { w: 1,   c: E, r: "einzel_mangels", near: [S("immun"), S("mrgn4"), C(S("stabil", { noOp: true })), D], wrong: [S("sterb"), S("mrsa"), O("stabil")] },
+  ],
+  mrgn4: [
+    { w: 1,   c: E, r: "mrgn4_einzel", near: [W(S("mrgn4", { erreger: "other" }), 1.5), F, D, S("mrgn3"), S("stabil")], wrong: [S("mrsa"), S("immun")] },
+    { w: 1.5, c: S("mrgn4", { erreger: "same" }), r: "mrgn4_kohorte", near: [W(S("mrgn4", { erreger: "other" }), 2), S("mrgn3"), S("stabil"), D], wrong: [S("mrsa"), O("mrgn4", { erreger: "same" }), S("immun")] },
+  ],
+  meningo:   [ { w: 1, c: E, r: "meningo_einzel", near: [F, D, S("stabil")], wrong: [S("immun"), S("tropf"), S("jung")] } ],
+  meningo24: [ { w: 1, c: S("stabil"), r: "meningo24_doppel", near: [E, F, D, W(C(S("stabil")), 1.5)], wrong: [S("sterb"), O("stabil"), S("mrsa")] } ],
+  zoster:    [ { w: 1, c: S("stabil"), r: "zoster_doppel", near: [W(S("immun"), 1.5), E, F, D, C(S("stabil"))], wrong: [S("sterb"), O("stabil"), S("mrsa")] } ],
+  skabies:   [ { w: 1, c: E, r: "skabies_einzel", near: [F, D, S("stabil")], wrong: [S("immun"), S("unruhig"), S("mrsa")] } ],
+  blut: [
+    { w: 2, c: S("stabil"), r: "blut_doppel", near: [E, W(C(S("stabil")), 1.5), V, F, D], wrong: [S("mrsa"), S("sterb"), O("stabil")] },
+    { w: 1, c: S("blut"),   r: "blut_doppel", near: [E, C(S("stabil")), D], wrong: [S("mrsa"), S("sterb"), O("blut")] },
+  ],
+  screening: [ { w: 1, c: E, r: "screening_einzel", near: [F, D, S("stabil"), W(S("mrsa"), 1.5)], wrong: [S("immun"), S("vre")] } ],
+};
+const WRONG_W = 0.6;  // Gewicht „weitere Falschoption" gegenüber Beinahe-Treffer bei der 2. Falschoption
+const L0_RM = ["stabil","stabil_mid","jung","unruhig","sterb","blut"];
+function specAllowed(spec, L, p) {
+  if (spec.room === "vorraum" && L < 3 && !VORRAUM_KINDS.includes(p.kind)) return false;
+  if (spec.rm && L === 0 && !L0_RM.includes(spec.rm)) return false;
+  if (spec.rm === "mrgn3" && p.op) return false; // 3MRGN nicht neben frische OP-Wunde – wird gar nicht erst angeboten
+  return true;
+}
+
+function generateQuestion(patient, level) {
+  const L = level == null ? 6 : level;
+  const alts = (SCEN[patient.kind] || SCEN.stabil)
+    .filter(a => (a.minL || 0) <= L && specAllowed(a.c, L, patient) && !(a.noOpPatient && patient.op));
+  if (!alts.length) return null;
+  for (let attempt = 0; attempt < 80; attempt++) {
+    roomCounter = 100 + rInt(40);
+    const alt = rWeighted(alts, a => a.w);
+    const near = alt.near.filter(s => specAllowed(s, L, patient));
+    const wrong = alt.wrong.filter(s => specAllowed(s, L, patient));
+    if (!near.length) continue;
+    const s1 = rWeighted(near, x => x.w || 1);              // Pflicht: mindestens ein Beinahe-Treffer
+    const pool2 = near.filter(x => x !== s1).map(x => ({ s: x, w: x.w || 1 }))
+      .concat(wrong.map(x => ({ s: x, w: (x.w || 1) * WRONG_W })))
+      .filter(x => !(s1.clash && x.s.clash));               // nie zwei Namenskonflikte in einer Runde
+    if (!pool2.length) continue;
+    const s2 = rWeighted(pool2, x => x.w).s;
+    const used = [surnameOf(patient.kuerzel)];
+    const specs = rShuffle([{ s: alt.c, ok: true }, { s: s1 }, { s: s2 }]);
+    const options = specs.map(x => {
+      const o = buildOption(x.s, patient, used);
+      if (x.ok) { o._correct = true; o._reason = alt.r; }
+      return o;
+    });
+    const valid = options.filter(o => checkPair(patient, o, options).length === 0);
+    if (valid.length === 1 && valid[0]._correct) return options;
+  }
+  return null;
+}
+
+/* ---------- Karrierestufen: welche Fallarten kommen vor ---------- */
+const LEVEL_KIND_GATES = (() => {
+  const steps = [
+    ["stabil","jung"],                                             // 1. Jahr – Geschlecht, Name, Alter, Einzelzimmer freihalten
+    ["mrsa","noro","noro_v","blut"],                               // 2. Jahr – Iso-Basics, Überisolation erkennen
+    ["cdiff","vre","tropf","verdacht","skabies"],                  // 3. Jahr – mehr Iso, Verdachtsfälle
+    ["sterb","unruhig","screening","mrsa_dem","zoster"],           // Pflegefachkraft – psychosozial, Screening, Hygienefähigkeit
+    ["immun","aplasie","mrgn3","mrgn3_dem","meningo","meningo24"], // Praxisanleitung – Schutzisolation, 3MRGN, Meningokokken
+    ["mrgn4","monitor","tbc"],                                     // Stationsleitung
+  ];
+  const out = []; let acc = [];
+  steps.forEach(s => { acc = acc.concat(s); out.push(acc.slice()); });
+  out.push(null);                                                  // Pflegedirektion – alles, inkl. Masern/Windpocken/MDR-Tbc
+  return out;
+})();
+
+/* ---------- „Befund kommt nach“ (ab Stufe 3) ---------- */
+const BEFUND_TYPES = [
+  { id:"mrsa_pos", minL:2 }, { id:"noro_pos", minL:2 }, { id:"noro_48", minL:2 },
+  { id:"verdacht_neg", minL:2 }, { id:"meningo_24", minL:4 },
+];
+function makeBefund(level, forceId, weightFn) {
+  const L = level == null ? 6 : level;
+  const types = BEFUND_TYPES.filter(t => t.minL <= L);
+  const type = (forceId && BEFUND_TYPES.find(t => t.id === forceId)) || rWeighted(types, t => (weightFn ? weightFn(t.id) : 1));
+  const sex = Math.random() < 0.5 ? "w" : "m";
+  const pre = sex === "m" ? "Herr" : "Frau";
+  const used = [];
+  const nm = () => `${pre} ${pickSurname(used)}`;
+  const age = (a, b) => a + rInt(b - a + 1);
+  roomCounter = 100 + rInt(40);
+  const zA = nextRoom(), zB = nextRoom(), zC = nextRoom();
+  let b;
+  if (type.id === "mrsa_pos") {
+    const x = nm(), y = nm();
+    const yDiag = rPick(["Hüft-TEP Tag 3, offene Wunde", "Pneumonie, Pneumokokken", "Diabetes-Einstellung"]);
+    b = { kick:"Labor ruft an", title:"MRSA-Screening positiv",
+      text:`${x}, ${age(64, 88)}, seit gestern auf ${zA} – das Aufnahmescreening ist positiv.`,
+      beds:[[`Bett 1 · ${x}`, "MRSA positiv (neu)"], [`Bett 2 · ${y}`, yDiag]],
+      foot:[`Freies Einzelzimmer: ${zB}`, "Kohorte: keine frei"],
+      answers:[
+        { t:`${x} ins freie Einzelzimmer, ${y} als Kontaktperson screenen lassen`, ok:true },
+        { t:`Beide bleiben – Kontaktisolation am Bett von ${x} reicht`, why:"MRSA nachgewiesen: Einzelzimmer oder MRSA-Kohorte – nicht neben Nicht-Besiedelte." },
+        rPick([
+          { t:"Beide bleiben zusammen – als MRSA-Kohorte", why:`Kohorte nur bei Nachweis – bei ${y} ist kein MRSA nachgewiesen.` },
+          { t:`${x} ins Einzelzimmer, Bett 1 sofort neu belegen`, why:`${y} ist Kontaktperson: bis zum Befund kein neues Bett in diesem Zimmer.` },
+        ]),
+      ], reason:"befund_mrsa" };
+  } else if (type.id === "noro_pos") {
+    const x = nm(), z = nm(), w = nm(), v = nm();
+    b = { kick:"Befund da", title:"Norovirus bestätigt",
+      text:`${x}, Noro-Verdacht im Einzelzimmer ${zA}: PCR positiv. Das Einzelzimmer wird für eine Aufnahme gebraucht.`,
+      beds:[[`${zA} · ${x}`, "Norovirus jetzt nachgewiesen"], [`${zB} · ${z}`, "Norovirus nachgewiesen, Bett 2 frei"]],
+      answers:[
+        { t:`${x} zu ${z} in die Noro-Kohorte – Einzelzimmer wird frei`, ok:true },
+        { t:`${x} zu ${w} (stabil), Isolation nur am Bett`, why:"Norovirus nicht zu Nicht-Erkrankten – Einzelzimmer oder Noro-Kohorte." },
+        { t:`${x} zu ${v} – Durchfall, Noro-Verdacht`, why:"Kohorte nur mit nachgewiesenem Noro – ein Verdachtsfall kann etwas anderes haben." },
+      ], reason:"befund_noro_pos" };
+  } else if (type.id === "noro_48") {
+    const x = nm(); const h = rPick([50, 52, 60, 24, 30, 36]); const done = h >= 48;
+    b = { kick:"Verlauf", title:`Noro: symptomfrei seit ${h}\u00a0h`,
+      text:`${x}, Norovirus bestätigt: seit ${h} Stunden kein Erbrechen und kein Durchfall mehr.`,
+      beds:[[`${zA} · ${x}`, "Einzelzimmer, Noro-Isolation"], [`${zB} · Bett 2`, "frei (Doppelzimmer)"]],
+      answers:[
+        { t:"Isolation aufheben, Schlussdesinfektion, ins Doppelzimmer verlegen", ok:done, why:done ? null : "Noro: Isolation bis mindestens 48 h nach Ende der Symptome." },
+        { t:"Isolation beibehalten – noch keine 48 h symptomfrei", ok:!done, why:done ? "48 h symptomfrei sind erreicht – weiter isolieren wäre Überisolation." : null },
+        { t:"Isolation aufheben, Einzelzimmer ohne Desinfektion neu belegen", why:"Nach Aufhebung der Isolation: erst Schlussdesinfektion, dann neu belegen." },
+      ], reason: done ? "befund_noro_48" : "befund_noro_24" };
+  } else if (type.id === "meningo_24") {
+    const x = nm(); const h = rPick([26, 30, 36, 6, 12, 18]); const done = h >= 24;
+    b = { kick:"Verlauf", title:`Meningokokken: Antibiose seit ${h}\u00a0h`,
+      text:`${x}, Meningokokken-Meningitis, wirksame Antibiose seit ${h} Stunden. Kreislauf stabil.`,
+      beds:[[`${zA} · ${x}`, "Einzelzimmer, Tröpfchen-Iso"], [`${zB} · Bett 2`, "frei (Doppelzimmer)"]],
+      answers:[
+        { t:"Isolation aufheben, Schlussdesinfektion – Doppelzimmer möglich", ok:done, why:done ? null : "Meningokokken: Isolation bis 24 h nach Beginn wirksamer Antibiose." },
+        { t:"Isolation beibehalten – noch keine 24 h Antibiose", ok:!done, why:done ? "24 h wirksame Antibiose sind erreicht – Isolation aufheben." : null },
+        { t:"Isolation bis zum Ende der Antibiose fortführen", why:"Isoliert wird nur bis 24 h nach Beginn wirksamer Antibiose." },
+      ], reason: done ? "befund_meningo_ok" : "befund_meningo_nein" };
+  } else {
+    const x = nm(), z = nm(); const flu = Math.random() < 0.5;
+    b = flu
+      ? { kick:"Befund da", title:"Verdacht nicht bestätigt",
+          text:`${x}, Influenza-Verdacht im Einzelzimmer ${zA}: PCR negativ, kein anderer Hinweis auf eine Infektion.`,
+          beds:[[`${zA} · ${x}`, "Einzelzimmer, Tröpfchen-Iso"], [`${zB} · ${z}`, "Influenza A, Bett 2 frei"]],
+          answers:[
+            { t:"Isolation aufheben, Schlussdesinfektion – Einzelzimmer wird frei", ok:true },
+            { t:"Vorsichtshalber bis zur Entlassung isoliert lassen", why:"Verdacht ausgeräumt: Isolation aufheben – das Einzelzimmer wird gebraucht." },
+            { t:`In die Influenza-Kohorte zu ${z} verlegen`, why:"Kein Nachweis – nicht zu Erkrankten in die Kohorte." },
+          ], reason:"befund_verdacht" }
+      : { kick:"Befund da", title:"MRSA-Screening negativ",
+          text:`${x}, aus dem Pflegeheim, bis zum Screening im Einzelzimmer ${zA}: alle Abstriche MRSA-negativ.`,
+          beds:[[`${zA} · ${x}`, "Einzelzimmer, Kontakt-Iso"], [`${zB} · ${z}`, "MRSA, Bett 2 frei"]],
+          answers:[
+            { t:"Isolation aufheben, Schlussdesinfektion – Einzelzimmer wird frei", ok:true },
+            { t:"Vorsichtshalber bis zur Entlassung isoliert lassen", why:"Screening negativ: Isolation aufheben – das Einzelzimmer wird gebraucht." },
+            { t:`In die MRSA-Kohorte zu ${z} verlegen`, why:"MRSA nicht nachgewiesen – nicht in die MRSA-Kohorte." },
+          ], reason:"befund_verdacht" };
+  }
+  b.id = type.id;
+  b.names = used.slice();
+  return b;
+}
+
+/* ---------- „Richtig! Aber warum?“ – rundenbezogen ----------
+   Richtige Antwort: die entscheidende Regel dieser Runde (aus Begründung + Rundenkontext).
+   Falsche Antworten: die Fehlannahme, die zu den beiden angebotenen Falschoptionen führen würde.
+   Keine Begriffe, die in der Runde nicht vorkommen. */
+const NB = "\u00a0";
+function whyLabel(p) {
+  const f = (p.flags[0] || "").split(",")[0];
+  return ({ zoster:"Zoster", tbc:"Offene Tbc", screening:"MRSA-Risiko", mrsa_dem:"MRSA", mrgn3_dem:"3MRGN", mrgn3:"3MRGN", mrgn4:"4MRGN" })[p.kind] || f;
+}
+function rmLabel(o) {
+  const c = o && o.roommate && o.roommate.chips.find(x => x.c);
+  return c ? c.t.replace(/ · .*/, "").replace(/ nachgewiesen$/, "") : "";
+}
+const hasSanierung = os => os.some(o => o.roommate && o.roommate.sanierung);
+// je richtige Begründung eine kurze und eine lange Fassung – gewählt wird so, dass die Länge nichts verrät
+const WHY_OK = {
+  stabil_doppel:   () => ["Keine Isolation – Doppelbett passt", "Keine Isolation nötig – passendes Doppelbett nutzen"],
+  rm_blut:         (p, os, L, c) => [`${rmLabel(c)}: keine Isolation nötig`, `${rmLabel(c)} der Mitpatient:in braucht keine Isolation`],
+  rm_mrgn3:        () => ["Normalstation: Basishygiene reicht", "3MRGN auf Normalstation: Basishygiene reicht aus"],
+  mrgn3_doppel:    () => ["Normalstation: Basishygiene reicht", "3MRGN auf Normalstation: Basishygiene reicht aus"],
+  mrgn3_mrgn3:     () => ["Normalstation: Basishygiene reicht", "3MRGN auf Normalstation: Basishygiene reicht aus"],
+  einzel_mangels:  () => ["Kein passendes Doppelbett frei", "Kein passendes Doppelbett frei – also Einzelzimmer"],
+  jung_jung:       () => ["Ruhiger, stabiler Nachbar passt", "Ruhiger, stabiler Nachbar ohne belastende Situation"],
+  jung_stabil:     () => ["Ruhiger, stabiler Nachbar passt", "Ruhiger, stabiler Nachbar ohne belastende Situation"],
+  mrsa_einzel:     (p, os) => hasSanierung(os)
+                      ? ["Sanierung zählt nicht – keine Kohorte frei", "Keine passende Kohorte frei – Sanierung zählt nicht"]
+                      : ["Keine passende MRSA-Kohorte frei", "MRSA: keine passende Kohorte frei – Einzelzimmer"],
+  mrsa_kohorte:    (p, os) => hasSanierung(os)
+                      ? ["Beide MRSA, keine:r in Sanierung", "Beide MRSA nachgewiesen, keine:r in Sanierung"]
+                      : ["Beide MRSA nachgewiesen – Kohorte", "Bei beiden MRSA nachgewiesen – Kohorte erlaubt"],
+  mrsa_dem_einzel: () => ["Hygiene nicht möglich – keine Kohorte", "Basishygiene nicht möglich – Einzelzimmer statt Kohorte"],
+  mrgn3_dem_einzel:() => ["Hygiene nicht möglich – kein Doppelbett", "Basishygiene nicht möglich – Einzelzimmer statt Doppelbett"],
+  noro_einzel:     () => ["Keine passende Noro-Kohorte frei", "Norovirus: keine passende Kohorte frei – Einzelzimmer"],
+  noro_kohorte:    () => ["Beide Noro nachgewiesen – Kohorte", "Bei beiden Norovirus nachgewiesen – Kohorte erlaubt"],
+  noro_v_einzel:   () => ["Nur Verdacht – isolieren bis Befund", "Nur Verdacht – Einzelzimmer bis zum Befund"],
+  cdiff_einzel:    () => ["C. difficile: eigene Toilette nötig", "C. difficile: Einzelzimmer mit eigener Toilette nötig"],
+  vre_einzel:      () => ["Keine passende VRE-Kohorte frei", "VRE: keine passende Kohorte frei – Einzelzimmer"],
+  vre_kohorte:     () => ["Beide VRE nachgewiesen – Kohorte", "Bei beiden VRE nachgewiesen – Kohorte erlaubt"],
+  tropf_einzel:    (p, os, L) => [`${L}: keine passende Kohorte`, `${L}: keine Kohorte mit gleichem Erreger frei`],
+  tropf_kohorte:   (p, os, L) => [`Beide ${L} – Kohorte erlaubt`, `Bei beiden ${L} nachgewiesen – Kohorte erlaubt`],
+  verdacht_einzel: () => ["Nur Verdacht – isolieren bis Befund", "Nur Verdacht – Einzelzimmer bis zum Befund"],
+  aerogen_vorraum: (p, os, L) => [`${L}: Vorraum-Zimmer bevorzugen`, `${L}: Isolierzimmer mit Vorraum ist frei – bevorzugen`],
+  aerogen_einzel:  (p, os, L) => [`${L}: Einzelzimmer mit eigenem Bad`, `${L}: nur Einzelzimmer mit eigenem Bad, kein Doppelbett`],
+  tbc_einzel:      () => ["Sensible Tbc: Einzelzimmer reicht", "Offene, sensible Tbc: normales Einzelzimmer reicht"],
+  monitor_ok:      () => ["Monitoring angeordnet – Monitorplatz", "Monitoring angeordnet – nur ein Monitorplatz geht"],
+  immun_doppel:    () => ["Abwehrschwach: Nachbar ohne Infektion", "Abwehrschwach: nicht-infektiöser Nachbar ist vertretbar"],
+  immun_einzel:    () => ["Kein Doppelbett ohne Infektion frei", "Kein passendes Doppelbett ohne Infektion frei"],
+  aplasie_einzel:  (p, os, L) => [`${L}: Schutzisolation im Einzelzimmer`, `${L}: Schutzisolation – auch kein stabiler Nachbar`],
+  aplasie_vorraum: (p, os, L) => [`${L}: Vorraum schützt am besten`, `${L}: Schutzisolation am besten mit Vorraum`],
+  sterb_einzel:    () => ["Sterbende: Ruhe, Platz für Angehörige", "Sterbebegleitung: Ruhe, Privatsphäre und Platz für Angehörige"],
+  unruhig_unruhig: () => ["Ähnlicher Bedarf – Nachtruhe gewahrt", "Ähnlicher Bedarf – stört keine fremde Nachtruhe"],
+  unruhig_einzel:  () => ["Kein Bett mit ähnlichem Bedarf frei", "Kein Bett bei Mitpatient:in mit ähnlichem Bedarf frei"],
+  mrgn4_einzel:    () => ["Keine Kohorte gleicher Erregerart frei", "4MRGN: keine Kohorte mit gleicher Erregerart frei"],
+  mrgn4_kohorte:   () => ["Gleiche 4MRGN-Erregerart – Kohorte", "Beide gleiche 4MRGN-Erregerart – Kohorte erlaubt"],
+  meningo_einzel:  () => [`Noch keine 24${NB}h Antibiose`, `Noch keine 24${NB}h wirksame Antibiose – Einzelzimmer`],
+  meningo24_doppel:() => [`Über 24${NB}h Antibiose – keine Isolation`, `Über 24${NB}h wirksame Antibiose – Isolation aufgehoben`],
+  zoster_doppel:   (p, os) => os.some(o => o.roommate && o.roommate.kind === "immun")
+                      ? ["Abgedeckt, Nachbar nicht abwehrschwach", "Zoster abgedeckt, Nachbar ist nicht abwehrschwach"]
+                      : ["Zoster abgedeckt – keine Isolation", "Lokalisierter Zoster, abgedeckt – keine Isolation nötig"],
+  skabies_einzel:  () => ["Skabies: Einzelzimmer nötig", "Skabies: Einzelzimmer wegen engem Hautkontakt"],
+  blut_doppel:     (p, os, L) => [`${L}: keine Isolation nötig`, `${L}: keine Isolation – Doppelbett nutzen`],
+  screening_einzel:() => ["Screening läuft – isolieren bis Befund", "MRSA-Screening läuft – Einzelzimmer bis zum Befund"],
+};
+// mittellange Fassung (damit die richtige Antwort auch die mittlere Länge haben kann)
+const WHY_MID = {
+  stabil_doppel:   () => "Keine Isolation nötig – Doppelbett passt",
+  rm_blut:         (p, os, L, c) => `${rmLabel(c)}: keine Isolation, Doppelbett passt`,
+  rm_mrgn3:        () => "3MRGN, Normalstation: Basishygiene reicht",
+  mrgn3_doppel:    () => "3MRGN, Normalstation: Basishygiene reicht",
+  mrgn3_mrgn3:     () => "3MRGN, Normalstation: Basishygiene reicht",
+  einzel_mangels:  () => "Kein passendes Doppelbett – Einzelzimmer",
+  jung_jung:       () => "Ruhiger, stabiler Nachbar ohne Belastung",
+  jung_stabil:     () => "Ruhiger, stabiler Nachbar ohne Belastung",
+  mrsa_einzel:     (p, os) => hasSanierung(os) ? "Keine Kohorte frei – Sanierung zählt nicht" : "Keine passende MRSA-Kohorte – Einzelzimmer",
+  mrsa_kohorte:    (p, os) => hasSanierung(os) ? "Beide MRSA und keine:r in der Sanierung" : "Beide MRSA nachgewiesen – Kohorte erlaubt",
+  mrsa_dem_einzel: () => "Hygiene nicht möglich – Einzelzimmer nötig",
+  mrgn3_dem_einzel:() => "Basishygiene nicht möglich – Einzelzimmer",
+  noro_einzel:     () => "Keine passende Noro-Kohorte – Einzelzimmer",
+  noro_kohorte:    () => "Beide Noro nachgewiesen – Kohorte erlaubt",
+  noro_v_einzel:   () => "Nur Verdacht: bis zum Befund isolieren",
+  cdiff_einzel:    () => "C. difficile: Einzelzimmer, eigene Toilette",
+  vre_einzel:      () => "Keine passende VRE-Kohorte – Einzelzimmer",
+  vre_kohorte:     () => "Beide VRE nachgewiesen – Kohorte erlaubt",
+  tropf_einzel:    (p, os, L) => `${L}: keine Kohorte mit gleichem Erreger`,
+  tropf_kohorte:   (p, os, L) => `Beide ${L} nachgewiesen – Kohorte`,
+  verdacht_einzel: () => "Nur Verdacht: bis zum Befund isolieren",
+  aerogen_vorraum: (p, os, L) => `${L}: Zimmer mit Vorraum bevorzugen`,
+  aerogen_einzel:  (p, os, L) => `${L}: Einzelzimmer, eigenes Bad nötig`,
+  tbc_einzel:      () => "Offene sensible Tbc: Einzelzimmer reicht",
+  monitor_ok:      () => "Monitoring angeordnet – Monitorplatz nötig",
+  immun_doppel:    () => "Abwehrschwach: Nachbar ohne Infektion passt",
+  immun_einzel:    () => "Kein passendes Doppelbett ohne Infektion",
+  aplasie_einzel:  (p, os, L) => `${L}: Einzelzimmer zur Schutzisolation`,
+  aplasie_vorraum: (p, os, L) => `${L}: Zimmer mit Vorraum schützt am besten`,
+  sterb_einzel:    () => "Sterbende: Ruhe und Platz für Angehörige",
+  unruhig_unruhig: () => "Ähnlicher Bedarf – keine Nachtruhe gestört",
+  unruhig_einzel:  () => "Kein Doppelbett mit ähnlichem Bedarf frei",
+  mrgn4_einzel:    () => "Keine Kohorte mit gleicher Erregerart frei",
+  mrgn4_kohorte:   () => "Gleiche 4MRGN-Erregerart – Kohorte erlaubt",
+  meningo_einzel:  () => `Noch keine 24${NB}h Antibiose – Einzelzimmer`,
+  meningo24_doppel:() => `Über 24${NB}h Antibiose – Isolation aufgehoben`,
+  zoster_doppel:   (p, os) => os.some(o => o.roommate && o.roommate.kind === "immun") ? "Zoster abgedeckt, Nachbar nicht abwehrschwach" : "Zoster abgedeckt – keine Isolation nötig",
+  skabies_einzel:  () => "Skabies: Einzelzimmer, enger Hautkontakt",
+  blut_doppel:     (p, os, L) => `${L}: keine Isolation, Doppelbett passt`,
+  screening_einzel:() => "Screening läuft – Einzelzimmer bis Befund",
+};
+const KONTAKT_IRRTUM = ["Kontaktisolierte dürfen zusammen", "Alle Kontaktisolierten dürfen zusammenliegen"];
+const WHY_MYTH = {
+  monitor:          () => "Monitoring geht auch im normalen Zimmer",
+  monitor_einzel:   () => "Ein Einzelzimmer ersetzt den Monitorplatz",
+  desinf:           () => ["Zimmer frei, Desinfektion läuft nebenbei", "Das Zimmer ist frei – die Desinfektion läuft nebenbei", "Desinfektion läuft nebenbei"],
+  iso_bad:          (p, o, L) => [`${L}: Bad auf dem Flur reicht`, `${L}: Einzelzimmer, Bad auf dem Flur reicht`],
+  aerogen_doppel:   (p, o, L) => `${L}: Doppelzimmer mit Maske reicht`,
+  aerogen_vorraum:  (p, o, L) => `${L}: Vorraum bringt keinen Vorteil`,
+  tbc_doppel:       () => "Offene Tbc: Doppelzimmer mit Maske reicht",
+  cdiff:            () => "C. difficile: Händedesinfektion reicht im Doppelzimmer",
+  noro_v:           (p, o) => o.roommate.kind === "noro" ? ["Verdacht darf in die Noro-Kohorte", "Noro-Verdacht darf schon in die Noro-Kohorte"] : ["Noro-Verdacht: Doppelbett bis Befund", "Noro-Verdacht: Doppelzimmer ist bis zum Befund okay"],
+  noro:             (p, o) => o.roommate.kind === "stabil" ? "Norovirus: Isolation am Bett reicht aus" : "Isolationspflichtige dürfen zusammenliegen",
+  verdacht:         (p, o, L) => o.roommate.kind === "tropf" ? [`${L} darf zum bestätigten Fall`, `Verdacht darf zum bestätigten Fall`] : [`${L}: ohne Befund keine Isolation`, "Ohne Befund ist keine Isolation nötig"],
+  skabies:          () => ["Skabies ist nur eine Hautkrankheit", "Skabies: Doppelzimmer reicht, ist ja nur eine Hautkrankheit"],
+  meningo:          () => "Antibiose läuft – Isolation schon unnötig",
+  screening:        () => "Ohne positiven Befund keine Isolation",
+  screening_kohorte:() => "MRSA-Risiko darf in die MRSA-Kohorte",
+  aplasie_doppel:   (p, o, L) => o.roommate.kind === "immun" ? "Zwei Abwehrschwache dürfen zusammenliegen" : `${L}: stabiler Nachbar ist unbedenklich`,
+  aplasie_vorraum:  (p, o, L) => `${L}: Vorraum bringt keinen Vorteil`,
+  hygienefaehig:    (p, o) => o.roommate.kind === p.kind.replace("_dem", "") ? ["Kohorte geht auch ohne Hygiene", "Kohorte geht auch ohne Hygienefähigkeit"] : ["Demenz ändert nichts", "Demenz ändert an der Zimmerwahl nichts"],
+  mrsa:             (p, o) => o.roommate.kind === "stabil" ? ["MRSA: Isolation am Bett reicht", "MRSA: Kontaktisolation am Bett reicht aus"] : KONTAKT_IRRTUM,
+  mrsa_sanierung:   () => ["Jede MRSA-Kohorte ist erlaubt", "Kohorte mit jeder MRSA-Patient:in erlaubt", "Sanierung spielt für die MRSA-Kohorte keine Rolle"],
+  vre:              (p, o) => o.roommate.kind === "stabil" ? ["VRE: Isolation am Bett reicht", "VRE: Kontaktisolation am Bett reicht aus"] : KONTAKT_IRRTUM,
+  tropf:            (p, o, L) => o.roommate.kind === "stabil" ? `${L}: Mund-Nasen-Schutz reicht im Doppelzimmer` : "Isolationspflichtige dürfen zusammenliegen",
+  tropf_anderer:    () => ["Tröpfchenfälle dürfen zusammen", "Tröpfchenfälle dürfen immer zusammenliegen", "Erreger egal – Tröpfcheninfektionen dürfen zusammen"],
+  mrgn4:            (p, o) => o.roommate.kind === "stabil" ? "4MRGN: Kontaktisolation am Bett reicht aus" : KONTAKT_IRRTUM,
+  mrgn4_anderer:    () => "4MRGN-Kohorte geht bei jeder Erregerart",
+  mrgn4_mrgn3:      () => "4MRGN und 3MRGN dürfen zusammenliegen",
+  mrgn3_mrgn4:      () => "3MRGN und 4MRGN dürfen zusammenliegen",
+  mrgn3_immun:      () => "3MRGN: Basishygiene schützt jeden Nachbarn",
+  immun_mrgn3:      () => "3MRGN ist für Abwehrschwache unbedenklich",
+  immun_infekt:     (p, o) => `Abwehrschwach – Nachbar mit ${rmLabel(o)} unbedenklich`,
+  rm_immun:         () => "Abwehrschwacher Nachbar ist kein Hindernis",
+  zoster_immun:     () => "Abgedeckter Zoster darf neben Abwehrschwache",
+  rm_infekt:        (p, o) => [`Neben ${rmLabel(o)} reicht Basishygiene`, `Neben ${rmLabel(o)} reicht die Basishygiene allein`],
+  sterb_doppel:     () => ["Sterbende können ins Doppelbett", "Sterbende können auch ins Doppelzimmer"],
+  sterb_unruhig:    () => ["Sterbende können ins Doppelbett", "Sterbende können auch ins Doppelzimmer"],
+  unruhig_sterb:    () => "Neben Sterbenden stört Unruhe niemanden",
+  rm_sterb:         () => ["Freies Bett, auch bei Sterbebegleitung", "Bei Sterbebegleitung ist das zweite Bett frei nutzbar"],
+  jung_sterb:       () => ["Alter egal neben Sterbenden", "Alter spielt neben Sterbenden keine Rolle"],
+  jung_unruhig:     () => ["Alter egal neben Demenz", "Alter spielt neben Demenz keine Rolle"],
+  unruhig_jung:     () => ["Junge stört Demenz nicht", "Junge Mitpatient:innen stört Demenz nicht"],
+  nachtruhe:        (p) => p.kind === "unruhig" ? ["Unruhe stört Orientierte nicht", "Orientierte Mitpatient:innen stört nächtliche Unruhe nicht"] : ["Demenz stört die Nachtruhe nicht", "Eine Mitpatientin mit Demenz stört die Nachtruhe nicht"],
+  geschlecht:       () => ["Freies Bett vor Geschlechtertrennung", "Ein freies Bett geht vor Geschlechtertrennung"],
+  name:             () => ["Ähnliche Namen sind kein Problem", "Ähnliche Namen im selben Zimmer sind kein Problem"],
+  freihalten:       () => ["Einzelzimmer ist immer sicherer", "Einzelzimmer ist immer die sicherste Wahl", "Ein Einzelzimmer ist für alle die sicherste Wahl"],
+  freihalten_blut:  (p, o, L) => [`${L} braucht ein Einzelzimmer`, `${L} braucht zum Schutz ein Einzelzimmer`],
+  freihalten_meningo:() => "Meningokokken: Einzelzimmer bis Antibiose-Ende",
+  freihalten_zoster:() => "Zoster braucht immer ein Einzelzimmer",
+  freihalten_mrgn3: () => "3MRGN braucht immer ein Einzelzimmer",
+};
+const WHY_FALLBACK = ["Ein freies Bett geht vor allen Regeln", "Einzelzimmer ist immer die sicherste Wahl"];
+function makeWhy(p, options) {
+  const c = options.find(o => o._correct);
+  const okFn = c && WHY_OK[c._reason];
+  if (!okFn) return null;
+  const L = whyLabel(p);
+  const okVariants = [].concat(okFn(p, options, L, c), WHY_MID[c._reason] ? [WHY_MID[c._reason](p, options, L, c)] : []);
+  const myths = [];
+  options.filter(o => !o._correct).forEach(o => {
+    const pr = checkPair(p, o, options)[0];
+    const f = pr && WHY_MYTH[pr.id];
+    let t = f && f(p, o, L);
+    if (Array.isArray(t)) t = rPick(t);
+    if (t && !okVariants.includes(t) && !myths.includes(t)) myths.push(t);
+  });
+  WHY_FALLBACK.forEach(t => { if (myths.length < 2 && !okVariants.includes(t) && !myths.includes(t)) myths.push(t); });
+  // Längenrang der richtigen Antwort zufällig (kürzeste / mittlere / längste)
+  const ml = myths.slice(0, 2).map(t => t.length).sort((x, y) => x - y);
+  const rank = t => (t.length > ml[0] ? 1 : 0) + (t.length > ml[1] ? 1 : 0);
+  const target = rInt(3);
+  const fit = okVariants.filter(t => rank(t) === target);
+  const ok = fit.length ? rPick(fit) : rPick(okVariants);
+  const answers = rShuffle([{ t: ok, ok: true }].concat(myths.slice(0, 2).map(t => ({ t, ok: false }))));
+  return { answers, rule: ok };
+}
+/* ==SIM-END== */
+
+
+function getCorrectReason(patient, option) { return reasonText(option); }
 
 function renderEventRound(evState) {
   const { ev, target, pool } = evState;
   const card = document.getElementById("patientCard");
-  card.classList.remove("golden");
+  card.classList.remove("golden", "is-befund");
   card.classList.add("is-event");
   card.style.transform = "";
   card.innerHTML = `
@@ -1654,15 +2274,7 @@ function renderEventRound(evState) {
 
   document.getElementById("optionsContainer").innerHTML = pool.map((p, i) => {
     const chips = [{t:`${p.alter} J`, c:""}];
-    // Iso-Doppelung weglassen, Standardhygiene weglassen — wir zeigen nur den Erreger
-    p.flags.forEach(f => {
-      if (/^(Kontakt-Iso|Strenge Iso|Tröpfchen-Iso|Standardhygiene)$/i.test(f)) return;
-      let c = "";
-      if (/4MRGN|Tuberkulose|Masern|Windpocken/i.test(f) || /MRSA|difficile|Noro|VRE|Tröpfchen|Influenza|RSV/i.test(f)) c = "warn";
-      else if (/3MRGN|Immun|Aplasie|Demenz|Unruhe|Ruft|Telemetrie/i.test(f)) c = "alert";
-      else if (/Sterbe/i.test(f)) c = "dark";
-      chips.push({t:f, c});
-    });
+    p.flags.forEach(f => chips.push({ t: f, c: flagClass(f) }));
     const chipsHtml = chips.map(c => `<span class="mini-chip ${c.c}">${c.t}</span>`).join("");
     const entry = randomEntry(i);
     return `
@@ -1766,38 +2378,14 @@ function pickEventOption(idx, btn) {
   }, delay);
 }
 
-function getCorrectReason(patient, option) {
-  const k = patient.kind;
-  if (k === "mrsa" && !option.roommate) return "MRSA-Patient ins Einzelzimmer – Kontaktisolation korrekt.";
-  if (k === "mrsa") return "MRSA-Kohorte erlaubt, solange nur MRSA-Patienten zusammenliegen.";
-  if (k === "mrgn4" && !option.roommate) return "4MRGN wie MRSA ins Einzelzimmer – strenge Kontakt-Iso.";
-  if (k === "mrgn4") return "4MRGN-Kohorte ist zulässig bei strikter Einhaltung der Iso.";
-  if (k === "mrgn3" && option.roommate && option.roommate.kind === "mrgn3") return "3MRGN-Kohorte ist zulässig – Standardhygiene reicht.";
-  if (k === "mrgn3" && option.roommate) return "3MRGN auf Normalstation — Standardhygiene ist ausreichend, kein Einzelzimmer nötig.";
-  if (k === "mrgn3") return "Einzelzimmer bei 3MRGN ist möglich, aber nicht zwingend — Standardhygiene reicht.";
-  if (k === "jung" && option.roommate && option.roommate.kind === "jung") return "Junge Patient:innen zusammen — psychosozial ideal.";
-  if (k === "jung") return "Junge:r Patient:in neben stabilem Mitbewohner ähnlichen Alters — passt.";
-  if (k === "noro") return "Noro-Isolation umgesetzt – keine Gefahr für andere.";
-  if (k === "cdiff") return "C. difficile braucht zwingend Einzelzimmer mit eigener Toilette.";
-  if (k === "vre") return "VRE-Besiedlung – Einzelzimmer ist sicher.";
-  if (k === "tropf") return "Tröpfchenisolation sauber – andere Patienten geschützt.";
-  if (k === "aerogen") return "Einzelzimmer mit Schleuse – aerogene Übertragung sicher unterbunden.";
-  if (k === "telemetrie") return "Monitor-Bett vorhanden – Telemetrie-Pflicht erfüllt.";
-  if (k === "immun" && option.roommate) return "Immunsupprimierter neben stabilem Mitbewohner – passt.";
-  if (k === "immun") return "Einzelzimmer ist die sicherste Option für Immunsupprimierte.";
-  if (k === "sterb") return "Sterbebegleitung im Einzelzimmer – würdig.";
-  if (k === "unruhig") return "Unruhiger Patient neben stabilem Mitbewohner – sozial tragbar.";
-  return "Gute Wahl – keine Regel verletzt.";
-}
-
 /* ============================================================
    GAME STATE · ENDLESS MODE
    ============================================================ */
 const TIME_START        = 65.0;  // Start-Sekunden
-const TIME_BONUS        = 7.0;   // pro richtig
-const TIME_PENALTY      = 3.0;   // Basis-Abzug pro falsch
+const TIME_BONUS        = 6.0;   // pro richtig
+const TIME_PENALTY      = 6.0;   // Basis-Abzug pro falsch
 const WRONG_STREAK_PENALTY_STEP = 1.0;  // zusätzliche Sekunden pro weiterem Fehler IN FOLGE
-const WRONG_STREAK_PENALTY_CAP  = 3;    // Deckel: max. 3 Eskalationsstufen (Basis + 3s)
+const WRONG_STREAK_PENALTY_CAP  = 3;    // Deckel: max. 3 Eskalationsstufen (6 → bis 9 s)
 const TIME_DRAIN_RATE   = 0.7;   // Basistempo: Timer läuft 30 % langsamer als Echtzeit
 const DRAIN_RAMP_PER_CORRECT = 0.015; // Tempo steigt pro richtiger Antwort DIESER Runde (nicht Lifetime-XP)
 const DRAIN_RAMP_CAP_CORRECT = 30;    // ab hier max. Tempo (~+45 % ggü. Basistempo)
@@ -1823,17 +2411,7 @@ function getLevel(xp) {
   return { ...LEVELS[0], idx: 0, next: LEVELS[1] };
 }
 
-// Progressive Schwierigkeit: welche Fall-Kategorien sind auf diesem Karriere-Level schon dran.
-// null = kein Filter (alles erlaubt). Deckt sich mit den 7 LEVELS oben.
-const LEVEL_KIND_GATES = [
-  ["stabil", "jung"],                                                                                    // Auszubildende:r 1. Jahr — nur Geschlecht/Alter
-  ["stabil", "jung", "mrsa", "noro"],                                                                     // 2. Jahr — Iso-Basics
-  ["stabil", "jung", "mrsa", "noro", "cdiff", "vre", "tropf"],                                            // 3. Jahr — mehr Iso
-  ["stabil", "jung", "mrsa", "noro", "cdiff", "vre", "tropf", "sterb", "unruhig"],                        // Pflegefachkraft — psychosozial
-  ["stabil", "jung", "mrsa", "noro", "cdiff", "vre", "tropf", "sterb", "unruhig", "immun", "mrgn3"],       // Praxisanleitung
-  ["stabil", "jung", "mrsa", "noro", "cdiff", "vre", "tropf", "sterb", "unruhig", "immun", "mrgn3", "mrgn4", "telemetrie"], // Stationsleitung
-  null, // Pflegedirektion — alles, inkl. aerogene Isolation
-];
+// Progressive Schwierigkeit: LEVEL_KIND_GATES steht im Logikblock oben (7 Stufen).
 function allowedKindsForLevel() {
   const idx = getLevel(getXp()).idx;
   return LEVEL_KIND_GATES[Math.min(idx, LEVEL_KIND_GATES.length - 1)];
@@ -1871,99 +2449,38 @@ const RUSH_POINTS_MULT       = 2;
 const RUSH_TIME_MULT         = 2;    // Timer läuft 2× so schnell
 const SCHWARM_TRIGGER_STREAK = 15;
 const SCHWARM_ROUNDS         = 5;
-const ISO_KINDS              = ["mrsa","cdiff","noro","vre","tropf","mrgn4"];
 const EVENT_CHANCE           = 0.14;  // Identifikations-Event-Chance pro Runde
 const PERSONAL_CHANCE        = 0.10;  // Personalausfall-Chance pro Runde (war 0.05, soll spürbarer/öfter kommen)
 const PERSONAL_PENALTY       = 2;     // Sekunden Abzug bei Personalausfall
 const NOTFALL_CHANCE         = 0.06;  // Notfall-Ruf-Chance pro Runde — Kontrollverlust, NICHT Timer-Pause wie Kaffeepause
 const NOTFALL_LOCK_DURATION  = 5000;  // ms gesperrt, Timer läuft in dieser Zeit ungebremst weiter
 const BED_CANCEL_CHANCE      = 0.10;  // Chance, dass mitten in einer normalen Runde ein falsches Bett "storniert" wird
+const BEFUND_CHANCE          = 0.08;  // „Befund kommt nach" pro Runde (ab Stufe 3, nach Aufwärmphase)
+const WARUM_CHANCE           = 0.25;  // „Richtig! Aber warum?" nach richtiger Aufnahme
+const WARUM_POINTS           = 5;
+const WARUM_TIME             = 2;     // Sekunden
+const LEARN_BEFUND_SHARE     = 0.12;  // Anteil „Befund kommt nach" im Übungsmodus
 
-/* Zufalls-Pools für Event-Patient:innen */
-const SURNAMES = [
-  "Müller","Schmidt","Weber","Fischer","Becker","Klein","Braun","Vogel","Horn","Wagner",
-  "Hoffmann","Keller","Meyer","Otto","Roth","Lange","Lehmann","Wolf","Krüger","Neumann",
-  "Richter","Schulz","Bauer","Jung","Winkler","Koch","Schuster","Eckert","Baier","Scholz",
-  "Yılmaz","Öztürk","Demir","Koç","Aydın","Kaya","Erdoğan","Çelik",
-  "Kowalski","Nowak","Wójcik","Lewandowski","Jankowski",
-  "Al-Hassan","Al-Rahman","Haddad","Karimi","El-Sayed","Nazari","Haidari",
-  "Ivanova","Petrov","Popović","Marković","Sokolov","Volkov",
-  "Nguyen","Tran","Le","Pham","Park","Kim","Chen","Lee","Tanaka","Wong",
-  "Rossi","Ferrari","Ricci","Romano","Bianchi","Esposito",
-  "Okonkwo","Mensah","Diallo","Osei","Nkrumah",
-  "Fernández","Sánchez","García","Pérez","Oliveira","Silva","Santos",
-  "Johansson","Jansen","Papadopoulos","Dubois","Lefebvre"
-];
 
-const DIAGS = [
-  { kind:"stabil",  text:"Hypertonie-Entgleisung",        flags:["Kardial"] },
-  { kind:"stabil",  text:"Hüft-TEP Tag 2",                flags:["Mobilisation"] },
-  { kind:"stabil",  text:"Akute Cholezystitis",           flags:["Aufnahme"] },
-  { kind:"stabil",  text:"Diabetes-Entgleisung",          flags:["Stoffwechsel"] },
-  { kind:"stabil",  text:"COPD-Exazerbation",             flags:["Sauerstoff"] },
-  { kind:"stabil",  text:"Akute Pankreatitis",            flags:["Schmerz"] },
-  { kind:"stabil",  text:"Pneumonie",                     flags:["Antibiose"] },
-  { kind:"stabil",  text:"Z. n. Schlaganfall",            flags:["Neuro"] },
-  { kind:"stabil",  text:"Herzinsuffizienz NYHA III",     flags:["Kardial"] },
-  { kind:"stabil",  text:"Obere GI-Blutung",              flags:["Kreislauf"] },
-  { kind:"stabil",  text:"Appendizitis post-OP",          flags:["post-OP"] },
-  { kind:"stabil",  text:"Nierenstein-Kolik",             flags:["Schmerz"] },
-  { kind:"stabil",  text:"Pyelonephritis",                flags:["Infektion"] },
-  { kind:"stabil",  text:"Z. n. Mastektomie",             flags:["post-OP"] },
-  { kind:"jung",    text:"Kreuzbandriss post-OP",         flags:["post-OP Tag 3"] },
-  { kind:"jung",    text:"Bauchtrauma Sportunfall",       flags:["post-OP Tag 2"] },
-  { kind:"jung",    text:"Appendizitis post-OP",          flags:["Mobilisation"] },
-  { kind:"mrsa",    text:"Wundinfekt mit MRSA",           flags:["MRSA-positiv","Kontakt-Iso"] },
-  { kind:"mrsa",    text:"Post-OP MRSA-Besiedlung",       flags:["MRSA-positiv","Kontakt-Iso"] },
-  { kind:"mrsa",    text:"Ulkus mit MRSA",                flags:["MRSA-positiv","Kontakt-Iso"] },
-  { kind:"cdiff",   text:"Colitis-Exazerbation",          flags:["C. difficile","Kontakt-Iso"] },
-  { kind:"cdiff",   text:"C. difficile-Rezidiv",          flags:["C. difficile","Kontakt-Iso"] },
-  { kind:"noro",    text:"Akute Gastroenteritis",         flags:["NORO-Verdacht"] },
-  { kind:"noro",    text:"Wässrige Diarrhoe",             flags:["NORO-Verdacht"] },
-  { kind:"vre",     text:"VRE-Besiedlung",                flags:["VRE","Kontakt-Iso"] },
-  { kind:"tropf",   text:"Influenza A",                   flags:["Tröpfchen-Iso"] },
-  { kind:"tropf",   text:"RSV-Infektion",                 flags:["Tröpfchen-Iso"] },
-  { kind:"immun",   text:"Chemotherapie Tag 3",           flags:["Immunsupprimiert"] },
-  { kind:"immun",   text:"Leukämie-Aplasie",              flags:["Immunsupprimiert","Aplasie"] },
-  { kind:"sterb",   text:"Palliativ, Tumorprogress",      flags:["Sterbebegleitung"] },
-  { kind:"sterb",   text:"End-stage COPD",                flags:["Sterbebegleitung"] },
-  { kind:"unruhig", text:"Demenz, Weglauftendenz",        flags:["Unruhe","Demenz"] },
-  { kind:"unruhig", text:"Alzheimer",                     flags:["Unruhe","Ruft laut"] },
-  { kind:"mrgn3",   text:"Harnwegsinfekt 3MRGN",          flags:["3MRGN","Standardhygiene"] },
-  { kind:"mrgn3",   text:"Wundinfekt 3MRGN",              flags:["3MRGN"] },
-  { kind:"mrgn4",   text:"Pneumonie mit 4MRGN",           flags:["4MRGN","Strenge Iso"] },
-  { kind:"mrgn4",   text:"4MRGN-Besiedlung",              flags:["4MRGN","Strenge Iso"] },
-  { kind:"aerogen", text:"Offene Lungentuberkulose",       flags:["Tuberkulose (offen)"] },
-  { kind:"aerogen", text:"Masern, Erwachsenenfall",        flags:["Masern"] },
-  { kind:"telemetrie", text:"Neu aufgetretenes Vorhofflimmern", flags:["Telemetrie erforderlich"] },
-];
+
+/* Identifikations-Events: Diagnosen aus den Fallvorlagen (keine Pflegegrade mehr) */
+const DIAGS = PATIENTS.map(p => ({ kind: p.kind, text: p.diag, flags: p.flags, alter: p.alter }));
 
 const BLOOD_GROUPS = ["A+","A−","0+","0−","B+","B−","AB+","AB−"];
 const ADM_TIMES    = ["06:45","07:30","08:00","08:45","09:15","10:20","11:40","13:10","14:20","16:10","18:45","20:30","22:15"];
 
-function generatePatientFromDiag(d) {
-  const surname = SURNAMES[Math.floor(Math.random() * SURNAMES.length)];
+function generatePatientFromDiag(d, used) {
+  const surname = pickSurname(used || []);
   const sex = Math.random() < 0.5 ? "m" : "w";
   const prefix = sex === "m" ? "Herr" : "Frau";
-  let age;
-  if (d.kind === "jung")         age = 18 + Math.floor(Math.random() * 12);
-  else if (d.kind === "sterb")   age = 72 + Math.floor(Math.random() * 20);
-  else if (d.kind === "unruhig") age = 78 + Math.floor(Math.random() * 15);
-  else                           age = 45 + Math.floor(Math.random() * 45);
-  let pg;
-  if (d.kind === "stabil")       pg = 1 + Math.floor(Math.random() * 2);
-  else if (d.kind === "jung")    pg = 1;
-  else if (d.kind === "sterb")   pg = 5;
-  else if (d.kind === "unruhig") pg = 4;
-  else if (d.kind === "immun")   pg = 3 + Math.floor(Math.random() * 2);
-  else                           pg = 2 + Math.floor(Math.random() * 2);
+  let age = d.alter - 4 + rInt(9);
+  if (d.kind === "jung") age = Math.max(18, Math.min(29, age));
   return {
     kuerzel: `${prefix} ${surname}`,
     sex, alter: age,
     diag: d.text,
     flags: d.flags,
     kind: d.kind,
-    pg,
     bloodGroup: BLOOD_GROUPS[Math.floor(Math.random() * BLOOD_GROUPS.length)],
     admTime: ADM_TIMES[Math.floor(Math.random() * ADM_TIMES.length)],
     roomNum: 100 + Math.floor(Math.random() * 40)
@@ -1985,9 +2502,10 @@ function makeIdentificationEvent() {
     byKind[d.kind].push(d);
   });
   const kinds = Object.keys(byKind).sort(() => Math.random() - 0.5).slice(0, 3);
+  const usedNames = [];   // alle Namen der Runde eindeutig
   const pool = kinds.map(k => {
     const d = byKind[k][Math.floor(Math.random() * byKind[k].length)];
-    return generatePatientFromDiag(d);
+    return generatePatientFromDiag(d, usedNames);
   }).sort(() => Math.random() - 0.5);
   const target = pool[Math.floor(Math.random() * pool.length)];
 
@@ -2026,7 +2544,7 @@ function makeIdentificationEvent() {
   if (target.kind === "mrgn4") {
     events.push({
       label: "Antibiotika-Gabe",
-      q: `14:00 Piperacillin für den 4MRGN-Fall auf Station — wer bekommt's?`
+      q: `14:00 Reserveantibiotikum für den 4MRGN-Fall auf Station — wer bekommt's?`
     });
   }
   if (/Diabetes/i.test(target.diag)) {
@@ -2035,10 +2553,10 @@ function makeIdentificationEvent() {
       q: `Diabetes-Kost auf dem Tablett — welche:r Patient:in bekommt sie?`
     });
   }
-  if (target.kind === "immun") {
+  if (target.kind === "immun" || target.kind === "aplasie") {
     events.push({
       label: "Spezialkost",
-      q: `Keimarme Kost — welcher immunsupprimierte Patient?`
+      q: `Keimarme Kost — welche:r abwehrgeschwächte Patient:in?`
     });
   }
 
@@ -2056,7 +2574,8 @@ function saveHighscore(v) {
   try { localStorage.setItem(HS_KEY, String(v)); } catch(e) {}
 }
 
-function newGame() {
+function newGame(learn) {
+  stopTimer();
   state = {
     timeLeft: TIME_START,
     score: 0,
@@ -2074,19 +2593,35 @@ function newGame() {
     schwarmRounds: 0,
     goldenThisRound: false,
     currentEvent: null,
+    currentBefund: null,
+    warum: null,
+    forceWarum: false,
+    roundHadEvent: false,
+    roundId: 0,
     kaffeepauseTriggeredAtStreak: -1,
     rushTriggeredAtStreak: -1,
     schwarmTriggeredAtStreak: -1,
+    // Unsichtbare Wiederholung (nur diese Schicht)
+    missedKinds: new Set(),
+    missedBefund: new Set(),
+    // Übungsmodus
+    learn: !!learn,
+    casesDone: 0,
     // XP
     xpStart: getXp(),
     xpGained: 0,
   };
+  _lastScore = -1;
+  document.getElementById("quizScreen").classList.toggle("learn", !!learn);
+  document.getElementById("scoreLabel").textContent = learn ? "Fälle" : "Punkte";
   showScreen("quizScreen");
   updateTopbar();
   resetFeedbackToIdle();
   nextRound();
-  startTimer();
-  snd.bell();
+  if (!learn) {
+    startTimer();
+    snd.bell();
+  }
 }
 
 function startTimer() {
@@ -2202,6 +2737,7 @@ function showTriggerBanner(title, subtitle, cls) {
   // Nie zwei Banner gleichzeitig zeigen — bei knapper Timing-Überlappung (z. B. Kaffeepause
   // direkt gefolgt von einer neuen Runde mit eigenem Event) sonst zwei übereinander sichtbar.
   document.querySelectorAll(".trigger-banner").forEach(el => el.remove());
+  if (state) state.roundHadEvent = true;
   const banner = document.createElement("div");
   banner.className = "trigger-banner " + cls;
   banner.innerHTML = `<div class="tb-title">${title}</div><div class="tb-sub">${subtitle}</div>`;
@@ -2223,14 +2759,15 @@ function renderTimer() {
 let _lastScore = 0;
 function updateTopbar() {
   const scoreEl = document.getElementById("scoreDisplay");
-  if (state.score !== _lastScore) {
-    scoreEl.textContent = state.score;
+  const shown = state.learn ? state.casesDone : state.score;
+  if (shown !== _lastScore) {
+    scoreEl.textContent = shown;
     scoreEl.classList.remove("bump");
     // Reflow to restart animation
     void scoreEl.offsetWidth;
     scoreEl.classList.add("bump");
     setTimeout(() => scoreEl.classList.remove("bump"), 220);
-    _lastScore = state.score;
+    _lastScore = shown;
   }
   const chip = document.getElementById("streakChip");
   if (state.streak >= 3) {
@@ -2285,9 +2822,86 @@ function randomEntry(i) {
   return { cls: dir, style: `--rot:${rot.toFixed(1)}deg; animation-delay:${delay.toFixed(2)}s` };
 }
 
+/* Debug-Hook für Tests: window.__nebForce = 'befund' | 'befund:<id>' | 'warum' | {kind:'mrsa'} | {befund:'noro_48'} */
+function consumeForce() {
+  const f = window.__nebForce;
+  if (!f) return null;
+  window.__nebForce = null;
+  if (f === "warum") { state.forceWarum = true; return null; }
+  if (f === "befund") return { befund: true };
+  if (typeof f === "string" && f.indexOf("befund:") === 0) return { befund: true, id: f.slice(7) };
+  if (typeof f === "object" && f.kind) return { kind: f.kind };
+  if (typeof f === "object" && f.befund) return { befund: true, id: f.befund };
+  return null;
+}
+
+function flagClass(f) {
+  if (/Sterbe/i.test(f)) return "dark";
+  if (/3MRGN|Aplasie|Neutropenie|Immun|abwehr|Demenz|Unruhe|unruhig|ruft laut|Weglauf|Monitoring|Hepatitis|HIV|Zoster|inkontinent/i.test(f)) return "alert";
+  if (/MRSA|difficile|Noro|VRE|Influenza|RSV|4MRGN|Masern|Windpocken|Tbc|Tuberkulose|Meningokokken|Skabies/i.test(f)) return "warn";
+  return "";
+}
+
+/* Unsichtbare Wiederholung: Fallarten mit Fehler in dieser Schicht kommen doppelt so oft */
+function pickPatient(lvl, forcedKind) {
+  if (forcedKind) { const c = PATIENTS.filter(p => p.kind === forcedKind); if (c.length) return rPick(c); }
+  const gate = state.learn ? null : LEVEL_KIND_GATES[Math.min(lvl, LEVEL_KIND_GATES.length - 1)];
+  let pool = gate ? PATIENTS.filter(p => gate.includes(p.kind)) : PATIENTS;
+  if (!state.learn && state.schwarmRounds > 0) {
+    const sp = pool.filter(p => ISO_PATIENT_KINDS.includes(p.kind));
+    if (sp.length) pool = sp;
+  }
+  if (!pool.length) pool = PATIENTS;
+  if (state.learn) {
+    const kinds = Array.from(new Set(pool.map(p => p.kind)));
+    const k = rPick(kinds);
+    return rPick(pool.filter(p => p.kind === k));
+  }
+  return rWeighted(pool, p => (state.missedKinds.has(p.kind) ? 2 : 1));
+}
+function drawAufnahme(lvl, forcedKind) {
+  for (let i = 0; i < 12; i++) {
+    const patient = pickPatient(lvl, i === 0 ? forcedKind : null);
+    const options = generateQuestion(patient, lvl);
+    if (options) return { patient, options };
+  }
+  const patient = PATIENTS[0];
+  return { patient, options: generateQuestion(patient, 0) };
+}
+
+function miniText(opt) {
+  if (opt.empty) {
+    const extra = (opt.roomType === "flur" || opt.roomType === "desinf") ? ", " + opt.chips[opt.chips.length - 1].t : "";
+    return `${opt.label} — ${opt.title}${extra}`;
+  }
+  const rm = opt.roommate;
+  const st = rm.chips.find(c => c.c);
+  return `${opt.label} — ${rm.line}, ${st ? st.t : rm.diag}`;
+}
+function ansHtml(t, i) {
+  return `<button class="ans" data-idx="${i}"><span class="k">${"ABC"[i]}</span><span class="at">${t}</span></button>`;
+}
+function setFeedbackIdle(head, hint) {
+  const fb = document.getElementById("feedbackBox");
+  fb.className = "feedback idle";
+  fb.innerHTML = `<div class="fb-head">${head}</div><div class="fb-hint">${hint}</div>`;
+}
+
 function nextRound() {
+  if (!state) return;
+  state.roundId++;
+  state.warum = null;
+  state.currentBefund = null;
+  state.roundHadEvent = false;
+  const oc = document.getElementById("optionsContainer");
+  oc.classList.remove("stack");
+  oc.scrollTop = 0;
+  if (state.learn) { nextLearnRound(); return; }
+
+  const force = consumeForce();
+  const lvl = getLevel(getXp()).idx;
   // Events nur nach Aufwärmphase und nicht während Rush/Schwarm
-  const canEvent = state.correctCount >= 3 && state.rushRounds === 0 && state.schwarmRounds === 0 && !state.paused;
+  const canEvent = !force && state.correctCount >= 3 && state.rushRounds === 0 && state.schwarmRounds === 0 && !state.paused;
 
   // Rundenstart-Events sind bewusst gegenseitig ausschließend (max. eins pro Runde),
   // sonst kippt die Balance schnell in "zu viel gleichzeitig" statt "spürbarer Stress".
@@ -2298,12 +2912,21 @@ function nextRound() {
   } else if (canEvent && Math.random() < PERSONAL_CHANCE) {
     otherStartEvent = true;
     state.timeLeft = Math.max(0, state.timeLeft - PERSONAL_PENALTY);
-    showTriggerBanner("Personalausfall", `Kollegin krank · −${PERSONAL_PENALTY} s`, "personal");
+    showTriggerBanner("Personalausfall", `Kollegin krank · −${PERSONAL_PENALTY} s`, "personal");
     setFeedbackAlert("Personalausfall", `Eine Kollegin ist ausgefallen — das kostet dich ${PERSONAL_PENALTY} Sekunden.`);
+  }
+  const freeStart = canEvent && !notfallThisRound && !otherStartEvent;
+
+  // „Befund kommt nach" – ab Stufe 3 (Auszubildende:r 3. Jahr), ersetzt die Aufnahme-Runde
+  const befundChance = BEFUND_CHANCE * (state.missedBefund.size ? 2 : 1);
+  if ((force && force.befund) || (freeStart && lvl >= 2 && Math.random() < befundChance)) {
+    startBefundRound(lvl, force && force.id);
+    updateTopbar();
+    return;
   }
 
   // Identifikations-Event — ersetzt die normale Aufnahme-Runde
-  if (canEvent && !notfallThisRound && !otherStartEvent && Math.random() < EVENT_CHANCE) {
+  if (freeStart && Math.random() < EVENT_CHANCE) {
     state.currentEvent = makeIdentificationEvent();
     state.currentPatient = null;
     state.currentOptions = null;
@@ -2315,77 +2938,13 @@ function nextRound() {
   }
   state.currentEvent = null;
 
-  // Patient-Pool nach Level (progressive Schwierigkeit) und aktivem Modus
-  const kindGate = allowedKindsForLevel();
-  let pool = kindGate ? PATIENTS.filter(p => kindGate.includes(p.kind)) : PATIENTS;
-  if (state.schwarmRounds > 0) {
-    const schwarmPool = pool.filter(p => ISO_KINDS.includes(p.kind));
-    pool = schwarmPool.length ? schwarmPool : pool;
-  }
-  if (!pool.length) pool = PATIENTS; // Sicherheitsnetz, falls eine Kombination leerläuft
-  const patient = pool[Math.floor(Math.random() * pool.length)];
-  const options = generateQuestion(patient);
+  const { patient, options } = drawAufnahme(lvl, force && force.kind);
   state.currentPatient = patient;
   state.currentOptions = options;
   state.locked = false;
-
   // Goldener Patient? Nicht während Rush (Gold ist Solo-Event)
   state.goldenThisRound = state.rushRounds === 0 && Math.random() < GOLDEN_CHANCE;
-
-  // Patient-Karte: nur entscheidungsrelevante Flags. Iso-Begriffe entfernen,
-  // wenn der Erreger schon genannt ist (sonst doppelt). Auch "Standardhygiene" raus
-  // (= Stationsdefault, sagt nichts).
-  const filteredFlags = patient.flags.filter(f => {
-    if (/^(Kontakt-Iso|Strenge Iso|Tröpfchen-Iso|Standardhygiene)$/i.test(f)) {
-      // nur weglassen wenn ein Erreger-Flag existiert
-      return !patient.flags.some(g => /MRSA|Noro|VRE|C\.?\s*difficile|3MRGN|4MRGN|Influenza|RSV/i.test(g));
-    }
-    return true;
-  });
-  const flagsHtml = filteredFlags.map(f => {
-    let cls = "flag";
-    if (/^4MRGN|Strenge Iso|Tuberkulose|Masern|Windpocken/i.test(f) || /MRSA|difficile|Noro|VRE|Tröpfchen|Influenza|RSV/i.test(f)) cls += " warn";
-    else if (/3MRGN|Standardhygiene/i.test(f)) cls += " alert";
-    else if (/Immun|Aplasie|Demenz|Unruhe|Ruft|Telemetrie/i.test(f)) cls += " alert";
-    else if (/Sterbe/i.test(f)) cls += " dark";
-    return `<span class="${cls}">${f}</span>`;
-  }).join("");
-  const goldenPill = state.goldenThisRound
-    ? `<div class="golden-pill">🌟 ${GOLDEN_POINTS_X}× Punkte · +${GOLDEN_TIME_BONUS}s</div>`
-    : "";
-
-  const card = document.getElementById("patientCard");
-  card.classList.remove("is-event");
-  card.classList.toggle("golden", state.goldenThisRound);
-  card.innerHTML = `
-    ${goldenPill}
-    <h2>${patient.kuerzel}</h2>
-    <div class="meta">${patient.alter} J</div>
-    <div class="diag">${patient.diag}</div>
-    <div class="flags">${flagsHtml}</div>
-  `;
-
-  document.getElementById("optionsContainer").innerHTML = options.map((opt, i) => {
-    // Realistische Bett-Chips: keine PG-Stufe, keine Doppelung "Iso" + "Erreger"
-    const cleanChips = simplifyOptionChips(opt);
-    const chipsHtml = cleanChips.map(c => `<span class="mini-chip ${c.c || ''}">${c.t}</span>`).join("");
-    const mainText = opt.empty ? opt.roomType : opt.roommate.line;
-    const leftIcon = opt.empty ? `<div class="opt-empty-icon">＋</div>` : "";
-    const entry = randomEntry(i);
-    return `
-    <button class="option${opt.empty ? ' is-empty' : ''} ${entry.cls}" style="${entry.style}" data-idx="${i}">
-      ${leftIcon}
-      <div class="opt-body">
-        <div class="opt-top">${opt.label}</div>
-        <div class="opt-main">${mainText}</div>
-        <div class="mini-chips">${chipsHtml}</div>
-      </div>
-    </button>`;
-  }).join("");
-
-  document.querySelectorAll(".option").forEach(btn => {
-    btn.addEventListener("click", () => pickOption(parseInt(btn.dataset.idx, 10), btn));
-  });
+  renderAufnahmeRound(patient, options);
 
   // Ganz am Ende: Notfall-Ruf sperrt die frisch gerenderte Runde (nach dem locked=false
   // oben), Bett-Storno greift mit Verzögerung in dieselbe Runde ein.
@@ -2394,165 +2953,339 @@ function nextRound() {
   } else if (!otherStartEvent) {
     maybeCancelBed();
   }
-
   updateTopbar();
 }
 
-/* Reduziert Chips auf das, was am Whiteboard tatsächlich relevant ist:
-   - keine PG-Stufe (auf vielen Stationen nicht öffentlich)
-   - keine Doppelung "MRSA" + "Kontakt-Iso" → nur Erreger zeigen, Iso ergibt sich
-   - keine "Standardhygiene"-Chips (Default)
-   - Diagnosen kürzen (z.B. "Z. n. ..." → kompakter)
-*/
-function simplifyOptionChips(opt) {
-  if (!opt.chips) return [];
-  const ISO_REDUNDANT = /^(Kontakt-Iso|Strenge Iso|Tröpfchen-Iso|Standardhygiene)$/i;
-  const out = [];
-  let hasErreger = false;
-  for (const c of opt.chips) {
-    if (c.c === "pg") continue;
-    if (ISO_REDUNDANT.test(c.t)) {
-      // Wenn schon ein Erreger-Chip existiert, weglassen
-      if (hasErreger) continue;
-    }
-    if (/MRSA|Noro|VRE|C\.?\s*difficile|Influenza|RSV|Aplasie|3MRGN|4MRGN/i.test(c.t)) hasErreger = true;
-    // Diagnose-Bereinigung
-    let t = c.t.replace(/^Z\. n\. /, "").replace(/^Z\.n\. /, "");
-    out.push({ ...c, t });
+function nextLearnRound() {
+  const force = consumeForce();
+  state.currentEvent = null;
+  state.goldenThisRound = false;
+  if ((force && force.befund) || (!force && Math.random() < LEARN_BEFUND_SHARE)) {
+    startBefundRound(6, force && force.id);
+    updateTopbar();
+    return;
   }
-  // Ein "Iso"-Marker reicht — falls "MRSA" erkannt aber kein Iso-Chip da ist, den Stationsblick simulieren wir nicht
-  return out;
+  const { patient, options } = drawAufnahme(6, force && force.kind);
+  state.currentPatient = patient;
+  state.currentOptions = options;
+  state.locked = false;
+  renderAufnahmeRound(patient, options);
+  updateTopbar();
+}
+
+function renderAufnahmeRound(patient, options) {
+  const flagsHtml = patient.flags.map(f => `<span class="flag ${flagClass(f)}">${f}</span>`).join("");
+  const goldenPill = state.goldenThisRound
+    ? `<div class="golden-pill">🌟 ${GOLDEN_POINTS_X}× Punkte · +${GOLDEN_TIME_BONUS}s</div>`
+    : "";
+  const card = document.getElementById("patientCard");
+  card.classList.remove("is-event", "is-befund");
+  card.classList.toggle("golden", state.goldenThisRound);
+  card.innerHTML = `
+    ${goldenPill}
+    <h2>${patient.kuerzel}</h2>
+    <div class="meta">${patient.alter} J</div>
+    <div class="diag">${patient.diag}</div>
+    <div class="flags">${flagsHtml}</div>
+  `;
+  const oc = document.getElementById("optionsContainer");
+  oc.innerHTML = options.map((opt, i) => {
+    const chipsHtml = simplifyOptionChips(opt).map(c => `<span class="mini-chip ${c.c || ''}">${c.t}</span>`).join("");
+    const entry = randomEntry(i);
+    return `
+    <button class="option${opt.empty ? ' is-empty' : ''} ${entry.cls}" style="${entry.style}" data-idx="${i}">
+      <div class="opt-body">
+        <div class="opt-top">${opt.label}</div>
+        <div class="opt-main">${opt.title}</div>
+        <div class="mini-chips">${chipsHtml}</div>
+      </div>
+    </button>`;
+  }).join("");
+  oc.querySelectorAll(".option").forEach(btn => {
+    btn.addEventListener("click", () => pickOption(parseInt(btn.dataset.idx, 10), btn));
+  });
+}
+
+/* Chips kommen fertig aus dem Generator (keine Pflegegrade, Erreger statt Iso-Doppelung) */
+function simplifyOptionChips(opt) {
+  return opt.chips || [];
+}
+
+/* Punkte/Zeit – gemeinsam für Aufnahme und „Befund kommt nach" */
+function scoreCorrect(btn, silent) {
+  state.correctCount++;
+  state.streak++;
+  state.wrongStreak = 0;
+  if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+  let points = 10;
+  if (state.streak >= 3) points += Math.min(15, (state.streak - 2) * 3);
+  let timeBonus = TIME_BONUS;
+  if (state.goldenThisRound) { points *= GOLDEN_POINTS_X; timeBonus = GOLDEN_TIME_BONUS; }
+  if (state.rushRounds > 0) points *= RUSH_POINTS_MULT;
+  state.score += points;
+  state.xpGained += 1;
+  state.timeLeft = Math.min(TIME_START, state.timeLeft + timeBonus);
+  const tw = document.querySelector(".timer-wrap");
+  if (tw) {
+    tw.classList.remove("bonus");
+    void tw.offsetWidth;
+    tw.classList.add("bonus");
+    setTimeout(() => tw.classList.remove("bonus"), 600);
+  }
+  const rect = btn.getBoundingClientRect();
+  floatScore(rect.left + rect.width / 2, rect.top, `+${points}`, "plus");
+  floatScore(rect.left + rect.width / 2, rect.top + 30, `+${timeBonus.toFixed(0)}s`, "plus");
+  if (silent) {
+    // Sterbebegleitung: kein Ton — hier feiern wir nicht
+  } else if (state.goldenThisRound) {
+    snd.streak();
+  } else if (state.streak === 3 || state.streak === 5 || state.streak === 10 || state.streak === 15 || (state.streak % 10 === 0 && state.streak > 0)) {
+    snd.streak();
+  } else {
+    snd.correct();
+  }
+  checkBonusTriggers();
+  return timeBonus;
+}
+function scoreWrong(btn) {
+  state.wrongCount++;
+  state.streak = 0;
+  state.wrongStreak++;
+  state.kaffeepauseTriggeredAtStreak = -1;
+  state.rushTriggeredAtStreak = -1;
+  state.schwarmTriggeredAtStreak = -1;
+  const penalty = currentWrongPenalty();
+  state.timeLeft = Math.max(0, state.timeLeft - penalty);
+  const rect = btn.getBoundingClientRect();
+  floatScore(rect.left + rect.width / 2, rect.top, `−${penalty.toFixed(0)}s`, "minus");
+  snd.wrong();
+  return penalty;
+}
+function showFeedback(ok, head, delta, bodyHtml) {
+  const fb = document.getElementById("feedbackBox");
+  fb.className = "feedback"; // Reflow erzwingen, sonst re-triggert die Slide-up-Animation nicht
+  void fb.offsetWidth;
+  fb.className = "feedback " + (ok === true ? "ok" : ok === false ? "bad" : "alert");
+  fb.innerHTML = `
+    <div class="fb-head">
+      <span class="fb-icon">${ok === true ? "✓" : ok === false ? "✕" : "!"}</span>
+      <span>${head}</span>
+      ${delta ? `<span class="fb-delta">${delta}</span>` : ""}
+    </div>
+    <div class="fb-body">${bodyHtml}</div>
+  `;
+}
+function afterRound(fn, delay) {
+  const s0 = state, rid = state.roundId;
+  setTimeout(() => {
+    if (!state || state !== s0 || state.roundId !== rid || (!state.learn && state.timeLeft <= 0)) return;
+    fn();
+  }, delay);
 }
 
 function pickOption(idx, btn) {
-  if (state.locked) return;
+  if (!state || state.locked || !state.currentOptions) return;
   state.locked = true;
   if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
 
   const patient = state.currentPatient;
   const option = state.currentOptions[idx];
-  const problems = checkPair(patient, option);
+  const problems = checkPair(patient, option, state.currentOptions);
   const isCorrect = problems.length === 0 && option._correct;
-  let penalty = TIME_PENALTY;
 
-  // Punkte und Zeit
-  if (isCorrect) {
-    state.correctCount++;
-    state.streak++;
-    state.wrongStreak = 0;
-    if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-
-    // Basis +10 pro richtig, Streak-Bonus ab 3
-    let points = 10;
-    if (state.streak >= 3) points += Math.min(15, (state.streak - 2) * 3);
-
-    // Multiplikatoren (können stacken)
-    let timeBonus = TIME_BONUS;
-    if (state.goldenThisRound) {
-      points *= GOLDEN_POINTS_X;
-      timeBonus = GOLDEN_TIME_BONUS;
-    }
-    if (state.rushRounds > 0) {
-      points *= RUSH_POINTS_MULT;
-    }
-    state.score += points;
-    state.xpGained += 1;
-
-    // Zeitbonus
-    state.timeLeft = Math.min(TIME_START, state.timeLeft + timeBonus);
-    // Visueller Time-Flash auf der Timer-Bar
-    const tw = document.querySelector(".timer-wrap");
-    if (tw) {
-      tw.classList.remove("bonus");
-      void tw.offsetWidth;
-      tw.classList.add("bonus");
-      setTimeout(() => tw.classList.remove("bonus"), 600);
-    }
-
-    const rect = btn.getBoundingClientRect();
-    floatScore(rect.left + rect.width/2, rect.top, `+${points}`, "plus");
-    floatScore(rect.left + rect.width/2, rect.top + 30, `+${timeBonus.toFixed(0)}s`, "plus");
-
-    if (patient.kind === "sterb") {
-      // kein Ton — hier feiern wir nicht
-    } else if (state.goldenThisRound) {
-      snd.streak();
-    } else if (state.streak === 3 || state.streak === 5 || state.streak === 10 || state.streak === 15 || (state.streak % 10 === 0 && state.streak > 0)) {
-      snd.streak();
-    } else {
-      snd.correct();
-    }
-
-    // Bonus-Event Trigger
-    checkBonusTriggers();
-  } else {
-    state.wrongCount++;
-    state.streak = 0;
-    state.wrongStreak++;
-    state.kaffeepauseTriggeredAtStreak = -1;
-    state.rushTriggeredAtStreak = -1;
-    state.schwarmTriggeredAtStreak = -1;
-    penalty = currentWrongPenalty();
-    state.timeLeft = Math.max(0, state.timeLeft - penalty);
-    const rect = btn.getBoundingClientRect();
-    floatScore(rect.left + rect.width/2, rect.top, `−${penalty.toFixed(0)}s`, "minus");
-    snd.wrong();
-  }
-
-  // Bonus-Runden dekrementieren am Ende jeder Runde
-  if (state.rushRounds > 0) state.rushRounds--;
-  if (state.schwarmRounds > 0) state.schwarmRounds--;
-
-  // Optionen visuell markieren
-  document.querySelectorAll(".option").forEach((el, i) => {
+  // Rückmeldung sofort am gewählten Element
+  document.querySelectorAll("#optionsContainer .option").forEach((el, i) => {
     el.classList.add("disabled");
     if (state.currentOptions[i]._correct) el.classList.add("correct");
     if (i === idx && !state.currentOptions[i]._correct) el.classList.add("wrong");
   });
 
-  // Feedback: fester Bereich unten
-  const fb = document.getElementById("feedbackBox");
-  fb.className = "feedback"; // Reflow erzwingen, sonst re-triggert die Slide-up-Animation nicht (gleicher Keyframe-Name bei ok<->bad)
-  void fb.offsetWidth;
-  fb.className = "feedback " + (isCorrect ? "ok" : "bad");
+  if (state.learn) { finishLearnAufnahme(option, isCorrect, problems); return; }
+
+  const inRush = state.rushRounds > 0;
+  let timeBonus = 0, penalty = 0;
+  if (isCorrect) timeBonus = scoreCorrect(btn, patient.kind === "sterb");
+  else { penalty = scoreWrong(btn); state.missedKinds.add(patient.kind); }
+
+  // Bonus-Runden dekrementieren am Ende jeder Runde
+  if (state.rushRounds > 0) state.rushRounds--;
+  if (state.schwarmRounds > 0) state.schwarmRounds--;
+
+  const askWhy = isCorrect && shouldAskWhy(option, inRush);
   if (isCorrect) {
-    const reason = getCorrectReason(patient, option);
-    fb.innerHTML = `
-      <div class="fb-head">
-        <span class="fb-icon">✓</span>
-        <span>Richtig</span>
-        <span class="fb-delta">+${TIME_BONUS}s</span>
-      </div>
-      <div class="fb-body">${reason}</div>
-    `;
+    const body = askWhy
+      ? `Kurze Frage: Warum war das richtig? <span class="fb-correct">Richtig begründet: +${WARUM_POINTS} Punkte · +${WARUM_TIME} s</span>`
+      : reasonText(option);
+    showFeedback(true, "Richtig", `+${timeBonus}s`, body);
     vib(20);
   } else {
     const correctOpt = state.currentOptions.find(o => o._correct);
-    const reasons = problems.length > 0 ? problems.join(" ") : "Das war nicht die beste Wahl.";
-    const correctMain = correctOpt.empty ? correctOpt.roomType : correctOpt.roommate.line;
-    fb.innerHTML = `
-      <div class="fb-head">
-        <span class="fb-icon">✕</span>
-        <span>Falsch</span>
-        <span class="fb-delta">−${penalty.toFixed(0)}s</span>
-      </div>
-      <div class="fb-body">
-        ${reasons}
-        <span class="fb-correct">Richtig wäre: ${correctOpt.label} – ${correctMain}</span>
-      </div>
-    `;
+    const reason = problems.length ? problems[0].t : "Das war nicht die beste Wahl.";
+    showFeedback(false, "Falsch", `−${penalty.toFixed(0)}s`,
+      `${reason}<span class="fb-correct">Richtig wäre: ${correctOpt.label} – ${correctOpt.title}</span>`);
     vib([30, 50, 30]);
   }
-
   updateTopbar();
   renderTimer();
+  afterRound(() => (askWhy ? renderWarum(option) : nextRound()), isCorrect ? FEEDBACK_OK : FEEDBACK_BAD);
+}
 
-  // Auto-Weiter nach kurzer Lesezeit
-  const delay = isCorrect ? FEEDBACK_OK : FEEDBACK_BAD;
-  setTimeout(() => {
-    if (!state || state.timeLeft <= 0) return;
-    nextRound();
-  }, delay);
+/* „Richtig! Aber warum?" – gelegentlich nach richtiger Aufnahme, Uhr läuft weiter */
+function shouldAskWhy(option, inRush) {
+  if (!WHY_OK[option._reason]) return false;
+  if (state.forceWarum || window.__nebForce === "warum") {
+    state.forceWarum = false;
+    if (window.__nebForce === "warum") window.__nebForce = null;
+    return true;
+  }
+  if (inRush || state.schwarmRounds > 0 || state.goldenThisRound || state.roundHadEvent || state.paused) return false;
+  return Math.random() < WARUM_CHANCE;
+}
+function renderWarum(option) {
+  const why = makeWhy(state.currentPatient, state.currentOptions);
+  if (!why) { nextRound(); return; }
+  state.warum = { why, done: false, silent: state.currentPatient && state.currentPatient.kind === "sterb" };
+  const oc = document.getElementById("optionsContainer");
+  oc.classList.add("stack");
+  oc.innerHTML = `
+    <div class="mini ok"><span class="ck">✓</span><span>${miniText(option)}</span></div>
+    <div class="panel">
+      <h4 class="ok-h">Richtig! Aber warum?</h4>
+      <p>Was war für dieses Bett entscheidend?</p>
+      ${why.answers.map((a, i) => ansHtml(a.t, i)).join("")}
+      <div class="why-bonus"><span>Richtig begründet</span><b>+${WARUM_POINTS} Punkte · +${WARUM_TIME} s</b></div>
+    </div>`;
+  oc.querySelectorAll(".ans").forEach(b => b.addEventListener("click", () => pickWarum(parseInt(b.dataset.idx, 10), b)));
+}
+function pickWarum(i, btn) {
+  if (!state || !state.warum || state.warum.done || state.timeLeft <= 0) return;
+  state.warum.done = true;
+  const why = state.warum.why;
+  const a = why.answers[i];
+  document.querySelectorAll("#optionsContainer .ans").forEach((el, j) => {
+    el.classList.add("disabled");
+    if (why.answers[j].ok) el.classList.add("correct");
+    if (j === i && !a.ok) el.classList.add("wrong");
+  });
+  if (a.ok) {
+    state.score += WARUM_POINTS;
+    state.timeLeft = Math.min(TIME_START, state.timeLeft + WARUM_TIME);
+    const rect = btn.getBoundingClientRect();
+    floatScore(rect.left + rect.width / 2, rect.top, `+${WARUM_POINTS}`, "plus");
+    floatScore(rect.left + rect.width / 2, rect.top + 30, `+${WARUM_TIME}s`, "plus");
+    if (!state.warum.silent) snd.correct();
+    showFeedback(true, "Richtig begründet", `+${WARUM_TIME}s`, why.rule + ".");
+    vib(20);
+  } else {
+    showFeedback(null, "Knapp daneben", "±0 s", `Entscheidend war: ${why.rule}.`);
+  }
+  updateTopbar();
+  renderTimer();
+  afterRound(nextRound, a.ok ? 650 : 1500);
+}
+
+/* „Befund kommt nach" – Maßnahme wählen statt Bett */
+function startBefundRound(lvl, forceId) {
+  const b = makeBefund(lvl, forceId, id => (state.missedBefund.has(id) ? 2 : 1));
+  b.answers = rShuffle(b.answers);
+  state.currentBefund = b;
+  state.currentEvent = null;
+  state.currentPatient = null;
+  state.currentOptions = null;
+  state.goldenThisRound = false;
+  state.locked = false;
+  const card = document.getElementById("patientCard");
+  card.classList.remove("golden", "is-event");
+  card.classList.add("is-befund");
+  card.style.transform = "";
+  card.innerHTML = `
+    <div class="bf-kick">${b.kick}</div>
+    <h3 class="bf-title">${b.title}</h3>
+    <p class="bf-text">${b.text}</p>
+    <div class="bf-room">${b.beds.map(x => `<div class="bf-bed"><b>${x[0]}</b>${x[1]}</div>`).join("")}</div>`;
+  const oc = document.getElementById("optionsContainer");
+  oc.classList.add("stack");
+  oc.innerHTML = `<div class="q-label">Was tust du?</div>${b.answers.map((a, i) => ansHtml(a.t, i)).join("")}${
+    b.foot ? `<div class="bf-foot"><span>${b.foot[0]}</span><span>${b.foot[1]}</span></div>` : ""}`;
+  oc.querySelectorAll(".ans").forEach(btn => btn.addEventListener("click", () => pickBefund(parseInt(btn.dataset.idx, 10), btn)));
+  if (!state.learn) setFeedbackIdle("Befund kommt nach", "Wähle die passende Maßnahme – die Uhr läuft.");
+}
+function pickBefund(i, btn) {
+  if (!state || state.locked || !state.currentBefund) return;
+  state.locked = true;
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  const b = state.currentBefund;
+  const a = b.answers[i];
+  const ok = !!a.ok;
+  const right = b.answers.find(x => x.ok);
+  document.querySelectorAll("#optionsContainer .ans").forEach((el, j) => {
+    el.classList.add("disabled");
+    if (b.answers[j].ok) el.classList.add("correct");
+    if (j === i && !ok) el.classList.add("wrong");
+  });
+  if (state.learn) { finishLearnBefund(b, a, ok); return; }
+  if (ok) {
+    const tb = scoreCorrect(btn, false);
+    showFeedback(true, "Richtig", `+${tb}s`, REASONS[b.reason].t);
+    vib(20);
+  } else {
+    const pen = scoreWrong(btn);
+    state.missedBefund.add(b.id);
+    showFeedback(false, "Falsch", `−${pen.toFixed(0)}s`, `${a.why}<span class="fb-correct">Richtig wäre: ${right.t}</span>`);
+    vib([30, 50, 30]);
+  }
+  if (state.rushRounds > 0) state.rushRounds--;
+  if (state.schwarmRounds > 0) state.schwarmRounds--;
+  updateTopbar();
+  renderTimer();
+  afterRound(nextRound, ok ? FEEDBACK_OK : FEEDBACK_BAD);
+}
+
+/* Übungsmodus: nach jeder Wahl Erklärung + Quelle, weiter per Button */
+function finishLearnAufnahme(option, isCorrect, problems) {
+  state.casesDone++;
+  const correctOpt = state.currentOptions.find(o => o._correct);
+  let body, src;
+  if (isCorrect) {
+    const R = REASONS[option._reason] || {};
+    body = R.long || reasonText(option);
+    src = R.src;
+  } else {
+    const pr = problems[0];
+    const R = pr && RULES[pr.id];
+    body = R ? (R.dyn ? `${pr.t} ${R.long}` : R.long) : "Das war nicht die beste Wahl.";
+    src = R && R.src;
+  }
+  showLearnExplain({ ok: isCorrect, chosen: miniText(option), right: isCorrect ? null : miniText(correctOpt),
+    head: isCorrect ? "Richtig" : "Nicht dieses Bett", body, src });
+  if (isCorrect) { if (state.currentPatient.kind !== "sterb") snd.correct(); vib(20); }
+  else { snd.wrong(); vib([30, 50, 30]); }
+}
+function finishLearnBefund(b, a, ok) {
+  state.casesDone++;
+  const R = REASONS[b.reason];
+  const right = b.answers.find(x => x.ok);
+  showLearnExplain({ ok, chosen: a.t, right: ok ? null : right.t,
+    head: ok ? "Richtig" : "Nicht die beste Maßnahme", body: ok ? R.long : `${a.why} ${R.long}`, src: R.src });
+  if (ok) { snd.correct(); vib(20); } else { snd.wrong(); vib([30, 50, 30]); }
+}
+function showLearnExplain(x) {
+  const oc = document.getElementById("optionsContainer");
+  oc.classList.add("stack");
+  oc.innerHTML = `
+    <div class="mini ${x.ok ? "ok" : "bad"}"><span class="ck">${x.ok ? "✓" : "✕"}</span><span>${x.chosen}</span></div>
+    ${x.right ? `<div class="mini ok"><span class="ck">✓</span><span>Richtig: ${x.right}</span></div>` : ""}
+    <div class="fbx ${x.ok ? "ok" : ""}"><h4>${x.head}</h4><p>${x.body}</p>${x.src ? `<div class="src">Quelle: ${x.src}</div>` : ""}</div>
+    <button class="next-btn" id="btnNextCase">Nächster Fall</button>`;
+  oc.scrollTop = 0;
+  document.getElementById("btnNextCase").addEventListener("click", () => { if (state && state.learn) nextRound(); });
+  updateTopbar();
+}
+function endLearn() {
+  stopTimer();
+  state = null;
+  updateStartHs();
+  showScreen("startScreen");
 }
 
 /* ============================================================
@@ -2560,6 +3293,8 @@ function pickOption(idx, btn) {
    ============================================================ */
 function endGame() {
   stopTimer();
+  // Banner/Punkte-Animationen der letzten Runde nicht über den Endbildschirm ziehen
+  document.querySelectorAll(".trigger-banner, .score-float").forEach(el => el.remove());
   const duration = Math.round((Date.now() - state.startTs) / 1000);
   const prevHs = getHighscore();
   const isNewHs = state.score > prevHs;
@@ -2726,7 +3461,7 @@ function floatScore(x, y, text, cls) {
   }
 
   card.addEventListener("pointerdown", (e) => {
-    if (!state || state.locked || state.currentEvent) return;
+    if (!state || state.locked || state.currentEvent || state.currentBefund || state.warum || !state.currentOptions) return;
     dragging = true;
     startX = e.clientX;
     startY = e.clientY;
@@ -2776,11 +3511,16 @@ updateStartHs();
 
 document.getElementById("btnStart").addEventListener("click", () => {
   initAudio();
-  newGame();
+  newGame(false);
 });
+document.getElementById("btnLearn").addEventListener("click", () => {
+  initAudio();
+  newGame(true);
+});
+document.getElementById("btnLearnEnd").addEventListener("click", endLearn);
 document.getElementById("btnRestart").addEventListener("click", () => {
   initAudio();
-  newGame();
+  newGame(false);
 });
 document.getElementById("btnBack").addEventListener("click", () => {
   updateStartHs();
