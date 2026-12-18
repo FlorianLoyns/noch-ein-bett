@@ -3,13 +3,13 @@
 **Endlos-Quiz zur Bettenzuweisung für die Pflegeausbildung**
 
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE) [![Inhalte: CC BY-SA 4.0](https://img.shields.io/badge/Inhalte-CC%20BY--SA%204.0-blue.svg)](LICENSE-CONTENT.md)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.github.io/noch-ein-bett/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.com/noch-ein-bett/)
 ![Keine Abhängigkeiten](https://img.shields.io/badge/Abh%C3%A4ngigkeiten-keine-brightgreen)
 ![PWA](https://img.shields.io/badge/PWA-offline--f%C3%A4hig-teal)
 
 Ein browser-basiertes Endlos-Quiz für Pflege-Azubis: Neue Aufnahmen kommen rein, du entscheidest unter Zeitdruck, wohin die Patient:innen gebettet werden. Richtige Entscheidungen verlängern die Schicht, Fehler kosten Zeit. Wer in Ruhe lernen will, nutzt den Übungsmodus ohne Uhr mit Erklärung und Quelle zu jedem Fall.
 
-**[Jetzt spielen](https://florianloyns.github.io/noch-ein-bett/)**
+**[Jetzt spielen](https://florianloyns.com/noch-ein-bett/)**
 
 ## Spielprinzip
 
