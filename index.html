@@ -40,7 +40,7 @@
       /* Markenfarbe: dunkel genug für Text auf hellen Karten (Kontrast!) */
       --teal: oklch(0.50 0.23 350);
       --teal-dark: oklch(0.40 0.22 350);
-      --teal-soft: oklch(0.88 0.01 296); /* neutral grau statt Farbe — nur bedeutungstragende Chips kriegen Farbe, s. Mockup */
+      --teal-soft: oklch(0.88 0.01 296); /* neutral grau statt Farbe – nur bedeutungstragende Chips kriegen Farbe, s. Mockup */
       --teal-light: oklch(0.91 0.06 350);
       --bg:  oklch(0.13 0.03 296);
       --bg2: oklch(0.205 0.05 300); /* = Mockup --panel */
@@ -51,7 +51,7 @@
       --muted: #6b7b7b;
       --border: #e4eae9;
       --hard: oklch(0.10 0.03 296);
-      /* Neon-Akzente — EIN Farbsystem für Deko UND Bedeutung (richtig=Lime, falsch=Rot),
+      /* Neon-Akzente – EIN Farbsystem für Deko UND Bedeutung (richtig=Lime, falsch=Rot),
          nicht zwei getrennte Paletten. Siehe Neon-Shift Mockup. */
       --neon-lime:    oklch(0.88 0.23 128);
       --neon-magenta: oklch(0.68 0.26 350);
@@ -61,7 +61,7 @@
       --gold: oklch(0.83 0.17 75); /* = Mockup --amber */
       --ok:   var(--neon-lime);
       --warn: var(--neon-red);
-      /* Iso-Akzent-Palette (Station-Whiteboard Codes) — bewusst NICHT neonisiert:
+      /* Iso-Akzent-Palette (Station-Whiteboard Codes) – bewusst NICHT neonisiert:
          Patientensicherheits-Infos müssen von Marken-Deko unterscheidbar bleiben */
       --ac-kontakt: #dc2626;
       --ac-tropf:   #2563eb;
@@ -266,7 +266,7 @@
       gap: 10px;
     }
 
-    /* ===== Neue Topbar — Mobile-First, ein Block ===== */
+    /* ===== Neue Topbar – Mobile-First, ein Block ===== */
     .topbar {
       display: grid;
       grid-template-columns: 1fr auto auto;
@@ -616,7 +616,7 @@
     .flag.alert { background: var(--gold); color: var(--hard); }
     .flag.dark  { background: var(--hard); color: rgba(255,255,255,0.85); }
 
-    /* ===== Feedback: fester reservierter Bereich unten — keine Layout-Verschiebung ===== */
+    /* ===== Feedback: fester reservierter Bereich unten – keine Layout-Verschiebung ===== */
     .feedback {
       flex-shrink: 0;
       height: 104px;
@@ -1216,7 +1216,20 @@
       .mode-chip, .streak-chip, .streak-chip.bump, .timer-wrap.bonus, #endScreen .score-box { animation: none !important; }
       .patient-card, .option, .ans { transition: none !important; }
     }
-  </style>
+  
+/* ===== Nachgemessen: Mindestschrift 12, eckige Marken statt Pillen ===== */
+.opt-top { font-size: 12px; letter-spacing: 1px; }
+.mini-chip, .flag { font-size: 12px; border-radius: 6px; }
+.mini-chips { max-height: 24px; }
+.sp-label { font-size: 12px !important; letter-spacing: 1px; opacity: .9; }
+.tl-unit, .tagline, .golden-pill { font-size: 12px !important; opacity: .9; }
+.screen-footer a { padding: 15px 8px !important; }
+.screen-footer { font-size: 12px; }
+.screen-footer a { opacity: .85; display: inline-block; padding: 12px 8px; }
+.hs-pill, .streak-chip, .golden-pill, .mode-chip, .xp-gain-display, .feedback .fb-head .fb-delta { border-radius: 8px; }
+.fb-hint { opacity: 1 !important; color: rgba(255,255,255,.85) !important; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1269,7 +1282,7 @@
 <div class="screen" id="startScreen">
   <p class="tagline">ENDLOS-MODUS · PFLEGEAUSBILDUNG</p>
   <h1>Habt ihr noch<br>ein Bett?</h1>
-  <p>Patient:innen ohne Ende. Richtig entscheiden verlängert die Schicht. Timer bei 0 — Ende.</p>
+  <p>Patient:innen ohne Ende. Richtig entscheiden verlängert die Schicht. Timer bei 0 – Ende.</p>
 
   <div class="hs-pill" id="hsPill" style="display:none;">
     <span class="hs-label">Bestmarke</span>
@@ -2437,8 +2450,8 @@ const WRONG_STREAK_PENALTY_CAP  = 3;    // Deckel: max. 3 Eskalationsstufen (6 �
 const TIME_DRAIN_RATE   = 0.7;   // Basistempo: Timer läuft 30 % langsamer als Echtzeit
 const DRAIN_RAMP_PER_CORRECT = 0.015; // Tempo steigt pro richtiger Antwort DIESER Runde (nicht Lifetime-XP)
 const DRAIN_RAMP_CAP_CORRECT = 30;    // ab hier max. Tempo (~+45 % ggü. Basistempo)
-const FEEDBACK_OK   = 480;   // ms — muss nur noch den Pop abdecken, Erklärung bleibt ja stehen (kein Lesezeit-Puffer mehr nötig)
-const FEEDBACK_BAD  = 650;   // ms — etwas länger als OK, damit Shake + Rot-Feedback als "falsch" spürbar registriert
+const FEEDBACK_OK   = 480;   // ms – muss nur noch den Pop abdecken, Erklärung bleibt ja stehen (kein Lesezeit-Puffer mehr nötig)
+const FEEDBACK_BAD  = 650;   // ms – etwas länger als OK, damit Shake + Rot-Feedback als "falsch" spürbar registriert
 const HS_KEY        = "noch-ein-bett-highscore";
 const XP_KEY        = "noch-ein-bett-xp";
 
@@ -2500,7 +2513,7 @@ const SCHWARM_ROUNDS         = 5;
 const EVENT_CHANCE           = 0.14;  // Identifikations-Event-Chance pro Runde
 const PERSONAL_CHANCE        = 0.10;  // Personalausfall-Chance pro Runde (war 0.05, soll spürbarer/öfter kommen)
 const PERSONAL_PENALTY       = 2;     // Sekunden Abzug bei Personalausfall
-const NOTFALL_CHANCE         = 0.06;  // Notfall-Ruf-Chance pro Runde — Kontrollverlust, NICHT Timer-Pause wie Kaffeepause
+const NOTFALL_CHANCE         = 0.06;  // Notfall-Ruf-Chance pro Runde – Kontrollverlust, NICHT Timer-Pause wie Kaffeepause
 const NOTFALL_LOCK_DURATION  = 5000;  // ms gesperrt, Timer läuft in dieser Zeit ungebremst weiter
 const BED_CANCEL_CHANCE      = 0.10;  // Chance, dass mitten in einer normalen Runde ein falsches Bett "storniert" wird
 const BEFUND_CHANCE          = 0.08;  // „Befund kommt nach" pro Runde (ab Stufe 3, nach Aufwärmphase)
@@ -2560,31 +2573,31 @@ function makeIdentificationEvent() {
   const events = [
     {
       label: "Angehörige an der Tür",
-      q: `Angehörige fragen an der Tür nach ${target.kuerzel} — welche:r Patient:in ist das?`
+      q: `Angehörige fragen an der Tür nach ${target.kuerzel} – welche:r Patient:in ist das?`
     },
     {
       label: "Blutabnahme fällig",
-      q: `8:00 Uhr Blutabnahme bei ${target.kuerzel} — welche:r Patient:in?`
+      q: `8:00 Uhr Blutabnahme bei ${target.kuerzel} – welche:r Patient:in?`
     },
     {
       label: "Klingelalarm",
-      q: `${target.kuerzel} klingelt nach Hilfe — wer ist das?`
+      q: `${target.kuerzel} klingelt nach Hilfe – wer ist das?`
     },
     {
       label: "Visite",
-      q: `Chefarzt will zu ${target.kuerzel} — welcher Patient?`
+      q: `Chefarzt will zu ${target.kuerzel} – welcher Patient?`
     },
     {
       label: "Telefon-Anfrage",
-      q: `Am Telefon Hausarzt für ${target.kuerzel} — wer ist gemeint?`
+      q: `Am Telefon Hausarzt für ${target.kuerzel} – wer ist gemeint?`
     },
     {
       label: "Angehörige ohne Schutzkleidung",
-      q: `Angehörige kommen ohne Schutzkleidung aus dem Zimmer von ${target.kuerzel} — bei wem war das?`
+      q: `Angehörige kommen ohne Schutzkleidung aus dem Zimmer von ${target.kuerzel} – bei wem war das?`
     },
     {
       label: "Sono-Untersuchung",
-      q: `Oberärztin will Sono beim Fall mit "${target.diag}" — welche:r Patient:in?`
+      q: `Oberärztin will Sono beim Fall mit "${target.diag}" – welche:r Patient:in?`
     },
   ];
 
@@ -2592,19 +2605,19 @@ function makeIdentificationEvent() {
   if (target.kind === "mrgn4") {
     events.push({
       label: "Antibiotika-Gabe",
-      q: `14:00 Reserveantibiotikum für den 4MRGN-Fall auf Station — wer bekommt's?`
+      q: `14:00 Reserveantibiotikum für den 4MRGN-Fall auf Station – wer bekommt's?`
     });
   }
   if (/Diabetes/i.test(target.diag)) {
     events.push({
       label: "Diät-Verteilung",
-      q: `Diabetes-Kost auf dem Tablett — welche:r Patient:in bekommt sie?`
+      q: `Diabetes-Kost auf dem Tablett – welche:r Patient:in bekommt sie?`
     });
   }
   if (target.kind === "immun" || target.kind === "aplasie") {
     events.push({
       label: "Spezialkost",
-      q: `Keimarme Kost — welche:r abwehrgeschwächte Patient:in?`
+      q: `Keimarme Kost – welche:r abwehrgeschwächte Patient:in?`
     });
   }
 
@@ -2712,7 +2725,7 @@ function checkBonusTriggers() {
   }
 }
 
-// state.wrongStreak wird VOR dem Aufruf hochgezählt — 1. Fehler in Folge = Basis-Malus,
+// state.wrongStreak wird VOR dem Aufruf hochgezählt – 1. Fehler in Folge = Basis-Malus,
 // ab dem 2. steigt es, gedeckelt bei WRONG_STREAK_PENALTY_CAP Stufen.
 function currentWrongPenalty() {
   return TIME_PENALTY + Math.min(state.wrongStreak - 1, WRONG_STREAK_PENALTY_CAP) * WRONG_STREAK_PENALTY_STEP;
@@ -2721,16 +2734,16 @@ function currentWrongPenalty() {
 function doKaffeepause() {
   state.paused = true;
   showTriggerBanner("☕ KAFFEEPAUSE", `Timer pausiert ${KAFFEEPAUSE_DURATION/1000} Sekunden`, "pause");
-  setFeedbackAlert("Kaffeepause", `Kurze Verschnaufpause — der Timer steht ${KAFFEEPAUSE_DURATION/1000} Sekunden still.`);
+  setFeedbackAlert("Kaffeepause", `Kurze Verschnaufpause – der Timer steht ${KAFFEEPAUSE_DURATION/1000} Sekunden still.`);
   setTimeout(() => { if (state) state.paused = false; }, KAFFEEPAUSE_DURATION);
 }
 
-/* Notfall-Ruf: Kontrollverlust statt Zeitverlust — man sieht die Runde, kann aber
+/* Notfall-Ruf: Kontrollverlust statt Zeitverlust – man sieht die Runde, kann aber
    kurz nicht handeln, während der Timer normal weiterläuft. Wird am Ende von
    nextRound() aufgerufen, NACH dem normalen Render, damit das "locked=false" vom
    Rundenaufbau die Sperre nicht sofort wieder aufhebt. */
 /* Persistente Erklärung im unteren Panel für Ereignisse, die keine Antwort sind
-   (Notfall, Storno) — sonst steht dort nur die veraltete Erklärung der letzten Runde,
+   (Notfall, Storno) – sonst steht dort nur die veraltete Erklärung der letzten Runde,
    während der eigentlich relevante Hinweis nur 1,5s im Center-Banner aufblitzt. */
 function setFeedbackAlert(head, body) {
   const fb = document.getElementById("feedbackBox");
@@ -2749,7 +2762,7 @@ function doNotfallruf() {
   const oc = document.getElementById("optionsContainer");
   if (oc) oc.classList.add("locked-out");
   showTriggerBanner("NOTFALL-RUF", `Reanimation Zimmer ${1 + Math.floor(Math.random() * 12)} · alle Verfügbaren!`, "notfall");
-  setFeedbackAlert("Notfall-Ruf", "Kurz blockiert — die Zeit läuft in dieser Zeit trotzdem weiter.");
+  setFeedbackAlert("Notfall-Ruf", "Kurz blockiert – die Zeit läuft in dieser Zeit trotzdem weiter.");
   vib([40, 60, 40, 60, 40]);
   setTimeout(() => {
     if (!state) return;
@@ -2760,7 +2773,7 @@ function doNotfallruf() {
 }
 
 /* Bett storniert: mitten in einer normalen Runde fällt eine der FALSCHEN Optionen
-   weg — die richtige Antwort bleibt garantiert immer wählbar, die Runde bleibt lösbar. */
+   weg – die richtige Antwort bleibt garantiert immer wählbar, die Runde bleibt lösbar. */
 function maybeCancelBed() {
   if (!state.currentOptions) return;
   if (Math.random() >= BED_CANCEL_CHANCE) return;
@@ -2776,13 +2789,13 @@ function maybeCancelBed() {
     if (!btn || btn.classList.contains("disabled") || btn.classList.contains("cancelled")) return;
     btn.classList.add("cancelled");
     showTriggerBanner("BETT STORNIERT", "Gerade durch die Notaufnahme belegt", "personal");
-    setFeedbackAlert("Bett storniert", "Ein Bett ist gerade weggefallen — wähl eine der verbleibenden Optionen.");
+    setFeedbackAlert("Bett storniert", "Ein Bett ist gerade weggefallen – wähl eine der verbleibenden Optionen.");
     vib(30);
   }, 900 + Math.random() * 700);
 }
 
 function showTriggerBanner(title, subtitle, cls) {
-  // Nie zwei Banner gleichzeitig zeigen — bei knapper Timing-Überlappung (z. B. Kaffeepause
+  // Nie zwei Banner gleichzeitig zeigen – bei knapper Timing-Überlappung (z. B. Kaffeepause
   // direkt gefolgt von einer neuen Runde mit eigenem Event) sonst zwei übereinander sichtbar.
   document.querySelectorAll(".trigger-banner").forEach(el => el.remove());
   if (state) state.roundHadEvent = true;
@@ -2856,12 +2869,12 @@ function resetFeedbackToIdle() {
   `;
 }
 
-/* Vibration-Helper (Mobile) — fail silent wenn nicht unterstützt */
+/* Vibration-Helper (Mobile) – fail silent wenn nicht unterstützt */
 function vib(pattern) {
   try { if (navigator.vibrate) navigator.vibrate(pattern); } catch(e) {}
 }
 
-/* Zufällige Einflug-Richtung/-Winkel/-Timing pro Options-Karte — bewusst nicht nur
+/* Zufällige Einflug-Richtung/-Winkel/-Timing pro Options-Karte – bewusst nicht nur
    links/rechts binär, sonst liest sich das über wenige Karten schnell wie ein Muster. */
 function randomEntry(i) {
   const dir = Math.random() < 0.5 ? "dir-l" : "dir-r";
@@ -2920,11 +2933,11 @@ function drawAufnahme(lvl, forcedKind) {
 function miniText(opt) {
   if (opt.empty) {
     const extra = (opt.roomType === "flur" || opt.roomType === "desinf") ? ", " + opt.chips[opt.chips.length - 1].t : "";
-    return `${opt.label} — ${opt.title}${extra}`;
+    return `${opt.label} – ${opt.title}${extra}`;
   }
   const rm = opt.roommate;
   const st = rm.chips.find(c => c.c);
-  return `${opt.label} — ${rm.line}, ${st ? st.t : rm.diag}`;
+  return `${opt.label} – ${rm.line}, ${st ? st.t : rm.diag}`;
 }
 function ansHtml(t, i) {
   return `<button class="ans" data-idx="${i}"><span class="k">${"ABC"[i]}</span><span class="at">${t}</span></button>`;
@@ -2961,7 +2974,7 @@ function nextRound() {
     otherStartEvent = true;
     state.timeLeft = Math.max(0, state.timeLeft - PERSONAL_PENALTY);
     showTriggerBanner("Personalausfall", `Kollegin krank · −${PERSONAL_PENALTY} s`, "personal");
-    setFeedbackAlert("Personalausfall", `Eine Kollegin ist ausgefallen — das kostet dich ${PERSONAL_PENALTY} Sekunden.`);
+    setFeedbackAlert("Personalausfall", `Eine Kollegin ist ausgefallen – das kostet dich ${PERSONAL_PENALTY} Sekunden.`);
   }
   const freeStart = canEvent && !notfallThisRound && !otherStartEvent;
 
@@ -2973,7 +2986,7 @@ function nextRound() {
     return;
   }
 
-  // Identifikations-Event — ersetzt die normale Aufnahme-Runde
+  // Identifikations-Event – ersetzt die normale Aufnahme-Runde
   if (freeStart && Math.random() < EVENT_CHANCE) {
     state.currentEvent = makeIdentificationEvent();
     state.currentPatient = null;
@@ -3084,7 +3097,7 @@ function scoreCorrect(btn, silent) {
   floatScore(rect.left + rect.width / 2, rect.top, `+${points}`, "plus");
   floatScore(rect.left + rect.width / 2, rect.top + 30, `+${timeBonus.toFixed(0)}s`, "plus");
   if (silent) {
-    // Sterbebegleitung: kein Ton — hier feiern wir nicht
+    // Sterbebegleitung: kein Ton – hier feiern wir nicht
   } else if (state.goldenThisRound) {
     snd.streak();
   } else if (state.streak === 3 || state.streak === 5 || state.streak === 10 || state.streak === 15 || (state.streak % 10 === 0 && state.streak > 0)) {
@@ -3434,7 +3447,7 @@ function updateStartHs() {
 async function shareHighscore() {
   const hs = getHighscore();
   const score = state ? state.score : hs;
-  const text = `🏥 "Habt ihr noch ein Bett?" — ${score} Punkte in der Pflege-Schicht! Bestmarke: ${hs}. Schaffst du mehr? https://florianloyns.com/noch-ein-bett/`;
+  const text = `🏥 "Habt ihr noch ein Bett?" – ${score} Punkte in der Pflege-Schicht! Bestmarke: ${hs}. Schaffst du mehr? https://florianloyns.com/noch-ein-bett/`;
   const shareData = {
     title: "Habt ihr noch ein Bett?",
     text,
@@ -3580,7 +3593,7 @@ document.addEventListener("visibilitychange", () => {
   if (!state) return;
   state.paused = document.hidden;
   // iOS suspendiert den AudioContext beim Sperren/App-Wechsel und reaktiviert ihn
-  // nicht von selbst — ohne diesen Resume bleibt der Sound bis zum Neustart stumm.
+  // nicht von selbst – ohne diesen Resume bleibt der Sound bis zum Neustart stumm.
   if (!document.hidden && audioCtx && audioCtx.state === "suspended") audioCtx.resume();
 });
 
