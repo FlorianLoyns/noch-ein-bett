@@ -1,11 +1,10 @@
 // Service Worker für Offline-Nutzung
-const CACHE = "noch-ein-bett-v14";
+const CACHE = "noch-ein-bett-v15";
 const FILES = [
   "./",
   "index.html",
   "manifest.json",
   "icon.svg",
-  "og-image.png",
   "icons/icon-72.png",
   "icons/icon-96.png",
   "icons/icon-128.png",
