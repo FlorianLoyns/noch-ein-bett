@@ -1,5 +1,5 @@
 // Service Worker für Offline-Nutzung
-const CACHE = "noch-ein-bett-v16";
+const CACHE = "noch-ein-bett-v17";
 const FILES = [
   "./",
   "index.html",
